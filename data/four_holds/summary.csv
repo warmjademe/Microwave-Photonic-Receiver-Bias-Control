@@ -1,0 +1,4 @@
+split,devices,states,windows,action_records,infeasible,all_currents_pass,mixed,only_one_feasible,failed_actions,min_target_C,max_target_C,finite_devices,finite_windows
+train,160,17610,28800,460800,0,22535,6265,247,41333,16.0,50.0,144,24824
+validation,20,2207,3600,57600,0,2813,787,21,5198,16.0,50.0,18,3103
+test,20,2206,3600,57600,0,2815,785,27,5291,16.0,50.0,18,3103

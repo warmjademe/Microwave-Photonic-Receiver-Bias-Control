@@ -1,0 +1,3 @@
+# Preserve the released scientific data and their recorded byte-level digests.
+data/** -text
+results/** -text
