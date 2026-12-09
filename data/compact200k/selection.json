@@ -1,0 +1,47 @@
+{
+  "parent": "bias_passband_200_wide16_50_v1",
+  "parent_manifest_sha256": "6fdf5f3bde41d5279e20ebe4d7bd097f658848c0de8c9956b41d9d51fa29bdcf",
+  "seed": 20261209,
+  "split": {
+    "train": {
+      "parent_windows": 28800,
+      "all_zero": 11173,
+      "exactly_12_zero": 514,
+      "12_to_15_zero": 2178,
+      "eligible": 17627,
+      "not_sampled": 7627,
+      "kept": 10000,
+      "actions": 160000,
+      "kept_12_to_15_zero": 1226,
+      "devices": 160,
+      "source_unique_states": 7434
+    },
+    "validation": {
+      "parent_windows": 3600,
+      "all_zero": 1367,
+      "exactly_12_zero": 59,
+      "12_to_15_zero": 287,
+      "eligible": 2233,
+      "not_sampled": 983,
+      "kept": 1250,
+      "actions": 20000,
+      "kept_12_to_15_zero": 164,
+      "devices": 20,
+      "source_unique_states": 933
+    },
+    "test": {
+      "parent_windows": 3600,
+      "all_zero": 1374,
+      "exactly_12_zero": 71,
+      "12_to_15_zero": 277,
+      "eligible": 2226,
+      "not_sampled": 976,
+      "kept": 1250,
+      "actions": 20000,
+      "kept_12_to_15_zero": 140,
+      "devices": 20,
+      "source_unique_states": 918
+    }
+  },
+  "selector_sha256": "4c711f60259914cc376e500d5dfed027564dbb71ba28dc01d37279abb1a899b0"
+}

@@ -1,3 +1,6 @@
 # Preserve the released scientific data and their recorded byte-level digests.
 data/** -text
 results/** -text
+results/**/*.csv whitespace=cr-at-eol
+source-code/data-generation/** -whitespace
+source-code/baselines/baseline_13_PhotonicBayesOpt/upstream/** -whitespace

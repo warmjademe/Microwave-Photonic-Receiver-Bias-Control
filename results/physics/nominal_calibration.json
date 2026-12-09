@@ -1,0 +1,20 @@
+{
+  "source_repository": "https://github.com/warmjademe/Microwave_Photonic_Beamform",
+  "parameter_audit": {
+    "laser_original_checks": 896,
+    "laser_original_matched": 896,
+    "laser_research_checks": 896,
+    "laser_research_matched": 896,
+    "apd_matched": 5,
+    "fixed_loss_matched": true
+  },
+  "short_record": {
+    "source_run": "native_all_lasers_019",
+    "laser_count": 64,
+    "worst_laser_power_error_w": 2.345394180952587e-09,
+    "apd_max_error_a": 7.465848474164094e-09,
+    "apd_relative_rms": 8.863374142412988e-08,
+    "selected_center_hz": 189800000000000.0,
+    "passed": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "splits": {
+    "train": {
+      "devices": 160,
+      "states": 5600,
+      "action_rows": 179200
+    },
+    "validation": {
+      "devices": 20,
+      "states": 700,
+      "action_rows": 22400
+    },
+    "test": {
+      "devices": 20,
+      "states": 700,
+      "action_rows": 22400
+    }
+  },
+  "all_labels_checked": 224000,
+  "exact_replay_device": 81291,
+  "device_splits_disjoint": true,
+  "paired_history_inputs_checked": true
+}

@@ -1,0 +1,85 @@
+{
+ "at": "2026-12-06T12:34:19.478860+00:00",
+ "method": "pixel digitization of rendered PDF figures at 600 dpi",
+ "sources": {
+  "li2014_fig4": {
+   "file": "Li2014_OptExpress_22_4059.pdf",
+   "sha256": "597775ec5e92cfd676fcc1ed7d322fd7f019c96c288c01d48319e7dfb5271d1f",
+   "page": 5,
+   "axis_calibration_max_residual_px": 0.5,
+   "fits": {
+    "25": {
+     "color": "magenta",
+     "threshold_ma": 13.904762879021682,
+     "slope_w_per_a": 0.256332782026266,
+     "points": 282,
+     "rms_residual_mw": 0.09042816631702354,
+     "fit_range_ma": [
+      30.0,
+      90.0
+     ]
+    },
+    "35": {
+     "color": "green",
+     "threshold_ma": 18.522869770000476,
+     "slope_w_per_a": 0.25760220771495584,
+     "points": 210,
+     "rms_residual_mw": 0.11610404934687703,
+     "fit_range_ma": [
+      30.0,
+      90.0
+     ]
+    },
+    "45": {
+     "color": "cyan",
+     "threshold_ma": 20.826727665983352,
+     "slope_w_per_a": 0.24460022150065366,
+     "points": 162,
+     "rms_residual_mw": 0.11685491987198872,
+     "fit_range_ma": [
+      30.0,
+      90.0
+     ]
+    }
+   }
+  },
+  "hl1551a_p255": {
+   "file": "Hitachi_Optodevice_DataBook_ADE-408-001E.pdf",
+   "sha256": "1aa23fb5a43e201bdc7e46bdc7644f5553ff07a434437527c1fbc18207eed6d4",
+   "page": 255,
+   "axis_calibration_max_residual_px": 0.5357142857128565,
+   "fits": {
+    "0": {
+     "threshold_ma": 12.578355934072968,
+     "slope_w_per_a": 0.16345525825600354,
+     "points": 31,
+     "rms_residual_mw": 0.0028850468038710674,
+     "fit_range_ma": [
+      30.0,
+      70.0
+     ]
+    },
+    "25": {
+     "threshold_ma": 15.740945929236105,
+     "slope_w_per_a": 0.15530542963895277,
+     "points": 31,
+     "rms_residual_mw": 0.0013773576422213278,
+     "fit_range_ma": [
+      30.0,
+      75.0
+     ]
+    },
+    "60": {
+     "threshold_ma": 27.607022124236238,
+     "slope_w_per_a": 0.08306779462837266,
+     "points": 124,
+     "rms_residual_mw": 0.002287899932308611,
+     "fit_range_ma": [
+      45.0,
+      110.0
+     ]
+    }
+   }
+  }
+ }
+}

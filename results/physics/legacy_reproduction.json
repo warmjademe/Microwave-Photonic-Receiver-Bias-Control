@@ -1,0 +1,669 @@
+{
+  "check": "drift disabled reproduces legacy receiver",
+  "passed": true,
+  "results": [
+    {
+      "carrier_ghz": 4,
+      "nonlinear_routes": 64,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 4.034256942021793e-15,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 3.811837951723955e-15,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 5,
+      "nonlinear_routes": 64,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 8.266988681481547e-15,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 2.174284133176483e-15,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 6,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 7.462556352088154e-15,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 7,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 9.601755601352202e-15,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 8,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 6.351678932639952e-15,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 9,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 7.465374178479919e-15,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 10,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 8.287784173819341e-15,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 11,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 1.8188869882367104e-14,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 12,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 1.5421216125772645e-14,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 13,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 1.5564109284755554e-14,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 14,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 1.5773795541669444e-14,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 15,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 1.711508599437932e-14,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 16,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 1.3820781441754798e-14,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 17,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 1.3782720815156479e-14,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 18,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 1.3140974153587682e-14,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 19,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 1.690365437021629e-14,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    },
+    {
+      "carrier_ghz": 20,
+      "nonlinear_routes": 0,
+      "band_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "dc_vs_legacy_frame_engine": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "band_device_present_drift_off": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "observation_vs_stored_X": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_code_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "teacher_objectives_vs_stored": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "clean_band_vs_legacy": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "rewritten_delay_path_max_relative_diff": 1.6935351333600378e-14,
+      "cuda_fft_backend": {
+        "band_max_relative_diff": 0.0,
+        "observation_bitwise_equal_to_stored_X": true,
+        "observation_max_relative_diff": 0.0
+      },
+      "probe_codes_unique": 16
+    }
+  ]
+}

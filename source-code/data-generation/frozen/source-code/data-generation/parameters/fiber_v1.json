@@ -1,0 +1,39 @@
+{
+  "schema": "fiber-thermal-v1",
+  "adopted": {
+    "tcd_ps_per_km_k": 37.4,
+    "group_index": 1.468
+  },
+  "sources": {
+    "tcd_ps_per_km_k": {
+      "value": 37.4,
+      "kind": "measured, read directly from local PDF",
+      "citation": "Slavík R. et al., Ultralow thermal sensitivity of phase and propagation delay in hollow core optical fibres, Sci. Rep. 5, 15447 (2015), doi:10.1038/srep15447",
+      "location": "p.3 text and Fig.3 caption; SMF-28e+ at 1535 nm",
+      "local_file": "references_download/Slavik2015_SciRep_srep15447.pdf",
+      "sha256": "66f849c5b68fc7461c906910bf7656279918e8dc6b711e0f156e519f7102b8f1"
+    },
+    "independent_checks": [
+      {"value": 37.5, "unit": "ps/(km K)", "kind": "measured, 250 um tight-buffered fibre, 5-45 C mean",
+       "citation": "Bousonville M. et al., New phase stable optical fiber, Proc. BIW2012, MOPG033, Table 2",
+       "local_file": "references_download/Bousonville_BIW2012_MOPG033.pdf",
+       "sha256": "d8af11e4fc4f513e48c3a468911942ea857d10482caf3b04da3af317d99741d5",
+       "note": "same table: loose-tube cable 42.6, 900 um semi-tight 53.9, 3 mm patch cord 128.3 ps/(km K)"},
+      {"value": 7.9, "unit": "ppm/K (phase, not group delay)", "approx_ps_per_km_k": 39,
+       "citation": "Dangui V. et al., Opt. Express 13, 6669 (2005), Table 3",
+       "local_file": "references_download/Dangui2005_OptExpress_13_6669.pdf",
+       "sha256": "40401518361a40095bdbba55d9f19052aa2a2a14ba8c3e191078313835c95501",
+       "note": "phase sensitivity; conversion to group delay approximate; the paper's conclusion states 8.2"}
+    ],
+    "group_index": {
+      "value": 1.468,
+      "kind": "assumption (typical SMF group index near 1550 nm); not taken from a downloaded document in this project",
+      "use": "only converts the assumed fixed fibre length (2 m) to delay; the drift itself uses the TCD"
+    }
+  },
+  "assumptions": [
+    "every branch has 2.0 m +/- 0.05 m fixed fibre plus fibre delay segments (code x 19.53125 ps); all fibre of the same SMF type",
+    "jacketed patch cords can have larger TCD (128 ps/(km K) in Bousonville Table 2); with 2 m this still gives < 0.3 ps per 1 K",
+    "fibre temperature = delay-module temperature with a small per-branch gradient; no stress or polarization effects"
+  ]
+}

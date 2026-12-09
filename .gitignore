@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv/
+work/
+_build/
+*.so
+/dataset/
+/偏置控制实验结果/

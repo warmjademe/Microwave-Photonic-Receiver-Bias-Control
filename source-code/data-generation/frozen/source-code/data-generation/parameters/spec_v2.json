@@ -1,0 +1,49 @@
+{
+  "schema": "thermal-rx-spec-v2",
+  "reference_temperature_c": 25.0,
+  "carriers_ghz": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+  "carrier_rule": "4-16 GHz, 1 GHz spacing: the 13 channels of the series system (Acta Photonica Sinica 55(3) 0355110); every sample time measures all 13 carriers",
+  "environment_rule": "first train environment of legacy outputs/quality_rank_hybrid_20260925 with power_bin == 3 (index 1, train-3310441795); fixed for all devices and samples",
+  "master_seed": 20261206,
+  "fft_backend": "cuda",
+  "sample_interval_s": 60.0,
+  "laser": {
+    "t0_k": null,
+    "t1_k": null,
+    "dlambda_nm_per_k": null,
+    "fit_file": "parameters/laser_fit_v1.json",
+    "bias_mode": "constant current 25 mA from OSD; no automatic power control"
+  },
+  "fiber": {
+    "tcd_ps_per_km_k": null,
+    "group_index": null,
+    "note": "fixed fibre per branch plus fibre delay segments; same fibre type"
+  },
+  "device_sampling": {
+    "start_c": [20.0, 26.0],
+    "peak_c": [40.0, 50.0],
+    "end_c": [18.0, 26.0],
+    "ramp_up_k_per_min": [0.4, 1.0],
+    "ramp_down_k_per_min": [0.3, 0.7],
+    "soak_s": [1800.0, 3600.0],
+    "hold_start_s": 600.0,
+    "hold_end_s": 1200.0,
+    "tau_plate_s": [180.0, 360.0],
+    "tau_laser_s": [60.0, 180.0],
+    "tau_fiber_s": [300.0, 900.0],
+    "gradient_slope_sd": 0.02,
+    "gradient_random_sd": 0.01,
+    "fiber_gradient_sd": 0.02,
+    "t0_log_sd": 0.05,
+    "t1_log_sd": 0.10,
+    "fiber_length_m": 2.0,
+    "fiber_length_tolerance_m": 0.05
+  },
+  "sensors": {
+    "laser_plate": {"lag_s": 20.0, "bias_sd_k": 0.05, "noise_sd_k": 0.01, "lsb_k": 0.0078125},
+    "delay_module": {"lag_s": 20.0, "bias_sd_k": 0.05, "noise_sd_k": 0.01, "lsb_k": 0.0078125}
+  },
+  "splits": {"train": 32, "validation": 8, "test": 8},
+  "label_search": {"max_sweeps": 6},
+  "probes": "16 public probe controls of the legacy dataset (public.npz probe_controls) plus the current control code"
+}

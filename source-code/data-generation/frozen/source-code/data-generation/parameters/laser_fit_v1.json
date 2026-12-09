@@ -1,0 +1,42 @@
+{
+ "schema": "laser-thermal-fit-v1",
+ "at": "2026-12-06T12:34:27.543104+00:00",
+ "model": "Ith(T)=Ith(25C)exp((T-25)/T0); SE(T)=SE(25C)exp(-(T-25)/T1)",
+ "adopted": {
+  "t0_k": 62.80347204522347,
+  "t1_k": 239.86104675215958,
+  "dlambda_nm_per_k": 0.1
+ },
+ "fit_data": {
+  "citation": "Li S. et al., Opt. Express 22, 4059 (2014), doi:10.1364/OE.22.004059, p.4 (journal p.4062) text",
+  "local_file": "references_download/Li2014_OptExpress_22_4059.pdf",
+  "sha256": "597775ec5e92cfd676fcc1ed7d322fd7f019c96c288c01d48319e7dfb5271d1f",
+  "points": {
+   "25": {
+    "ith_ma": 16.0,
+    "se_w_per_a": 0.25
+   },
+   "45": {
+    "ith_ma": 22.0,
+    "se_w_per_a": 0.23
+   }
+  }
+ },
+ "dlambda": {
+  "value": 0.1,
+  "unit": "nm/K",
+  "citation": "QPhotonics QDFBLD-1550-10 datasheet, p.1 (wavelength temperature tunability, typical)",
+  "local_file": "references_download/QPhotonics_QDFBLD-1550-10.pdf",
+  "sha256": "435c5aadcc258e2401b507bbb64ea40a9ce79259fc3312a2b7a73cfbbb1af696",
+  "checks": [
+   "QPhotonics QDFBLD-1550-5: 0.1 (table) / 0.095 (feature list) nm/K",
+   "Hitachi HL1551A p.258 figure: about 0.09 nm/K (1544.6 nm at 2 C to 1550.0 nm at 60 C)"
+  ]
+ },
+ "alternative_fit_from_digitized_fig4": {
+  "t0_k": 49.50425067747485,
+  "t1_k": 426.8815756812113
+ },
+ "hl1551a_p258_threshold_line_t0_k": 56.59597787122697,
+ "choice_rule": "author-stated text values preferred over figure readings; chosen before comparing hold-out errors"
+}

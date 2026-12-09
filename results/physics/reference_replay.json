@@ -1,0 +1,7 @@
+{
+  "device": 81291,
+  "file": "train/per_device/81291.npz",
+  "sha256": "543d02d82b1c2c5f5211571694289dae1cb0ea8d4c656785cbcc0898efec9b52",
+  "kernel": "full reference",
+  "status": "all arrays identical"
+}

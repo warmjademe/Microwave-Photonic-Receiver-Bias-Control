@@ -1,0 +1,207 @@
+{
+  "reference": "baseline_6_ThermalConditionedNetwork",
+  "comparisons": {
+    "0": {
+      "baseline_6_ThermalConditionedNetwork": {
+        "relative_pct": 0.6576918325043368,
+        "ci": [
+          -2.9479750149932595,
+          4.701699792001388
+        ],
+        "devices_fewer": 11,
+        "devices_more": 9,
+        "devices_equal": 0
+      },
+      "direct_calibrated": {
+        "relative_pct": 0.40092011142633943,
+        "ci": [
+          -0.9477373232979058,
+          1.7483186661567007
+        ],
+        "devices_fewer": 10,
+        "devices_more": 10,
+        "devices_equal": 0
+      },
+      "physical_basic": {
+        "relative_pct": 0.9062684289034562,
+        "ci": [
+          -0.6995298086978624,
+          2.5698711779342482
+        ],
+        "devices_fewer": 13,
+        "devices_more": 7,
+        "devices_equal": 0
+      },
+      "direct_basic": {
+        "relative_pct": 5.401944251994584,
+        "ci": [
+          2.819853392677625,
+          8.30548181780015
+        ],
+        "devices_fewer": 18,
+        "devices_more": 2,
+        "devices_equal": 0
+      }
+    },
+    "1": {
+      "baseline_6_ThermalConditionedNetwork": {
+        "relative_pct": 0.4842396066215837,
+        "ci": [
+          -3.753085736727463,
+          5.081454690029241
+        ],
+        "devices_fewer": 10,
+        "devices_more": 10,
+        "devices_equal": 0
+      },
+      "direct_calibrated": {
+        "relative_pct": 0.6563127889947395,
+        "ci": [
+          -1.058186171679043,
+          2.4938315354750844
+        ],
+        "devices_fewer": 11,
+        "devices_more": 9,
+        "devices_equal": 0
+      },
+      "physical_basic": {
+        "relative_pct": 1.6698708468894763,
+        "ci": [
+          -0.7147832380828494,
+          4.219448858800213
+        ],
+        "devices_fewer": 14,
+        "devices_more": 6,
+        "devices_equal": 0
+      },
+      "direct_basic": {
+        "relative_pct": 5.547762368970888,
+        "ci": [
+          1.8196330307595834,
+          9.654652931481202
+        ],
+        "devices_fewer": 15,
+        "devices_more": 5,
+        "devices_equal": 0
+      }
+    },
+    "2": {
+      "baseline_6_ThermalConditionedNetwork": {
+        "relative_pct": 0.6374589834377442,
+        "ci": [
+          -2.8744095942049794,
+          4.344269685758177
+        ],
+        "devices_fewer": 10,
+        "devices_more": 10,
+        "devices_equal": 0
+      },
+      "direct_calibrated": {
+        "relative_pct": -0.2515071454462392,
+        "ci": [
+          -2.2975424052686444,
+          1.726994212510718
+        ],
+        "devices_fewer": 10,
+        "devices_more": 10,
+        "devices_equal": 0
+      },
+      "physical_basic": {
+        "relative_pct": 0.5759499995457773,
+        "ci": [
+          -1.0384481647359283,
+          2.248828744494953
+        ],
+        "devices_fewer": 13,
+        "devices_more": 7,
+        "devices_equal": 0
+      },
+      "direct_basic": {
+        "relative_pct": 4.742277014131091,
+        "ci": [
+          2.640388067523329,
+          7.114220745732447
+        ],
+        "devices_fewer": 16,
+        "devices_more": 4,
+        "devices_equal": 0
+      }
+    },
+    "3": {
+      "baseline_6_ThermalConditionedNetwork": {
+        "relative_pct": 0.8218164316709853,
+        "ci": [
+          -3.3382425697856157,
+          5.3398153232336085
+        ],
+        "devices_fewer": 12,
+        "devices_more": 8,
+        "devices_equal": 0
+      },
+      "direct_calibrated": {
+        "relative_pct": 0.8336200896749579,
+        "ci": [
+          -1.0927093992327535,
+          2.6998235187070057
+        ],
+        "devices_fewer": 10,
+        "devices_more": 10,
+        "devices_equal": 0
+      },
+      "physical_basic": {
+        "relative_pct": 0.5935314537954484,
+        "ci": [
+          -2.169059547957426,
+          3.2606204255181184
+        ],
+        "devices_fewer": 15,
+        "devices_more": 5,
+        "devices_equal": 0
+      },
+      "direct_basic": {
+        "relative_pct": 5.9320588383271255,
+        "ci": [
+          2.428096497171724,
+          9.487177018997945
+        ],
+        "devices_fewer": 16,
+        "devices_more": 4,
+        "devices_equal": 0
+      }
+    }
+  },
+  "timing": {
+    "mean": 0.5635098594666665,
+    "sd": 0.05997036156454427,
+    "median": 0.524375,
+    "p95": 0.9401744999999998,
+    "by_run": {
+      "1": 0.6280698903999999,
+      "2": 0.5095400752,
+      "3": 0.5529196127999999
+    },
+    "chi": 259.1314285714286,
+    "p": 8.100037044983978e-48,
+    "W": 0.9966593406593408
+  },
+  "scope": {
+    "train": {
+      "windows": 10000,
+      "partial": 3575,
+      "all_passing": 6425,
+      "records": 160000
+    },
+    "validation": {
+      "windows": 1250,
+      "partial": 431,
+      "all_passing": 819,
+      "records": 20000
+    },
+    "test": {
+      "windows": 1250,
+      "partial": 442,
+      "all_passing": 808,
+      "records": 20000
+    }
+  }
+}

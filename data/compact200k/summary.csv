@@ -1,0 +1,4 @@
+split,parent_windows,all_zero,exactly_12_zero,12_to_15_zero,eligible,not_sampled,kept,actions,kept_12_to_15_zero,devices,source_unique_states
+train,28800,11173,514,2178,17627,7627,10000,160000,1226,160,7434
+validation,3600,1367,59,287,2233,983,1250,20000,164,20,933
+test,3600,1374,71,277,2226,976,1250,20000,140,20,918
