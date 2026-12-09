@@ -2,7 +2,7 @@
 
 | Paper item | Inputs and computation | Check |
 | --- | --- | --- |
-| Receiver and motivating example | Two-hold receiver 81265, state 32. Each curve has 16 observations under the same starting conditions. | `tools/audit_examples.py --paper …` checks the plotted BER values and the seven pre-decision inputs. |
+| Receiver and motivating example | Two-hold receiver 81265, state 32. Each hold has 16 candidate observations from the same initial state. | `tools/audit_examples.py --paper …` checks the full BER curves or the paired error-count changes from 36 mA, according to the manuscript's presentation, and checks the pre-decision inputs. |
 | Seven physical effects | Laser threshold and efficiency, bias self-heating, laser wavelength drift, filter-center drift, finite passband and initial detuning, laser intensity noise, additional RF front-end noise. | The production path starts in `simulate_wide.py`. The `frozen/` modules provide its device equations. `results/physics/` holds the nominal short-record comparison, thermal-law checks and paired factor counts. |
 | Physical input/output equivalence | Three carriers, three finite passbands, three temperature conditions, 16 currents. | `check_kernel.py` compares complex responses, optical power, signal current and noise arrays; `check_simulation.py` regenerates the observations and half-window counts for a chosen compact sample. |
 | RQ1 operating range | 10,400 initial states produce 41,600 condition–duration windows. 18,935 have one or more feasible currents, including 3,855 with only some currents feasible. | `tools/audit_grid.py` uses the unfiltered denominator. `audit_examples.py` also checks the 12 GHz duration example and the 207/432 finite-passband reversals in the separate two-hold cohort. |

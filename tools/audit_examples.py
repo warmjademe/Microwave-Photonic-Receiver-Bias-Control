@@ -21,13 +21,23 @@ def main(paper):
     if paper:
         tex=Path(paper).read_text()
         fig=next(block for block in tex.split(r"\begin{figure}") if r"\label{fig:bias}" in block.split(r"\end{figure}",1)[0])
-        curve_data=re.findall(r"\\addplot\[.*?\] coordinates \{([^\n]+?)\};",fig.split(r"\end{figure}",1)[0])
-        assert len(curve_data)==2
-        for duration,line in zip((120,600),curve_data):
-            xy=np.array(re.findall(r"\((\d+),([\d.]+)\)",line),float)
-            ref=actions.loc[(state,duration)]
-            np.testing.assert_array_equal(xy[:,0],ref.index)
-            np.testing.assert_allclose(xy[:,1],100*ref.errors/47760,rtol=0,atol=.00000051)
+        plotted=fig.split(r"\end{figure}",1)[0]
+        if "xbar" in plotted:
+            coordinates=re.findall(r"coordinates\s*\{([^}]+)\};",plotted)
+            points=[(float(y),int(x)) for grid in coordinates for x,y in re.findall(r"\((-?\d+),([\d.]+)\)",grid)]
+            expected=[]
+            for y,hold,current in [(0,600,35),(1,600,40),(2.5,120,35),(3.5,120,40)]:
+                error=actions.loc[(state,hold),"errors"]
+                expected.append((y,error.loc[current]-error.loc[36]))
+            assert sorted(points)==expected
+        else:
+            curve_data=re.findall(r"\\addplot\[.*?\] coordinates \{([^\n]+?)\};",plotted)
+            assert len(curve_data)==2
+            for duration,line in zip((120,600),curve_data):
+                xy=np.array(re.findall(r"\((\d+),([\d.]+)\)",line),float)
+                ref=actions.loc[(state,duration)]
+                np.testing.assert_array_equal(xy[:,0],ref.index)
+                np.testing.assert_allclose(xy[:,1],100*ref.errors/47760,rtol=0,atol=.00000051)
     train=pd.read_csv(two/"train/observations.csv")
     by={}
     for (dev,width),device in train.groupby(["device_id","width_GHz"]):
@@ -55,7 +65,7 @@ def main(paper):
                     np.testing.assert_array_equal(np.flatnonzero(long<=2388)+25,np.arange(33,41))
                     found.append((path.stem,int(z["ids"][i])))
     assert len(found)==1
-    print("Verified the 32 motivation-figure values, two-hold reversal counts, and the 60/120 s eligibility example.",state,found)
+    print("Verified the motivating example, two-hold reversal counts, and the 60/120 s eligibility example.",state,found)
 if __name__=="__main__":
     arg=argparse.ArgumentParser()
     arg.add_argument("--paper")
