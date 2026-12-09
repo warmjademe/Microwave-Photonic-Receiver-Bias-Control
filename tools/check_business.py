@@ -6,7 +6,8 @@ import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'source-code/our-method'))
 from protocol import ROOT,DEST,BITS,obs
 from simulator import g,state_info,state_objects,mids,ACTION
-NAMESPACES=(None,76192317,19034531)
+import json
+NAMESPACES=json.loads((ROOT/"results/test/protocol.json").read_text())["namespaces"]
 def measure(sc,wave,bits,reference):
     """Preserve the blind receiver timing and CMA. One frame-wide quadrant alignment for EVM only."""
     sse=0.
@@ -32,7 +33,7 @@ def work(task):
             snap,_,_=g.state_after(chain,cond[1],tt,ACTION,sec)
             for j,ns in enumerate(NAMESPACES):
                 for b in range(g.BATCHES):
-                    run_seed=[*seed,3,sec,b] if ns is None else [*seed,ns,sec,b]
+                    run_seed=[*seed,ns,sec,b]
                     bank=g.pilot.make_bank(chain.plant,run_seed,10)
                     bits=bank[0][0]; pairs=bits.reshape(len(bits),-1,2)
                     increments=np.array([0,1,3,2])[2*pairs[:,:,0]+pairs[:,:,1]]
@@ -55,9 +56,11 @@ if __name__=='__main__':
     idx=parser.parse_args().index
     row=obs('test').iloc[idx]
     design=pd.read_csv(DEST/'test/sampling_index.csv.gz',float_precision='round_trip').set_index('window_id').loc[row.window_id]
-    records=pd.concat(pd.read_csv(ROOT/f'results/test/{group}/{row.device_id}.csv.gz') for group in ['baselines','business'])
-    selection=records[records.window_id.eq(row.window_id)].sort_values(['method','repeat']).reset_index(drop=True)
-    first=selection[selection.repeat.eq(1)]
-    actual=work((int(row.device_id),[(row,design,first.mA.to_numpy())],list(first.method))).sort_values(['method','repeat']).reset_index(drop=True)
-    pd.testing.assert_frame_equal(actual,selection,rtol=1e-11,atol=1e-12)
-    print('Matched all three payloads, BER counts and constellation error energy for',row.window_id)
+    records = pd.read_csv(ROOT/"results/test/quality_window.csv.gz").rename(columns={"energy":"reference_energy"})
+    selection = records[records.window_id.eq(row.window_id)].sort_values(["method","repeat"]).reset_index(drop=True)
+    first = selection[selection.repeat.eq(1)]
+    assert len(first) == 17 and len(selection) == 51
+    actual = work((int(row.device_id),[(row,design,first.mA.to_numpy())],list(first.method)))
+    actual = actual.sort_values(["method","repeat"]).reset_index(drop=True)
+    pd.testing.assert_frame_equal(actual[selection.columns], selection,rtol=1e-11,atol=1e-12)
+    print("Matched three fresh payloads, error counts and symbol error energies for",row.window_id)

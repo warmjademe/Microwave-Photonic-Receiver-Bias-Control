@@ -19,7 +19,9 @@ def main(paper):
     np.testing.assert_allclose([one.board_read_C,one.board_change_60s_K],[27.977,.016],atol=.00051)
     assert np.allclose([one.rss_ref_dBm,one.combined_W*1e6,one.scatter],[-91.42,4.19,.307],atol=[.005,.005,.0005],rtol=0)
     if paper:
-        curve_data=re.findall(r"\\addplot\[.*?\] coordinates \{([^\n]+?)\};",Path(paper).read_text())
+        tex=Path(paper).read_text()
+        fig=next(block for block in tex.split(r"\begin{figure}") if r"\label{fig:bias}" in block.split(r"\end{figure}",1)[0])
+        curve_data=re.findall(r"\\addplot\[.*?\] coordinates \{([^\n]+?)\};",fig.split(r"\end{figure}",1)[0])
         assert len(curve_data)==2
         for duration,line in zip((120,600),curve_data):
             xy=np.array(re.findall(r"\((\d+),([\d.]+)\)",line),float)

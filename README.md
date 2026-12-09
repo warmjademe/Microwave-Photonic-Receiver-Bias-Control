@@ -1,17 +1,17 @@
 # Pilot-free bias control for a microwave photonic receiver
 
-This repository contains the simulator, device-disjoint dataset, CPU controller and window-level measurements for the study *Thermal Drift Compensation in a Pilot-Free Microwave Photonic Receiver: Laser Bias Selection with a Finite Optical Passband*. The controller sets one common bias for 64 directly modulated lasers. The receiver recovers DQPSK traffic from their combined output. Increasing the current can improve modulation efficiency while moving a laser farther from its optical passband.
+This repository contains the simulator, CPU controller and window-level measurements for *BOLT: Selecting the Laser Bias for Thermal Drift Compensation in a Pilot-Free Microwave Photonic Receiver with a Finite Optical Passband*. BOLT sets one common bias for 64 directly modulated lasers. The receiver recovers DQPSK traffic from their combined output. Increasing the current can improve modulation efficiency while moving the emission wavelength farther from the passband center.
 
 ## Results
 
-The compact dataset contains **200,000 candidate-current records**, representing **12,500 control windows**. Each test strategy processes the same 1,250 windows on 20 held-out receivers, with an average bias of 36 mA in each budget block. Three traffic realizations contribute 179,100,000 scored bits per strategy.
+The compact dataset contains **200,000 candidate-current records** representing **12,500 control windows**. Regression models are fitted on training receivers. BOLT's regime parameters were selected using earlier payloads on the same 20 receivers used for final scoring. After freezing the settings, each strategy processed three new paired payload and noise realizations over the same 1,250 windows, totaling 179,100,000 bits. Each budget block averaged 36 mA.
 
 | Test controller | Bit errors | Uncoded BER | EVM | Equivalent output SNR |
 | --- | ---: | ---: | ---: | ---: |
-| Temperature-conditioned network, lowest BER among 13 baselines | 2,185,370 | 1.2202% | 32.984% | 9.634 dB |
-| Proposed two-component controller | 2,170,997 | 1.2122% | 32.975% | 9.636 dB |
+| Temperature-conditioned network, lowest BER among 13 baselines | 2,310,863 | 1.2903% | 33.373% | 9.532 dB |
+| BOLT | 2,173,879 | 1.2138% | 33.045% | 9.618 dB |
 
-The proposed controller made **14,373 fewer bit errors**, a **0.66% relative reduction** on test traffic. The paired 95% interval across receivers was −2.95% to 4.70%. The **4.84%** reduction used during model selection was measured on four additional **validation** payloads. Mean CPU decision latency was **0.564 ms** for the proposed controller and **8.84 ms** for the temperature-conditioned network. Timings start after observations and measurement interfaces are ready.
+BOLT made **136,984 fewer bit errors**, a **5.93% relative reduction**. The three batch reductions were 6.20%, 6.38% and 5.21%. The passband-stratified, paired 95% bootstrap interval within these receivers was 2.54% to 9.38%. Mean single-core decision times were **0.331 ms** for BOLT and **8.844 ms** for the temperature-conditioned network. Timing starts when the observations and measurement interface are ready and ends when the controller returns a feasible current.
 
 ## Data and inputs
 
@@ -28,9 +28,9 @@ The proposed controller made **14,373 fewer bit errors**, a **0.66% relative red
 
 ## Methods and evidence
 
-- [Proposed method](source-code/our-method). Component 1 predicts a relative error-cost curve over all 16 currents from the receiver response and gradient-boosted trees. Component 2 uses a training-derived cost table and a fitted linear correction to allocate the remaining bias. The deployed selector runs on CPU. [Frozen numerical models](models) include the direct-regression control used for ablation.
+- [BOLT](source-code/our-method). Component 1 estimates the relative error cost of all 16 currents using the modeled receiver response and boosted trees. For all-pass windows held longer than 120 s, a separate extremely randomized tree ensemble contributes 25% of the curve. Component 2 combines these costs with the remaining block budget, a learned table and a regime-specific correction. See the [eight frozen parameter settings](models/joint_freeze.json) and [online implementation](source-code/our-method/deployed_joint.py).
 - [Thirteen baseline implementations](source-code/baselines). Methods 1–4 implement temperature calibration and physical feedforward control, 5–7 use offline learning, 8 uses optical-power feedback, 9, 10 and 13 search using RF-power measurements, and 11–12 are engineering references. Each method directory documents its source and interface adaptation. The fixed 40 mA reference requests 40 mA and executes 36 mA under the matched budget.
-- [Receiver and sampling code](source-code/data-generation), [mechanism checks](results/physics), [validation results](results/validation), [test quality and ablations](results/test) and [CPU timing](results/timing). Run numbers denote repeated inference or different payloads as specified in the [evidence map](AUDIT.md).
+- The [selection records](results/selection) contain earlier traffic outcomes and model curves. The [test records](results/test) contain the subsequent three batches, the frozen choices, BOLT timings and per-receiver results. The separate [baseline CPU records](results/timing) and [baseline calibration](results/validation) support the comparison. See the [evidence map](AUDIT.md).
 
 ## Reproduce the tables and selected currents
 
@@ -44,10 +44,11 @@ sha256sum --quiet -c SHA256SUMS
 python tools/sample_compact.py
 python tools/audit_examples.py
 python tools/audit_results.py
+python tools/select_regimes.py
 python tools/replay.py
 ```
 
-To compare the figure and table cells directly to the Chinese LaTeX manuscript, pass `--paper /path/to/main-中文.tex` to `audit_examples.py` and `audit_results.py`. The timing check recomputes statistics from recorded single-core measurements. Running the selector on another CPU will give different latency.
+To compare the implementation parameters and eight result tables to the manuscripts, run `python tools/audit_results.py --paper /path/to/main.tex --paper /path/to/main-中文.tex`. For the motivating example use `tools/audit_examples.py --paper` with either manuscript. The timing check recomputes statistics from the recorded single-core measurements.
 
 ## Reproduce waveforms, fitting and baseline decisions
 

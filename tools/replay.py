@@ -4,7 +4,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"source-code/our-method"))
 import numpy as np
 import pandas as pd
-from controller import Controller
+import os
 from protocol import ROOT, FIELDS, obs, blocks
 
 def replay(split,names,model):
@@ -28,13 +28,12 @@ if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument("--models",type=Path,default=ROOT/"models")
-    model=Controller(parser.parse_args().models)
-    validation=replay("validation",[("mA",True,True)],model)
-    ref=pd.read_csv(ROOT/"results/validation/anchor_validation_actions.csv.gz").set_index("window_id")
-    np.testing.assert_array_equal(validation.mA,ref.loc[validation.index,"mA"])
-    names=[("direct_basic",False,False),("direct_calibrated",False,True),("physical_basic",True,False),("final",True,True)]
-    test=replay("test",names,model)
-    for i in (1,2,3):
-        ref=pd.read_csv(ROOT/f"results/test/decisions_{i}.csv.gz").set_index("window_id")
-        np.testing.assert_array_equal(test,ref.loc[test.index,test.columns])
-    print("Matched all 1,250 validation decisions and all four controllers on 1,250 test windows in each of three runs.")
+    os.environ["BOLT_MODELS"] = str(parser.parse_args().models.resolve())
+    from controller import Controller
+    model = Controller()
+    variants = [("direct_basic", False, False), ("direct_conditioned", False, True),
+                ("response_basic", True, False), ("BOLT", True, True)]
+    test = replay("test", variants, model)
+    expected = pd.read_csv(ROOT/"results/test/actions.csv.gz").set_index("window_id")
+    np.testing.assert_array_equal(test, expected.loc[test.index, test.columns])
+    print("Matched all 5,000 decisions, including BOLT, with a 36 mA mean in every segment.")

@@ -1,38 +1,28 @@
-"""Frozen two-component controller. Inputs are available before issuing the command."""
-from pathlib import Path
+"""Run BOLT and its factorial ablations with the frozen regime parameters."""
+import json
 import numpy as np
-from kernels import allocate, anchor_curve, forest_curve, pick, pred
-from protocol import ROOT
-
-def arrays(folder, name, keys):
-    with np.load(folder/name, allow_pickle=False) as data:
-        return tuple(data[k] for k in keys.split())
+from deployed_joint import BiasController
+from joint_models import ROOT, arrays, public_features
+from kernels import allocate, anchor_curve, forest_curve, pred
 
 class Controller:
-    def __init__(self, folder=ROOT/"models"):
-        folder=Path(folder)
-        self.grid,self.floor=arrays(folder,"boost_physics.npz","grid floor")
-        self.budget=arrays(folder,"table.npz","table w1 b1 w2 b2")
-        self.response=arrays(folder,"boost_weights.npz","roots children split threshold values base mode")
-        self.response=(*self.response[:5], float(self.response[5]),int(self.response[6]))
-        with np.load(folder/"response_trees.npz") as z:
-            trees=[tuple(z[f"tree_{i}_{j}"] for j in range(5))+(float(z[f"tree_{i}_5"]),) for i in range(3)]
-            self.anchor=(*trees,bool(z["use_anchor"]))
-            self.weight=float(z["mix"])
-        self.coef=arrays(folder,"poly_price.npz","coef")[0].astype(float)
-        self.zero=np.zeros_like(self.coef)
-        self.direct_coef=arrays(folder,"ablation_linear.npz","coef")[0].astype(float)
-        self.direct=arrays(folder,"extra.npz","offsets children split threshold intercept coefficient mu sigma")
+    def __init__(self):
+        spec = json.loads((ROOT / "joint_freeze.json").read_text())["settings"]["bandwidth_and_duration"]
+        self.online = BiasController(spec, ROOT / "extra16.joblib")
+        self.direct = arrays(ROOT, "extra.npz", "offsets children split threshold intercept coefficient mu sigma")
+        self.zero = np.zeros_like(self.online.bolt.coef)
 
-    def select(self,row,left,remaining,physical=True,corrected=True):
+    def select(self, row, left, remaining, physical=True, corrected=True):
+        if physical and corrected:
+            return self.online.select(row, remaining, left)
+        model = self.online.bolt
+        key = str(2 * (1 + int(row[7])) + int(row[8] > 120))
         if physical:
-            a=pred(row,self.grid,self.floor,*self.response)
-            b=anchor_curve(row,self.grid,self.floor/(10**.2),*self.anchor)
-            curve=self.weight*b+(1-self.weight)*a
-            coef=self.coef if corrected else self.zero
+            curve = .5 * pred(row, model.grid, model.floor, *model.model)
+            curve += .5 * anchor_curve(row, model.grid, model.floor/model.amplifier, *model.anchor)
+            if self.online.specs[key]["curve"] == "blend":
+                curve = .75 * curve + .25 * self.online.forest.predict(public_features(row[None, :]))[0]
         else:
-            curve=forest_curve(row,*self.direct)
-            if not corrected:
-                return pick(row,curve,left,remaining,*self.budget)
-            coef=self.direct_coef
-        return allocate(row,curve,left,remaining,self.budget[0],coef,False)
+            curve = forest_curve(row, *self.direct)
+        table, coef = self.online.budget[key] if corrected else (model.table, self.zero)
+        return allocate(row, curve, left, remaining, table, coef, False)

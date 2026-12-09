@@ -1,0 +1,1 @@
+Four optical widths, cross-checked BER/EVM on all executed currents and payloads: 105

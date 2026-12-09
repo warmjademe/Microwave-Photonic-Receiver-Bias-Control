@@ -7,10 +7,13 @@ import pandas as pd
 from protocol import ROOT,FIELDS,BITS,obs,errors
 from fit_response import batch,train,anchor_model,augment,curve_target,hist_arrays
 import fit_budget
+from joint_models import public_features
+from sklearn.ensemble import ExtraTreesRegressor
+import joblib
 
 def main(folder):
     folder.mkdir(parents=True,exist_ok=False)
-    for item in ["boost_physics.npz","extra.npz","ablation_linear.npz"]:
+    for item in ["boost_physics.npz","extra.npz","joint_freeze.json"]:
         shutil.copyfile(ROOT/"models"/item,folder/item)
     f=obs("train")
     x=f[list(FIELDS)].to_numpy(float)
@@ -48,6 +51,13 @@ def main(folder):
     fit_budget.torch.set_num_threads(1)
     fit=fit_budget.fit(f,curves,y,fit_budget.make_table(f,y),False)
     np.savez_compressed(folder/"poly_price.npz",coef=fit.coef.detach().numpy(),quad=False)
+    with np.load(ROOT/"data/training_aux/training_business.npz") as extra:
+        index = pd.Index(extra["ids"]).get_indexer(f.window_id)
+        assert np.all(index >= 0) and len(np.unique(index)) == len(f)
+        label = (y.astype(float) + extra["counts"][index].sum(axis=1)) / 3 * 100 / BITS
+    forest = ExtraTreesRegressor(n_estimators=150, min_samples_leaf=16, max_features=1., random_state=192, n_jobs=5)
+    forest.fit(public_features(x), label - label[:, 11:12])
+    joblib.dump(forest, folder/"extra16.joblib", compress=2)
     print("Saved refitted models to",folder)
 
 if __name__=="__main__":
