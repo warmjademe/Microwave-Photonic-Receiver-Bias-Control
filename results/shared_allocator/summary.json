@@ -1,0 +1,339 @@
+{
+  "metrics": {
+    "BOLT": {
+      "total": {
+        "errors": 2198801,
+        "bits": 179100000,
+        "ber_pct": 1.2276945840312674,
+        "evm_pct": 33.10423267630425,
+        "snr_db": 9.602329483736046
+      },
+      "runs": [
+        {
+          "errors": 684839,
+          "bits": 59700000,
+          "ber_pct": 1.1471340033500836,
+          "evm_pct": 32.67016915699736,
+          "snr_db": 9.7169723372679
+        },
+        {
+          "errors": 770562,
+          "bits": 59700000,
+          "ber_pct": 1.2907236180904522,
+          "evm_pct": 33.44273989918829,
+          "snr_db": 9.513962977320077
+        },
+        {
+          "errors": 743400,
+          "bits": 59700000,
+          "ber_pct": 1.2452261306532664,
+          "evm_pct": 33.195087867771754,
+          "snr_db": 9.578523548663009
+        }
+      ]
+    },
+    "baseline_11_MultivariableLUT": {
+      "total": {
+        "errors": 2671693,
+        "bits": 179100000,
+        "ber_pct": 1.4917325516471245,
+        "evm_pct": 34.26534379295971,
+        "snr_db": 9.302898128741859
+      },
+      "runs": [
+        {
+          "errors": 841236,
+          "bits": 59700000,
+          "ber_pct": 1.409105527638191,
+          "evm_pct": 33.83348760101431,
+          "snr_db": 9.413064645004766
+        },
+        {
+          "errors": 927354,
+          "bits": 59700000,
+          "ber_pct": 1.553356783919598,
+          "evm_pct": 34.58140653277327,
+          "snr_db": 9.223146932057823
+        },
+        {
+          "errors": 903103,
+          "bits": 59700000,
+          "ber_pct": 1.5127353433835846,
+          "evm_pct": 34.37677696812552,
+          "snr_db": 9.274696869775918
+        }
+      ]
+    },
+    "baseline_11_MultivariableLUT_shared": {
+      "total": {
+        "errors": 2600522,
+        "bits": 179100000,
+        "ber_pct": 1.45199441652708,
+        "evm_pct": 34.148021749731065,
+        "snr_db": 9.33268901274468
+      },
+      "runs": [
+        {
+          "errors": 834614,
+          "bits": 59700000,
+          "ber_pct": 1.3980134003350084,
+          "evm_pct": 33.87619801407472,
+          "snr_db": 9.402106744962197
+        },
+        {
+          "errors": 895689,
+          "bits": 59700000,
+          "ber_pct": 1.5003165829145728,
+          "evm_pct": 34.393183348718445,
+          "snr_db": 9.27055250170482
+        },
+        {
+          "errors": 870219,
+          "bits": 59700000,
+          "ber_pct": 1.4576532663316584,
+          "evm_pct": 34.17271302535043,
+          "snr_db": 9.326410810231309
+        }
+      ]
+    },
+    "baseline_5_DMLSurrogate": {
+      "total": {
+        "errors": 2680862,
+        "bits": 179100000,
+        "ber_pct": 1.4968520379676158,
+        "evm_pct": 34.31546170238943,
+        "snr_db": 9.290203069109747
+      },
+      "runs": [
+        {
+          "errors": 839794,
+          "bits": 59700000,
+          "ber_pct": 1.4066901172529314,
+          "evm_pct": 33.84445514166333,
+          "snr_db": 9.41024946343595
+        },
+        {
+          "errors": 931229,
+          "bits": 59700000,
+          "ber_pct": 1.5598475711892796,
+          "evm_pct": 34.633103701759175,
+          "snr_db": 9.210171734042468
+        },
+        {
+          "errors": 909839,
+          "bits": 59700000,
+          "ber_pct": 1.5240184254606366,
+          "evm_pct": 34.46380303581716,
+          "snr_db": 9.252736008254004
+        }
+      ]
+    },
+    "baseline_5_DMLSurrogate_shared": {
+      "total": {
+        "errors": 2308832,
+        "bits": 179100000,
+        "ber_pct": 1.2891300949190396,
+        "evm_pct": 33.37711342726883,
+        "snr_db": 9.531024507608834
+      },
+      "runs": [
+        {
+          "errors": 726743,
+          "bits": 59700000,
+          "ber_pct": 1.2173249581239531,
+          "evm_pct": 32.99832973971098,
+          "snr_db": 9.630160840736057
+        },
+        {
+          "errors": 801446,
+          "bits": 59700000,
+          "ber_pct": 1.3424556113902848,
+          "evm_pct": 33.65620822352535,
+          "snr_db": 9.458696281974563
+        },
+        {
+          "errors": 780643,
+          "bits": 59700000,
+          "ber_pct": 1.3076097152428812,
+          "evm_pct": 33.473347376895525,
+          "snr_db": 9.506017109507814
+        }
+      ]
+    },
+    "baseline_6_ThermalConditionedNetwork": {
+      "total": {
+        "errors": 2310863,
+        "bits": 179100000,
+        "ber_pct": 1.2902640982691234,
+        "evm_pct": 33.3725689243422,
+        "snr_db": 9.532207226373954
+      },
+      "runs": [
+        {
+          "errors": 724949,
+          "bits": 59700000,
+          "ber_pct": 1.214319932998325,
+          "evm_pct": 32.96848055643207,
+          "snr_db": 9.638021361148597
+        },
+        {
+          "errors": 809071,
+          "bits": 59700000,
+          "ber_pct": 1.3552278056951423,
+          "evm_pct": 33.71591468169824,
+          "snr_db": 9.44330107636803
+        },
+        {
+          "errors": 776843,
+          "bits": 59700000,
+          "ber_pct": 1.3012445561139028,
+          "evm_pct": 33.4290510904291,
+          "snr_db": 9.51751902037082
+        }
+      ]
+    },
+    "baseline_7_OpticalGPR": {
+      "total": {
+        "errors": 2566274,
+        "bits": 179100000,
+        "ber_pct": 1.4328721384701284,
+        "evm_pct": 34.31046913119687,
+        "snr_db": 9.291466874844359
+      },
+      "runs": [
+        {
+          "errors": 805954,
+          "bits": 59700000,
+          "ber_pct": 1.3500067001675042,
+          "evm_pct": 33.87547448042641,
+          "snr_db": 9.402292261664218
+        },
+        {
+          "errors": 899371,
+          "bits": 59700000,
+          "ber_pct": 1.5064840871021776,
+          "evm_pct": 34.689378148834024,
+          "snr_db": 9.196069707367842
+        },
+        {
+          "errors": 860949,
+          "bits": 59700000,
+          "ber_pct": 1.4421256281407036,
+          "evm_pct": 34.36166684521599,
+          "snr_db": 9.278515544009512
+        }
+      ]
+    },
+    "baseline_7_OpticalGPR_shared": {
+      "total": {
+        "errors": 2525666,
+        "bits": 179100000,
+        "ber_pct": 1.4101987716359576,
+        "evm_pct": 34.26100312539148,
+        "snr_db": 9.303998510162995
+      },
+      "runs": [
+        {
+          "errors": 793907,
+          "bits": 59700000,
+          "ber_pct": 1.3298274706867672,
+          "evm_pct": 33.83812867265066,
+          "snr_db": 9.411873249311308
+        },
+        {
+          "errors": 887304,
+          "bits": 59700000,
+          "ber_pct": 1.4862713567839196,
+          "evm_pct": 34.657088936784355,
+          "snr_db": 9.204158383386059
+        },
+        {
+          "errors": 844455,
+          "bits": 59700000,
+          "ber_pct": 1.4144974874371858,
+          "evm_pct": 34.282885523759674,
+          "snr_db": 9.298452629780504
+        }
+      ]
+    }
+  },
+  "paired": {
+    "baseline_11_MultivariableLUT": {
+      "BOLT_against_shared": {
+        "relative_fewer_pct": 15.447706268203076,
+        "fewer_errors": 401721,
+        "ci95": [
+          12.088932897915392,
+          18.84464095185845
+        ],
+        "devices_fewer": 20
+      },
+      "shared_against_original": {
+        "relative_fewer_pct": 2.6638913977017564,
+        "fewer_errors": 71171,
+        "ci95": [
+          -1.952460177605,
+          7.089113774524035
+        ],
+        "devices_fewer": 9
+      }
+    },
+    "baseline_5_DMLSurrogate": {
+      "BOLT_against_shared": {
+        "relative_fewer_pct": 4.7656564011586795,
+        "fewer_errors": 110031,
+        "ci95": [
+          2.14929427298852,
+          8.314774277978556
+        ],
+        "devices_fewer": 16
+      },
+      "shared_against_original": {
+        "relative_fewer_pct": 13.877252913428595,
+        "fewer_errors": 372030,
+        "ci95": [
+          10.250051318304962,
+          17.611695196175546
+        ],
+        "devices_fewer": 19
+      }
+    },
+    "baseline_7_OpticalGPR": {
+      "BOLT_against_shared": {
+        "relative_fewer_pct": 12.941734972082608,
+        "fewer_errors": 326865,
+        "ci95": [
+          9.146006527538377,
+          16.888408441863483
+        ],
+        "devices_fewer": 19
+      },
+      "shared_against_original": {
+        "relative_fewer_pct": 1.582371952488315,
+        "fewer_errors": 40608,
+        "ci95": [
+          -3.5727787931549715,
+          7.447363980177511
+        ],
+        "devices_fewer": 7
+      }
+    }
+  },
+  "original_requests": {
+    "baseline_11_MultivariableLUT": {
+      "cpu_requests_differ": 0,
+      "scoring_requests_differ": 0,
+      "scoring_max_delta_mA": 0
+    },
+    "baseline_5_DMLSurrogate": {
+      "cpu_requests_differ": 0,
+      "scoring_requests_differ": 3,
+      "scoring_max_delta_mA": 1
+    },
+    "baseline_7_OpticalGPR": {
+      "cpu_requests_differ": 0,
+      "scoring_requests_differ": 0,
+      "scoring_max_delta_mA": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "BOLT": {
+    "windows": 100,
+    "frames": 36000,
+    "bit_errors": 161411,
+    "frame_error_rate": 0.19075,
+    "top_one_percent_share": 0.4610218634417729
+  },
+  "baseline_6_ThermalConditionedNetwork": {
+    "windows": 100,
+    "frames": 36000,
+    "bit_errors": 162549,
+    "frame_error_rate": 0.1942222222222222,
+    "top_one_percent_share": 0.4575912494078709
+  }
+}

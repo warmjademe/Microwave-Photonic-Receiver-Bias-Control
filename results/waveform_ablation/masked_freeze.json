@@ -1,0 +1,209 @@
+{
+  "group": "bandwidth_by_duration",
+  "settings": {
+    "2": {
+      "curve": "bolt",
+      "continuation": 0.35,
+      "correction": 0.5
+    },
+    "3": {
+      "curve": "bolt",
+      "continuation": 1.55,
+      "correction": 0.0
+    },
+    "102": {
+      "curve": "bolt",
+      "continuation": 1.25,
+      "correction": 1.0
+    },
+    "103": {
+      "curve": "bolt",
+      "continuation": 0.35,
+      "correction": 1.0
+    },
+    "152": {
+      "curve": "bolt",
+      "continuation": 1.55,
+      "correction": 1.0
+    },
+    "153": {
+      "curve": "bolt",
+      "continuation": 0.55,
+      "correction": 0.5
+    },
+    "202": {
+      "curve": "bolt",
+      "continuation": 1.0,
+      "correction": 1.0
+    },
+    "203": {
+      "curve": "bolt",
+      "continuation": 0.55,
+      "correction": 0.5
+    }
+  },
+  "fallback": {
+    "curve": "bolt",
+    "continuation": 1.25,
+    "correction": 1.0
+  },
+  "all_groups": {
+    "global": {
+      "errors": 547444,
+      "parameters": {
+        "0": {
+          "curve": "bolt",
+          "continuation": 1.25,
+          "correction": 1.0
+        }
+      }
+    },
+    "bandwidth": {
+      "errors": 544616,
+      "parameters": {
+        "0": {
+          "curve": "bolt",
+          "continuation": 0.2,
+          "correction": 1.0
+        },
+        "50": {
+          "curve": "bolt",
+          "continuation": 1.25,
+          "correction": 1.0
+        },
+        "75": {
+          "curve": "bolt",
+          "continuation": 1.25,
+          "correction": 0.5
+        },
+        "100": {
+          "curve": "bolt",
+          "continuation": 1.0,
+          "correction": 1.0
+        }
+      }
+    },
+    "duration": {
+      "errors": 539385,
+      "parameters": {
+        "0": {
+          "curve": "bolt",
+          "continuation": 1.55,
+          "correction": 1.0
+        },
+        "1": {
+          "curve": "bolt",
+          "continuation": 0.35,
+          "correction": 1.0
+        }
+      }
+    },
+    "narrow_by_duration": {
+      "errors": 536388,
+      "parameters": {
+        "0": {
+          "curve": "bolt",
+          "continuation": 1.55,
+          "correction": 1.0
+        },
+        "1": {
+          "curve": "bolt",
+          "continuation": 0.55,
+          "correction": 0.5
+        },
+        "2": {
+          "curve": "bolt",
+          "continuation": 1.25,
+          "correction": 1.0
+        },
+        "3": {
+          "curve": "bolt",
+          "continuation": 0.35,
+          "correction": 1.0
+        }
+      }
+    },
+    "bandwidth_by_duration": {
+      "errors": 534465,
+      "parameters": {
+        "2": {
+          "curve": "bolt",
+          "continuation": 0.35,
+          "correction": 0.5
+        },
+        "3": {
+          "curve": "bolt",
+          "continuation": 1.55,
+          "correction": 0.0
+        },
+        "102": {
+          "curve": "bolt",
+          "continuation": 1.25,
+          "correction": 1.0
+        },
+        "103": {
+          "curve": "bolt",
+          "continuation": 0.35,
+          "correction": 1.0
+        },
+        "152": {
+          "curve": "bolt",
+          "continuation": 1.55,
+          "correction": 1.0
+        },
+        "153": {
+          "curve": "bolt",
+          "continuation": 0.55,
+          "correction": 0.5
+        },
+        "202": {
+          "curve": "bolt",
+          "continuation": 1.0,
+          "correction": 1.0
+        },
+        "203": {
+          "curve": "bolt",
+          "continuation": 0.55,
+          "correction": 0.5
+        }
+      }
+    }
+  },
+  "assets": {
+    "boost_weights.npz": "6110934c7a6527699b988c4f5b77e5d86e66e5bfb6f5a87767593c8147ae4af3",
+    "boost_physics.npz": "5afe96cd5f405d26ef1bcd33e7b97add3fb4e352df2a6bcb9dac2545d63da6c5",
+    "table.npz": "d0829fe6c818cc94e57cf2d7332c40dcb2b84c408f4cd62c60a6a0174084ff92",
+    "poly_price.npz": "2fae3e1aa031d39dde303501516fbae971341e74747bd13926c5883c89f4b20a",
+    "response_trees.npz": "af935afc366558dc76cadac1149393310f2df638814771c0381a13a78d9357a7",
+    "extra.npz": "08d268d6c30401ffa4847af01ab4336fcc913d8ed1c1b24081f61ff701710a55",
+    "extra16.joblib": "066e98cb471d35d5d3e5537c9a7c39e56c77fb3ef5e4ed5aeee1f6a61c376949",
+    "gain.joblib": "4eb0c59c096cc7e18452d906d8a087e2ec6f697231570ea1c8518c45a676c90a",
+    "protocol.json": "878ef98296153db342ae780c1f387756b59dedd1cfbf5fa6d9ce904ce116e6d7"
+  },
+  "dataset": "f64371a51fb10f583e316758e9ba72dd89c8826af7aac34d704b9bdb1f3d0a70",
+  "devices": [
+    81206,
+    81208,
+    81212,
+    81220,
+    81224,
+    81239,
+    81248,
+    81292,
+    81299,
+    81307,
+    81314,
+    81321,
+    81324,
+    81335,
+    81346,
+    81354,
+    81375,
+    81378,
+    81390,
+    81397
+  ],
+  "windows": 1250,
+  "bits": 59700000,
+  "program": "22e705e7cb98bc08a5588577755f44ace5fe51678ee2f315bb5ad52902f1d568"
+}

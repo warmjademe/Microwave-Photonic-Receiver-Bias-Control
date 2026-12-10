@@ -4,7 +4,7 @@ This repository contains the simulator, CPU controller and window-level measurem
 
 ## Results
 
-The compact dataset contains **200,000 candidate-current records** representing **12,500 control windows**. The regression weights use 160 training receivers. On a separate set of 20 validation receivers, the current release selects the grouping and its settings by total bit errors. It freezes those choices before computing the 1,250 test decisions and scoring three paired payload and noise realizations per window. The 20 test receivers and the three original traffic batches also appeared in earlier model development and analysis. Every tested budget block averaged 36 mA.
+The compact dataset contains **200,000 candidate-current records** representing **12,500 control windows**. The regression weights use 160 training receivers. On a separate set of 20 validation receivers, the current release selects the grouping and its settings by total bit errors. It freezes those choices before computing the 1,250 test decisions and scoring three paired payload and noise realizations per window. This evaluation replays the receivers and payload records used in earlier comparisons of candidate controllers. Every tested budget block averaged 36 mA.
 
 | Test controller | Bit errors | Uncoded BER | EVM | Equivalent output SNR |
 | --- | ---: | ---: | ---: | ---: |
@@ -12,6 +12,10 @@ The compact dataset contains **200,000 candidate-current records** representing 
 | BOLT, validation-selected settings | 2,198,801 | 1.2277% | 33.104% | 9.602 dB |
 
 BOLT made **112,062 fewer bit errors** over 179,100,000 bits, a **4.85% relative reduction**. The three batch reductions were 5.53%, 4.76% and 4.30%. A paired bootstrap that resampled receivers within each optical passband gave a 95% interval of 1.59% to 8.33%. The [validation protocol and results](results/validation_protocol) include the full ranking, ablations, candidate scores, window decisions and uncertainty estimates.
+
+The DML surrogate reached 1.2891% BER when given the same frozen budget allocator as BOLT. BOLT made 4.77% fewer errors in that comparison. Removing combined output power and constellation dispersion, then retraining from the raw inputs, increased BOLT's BER to 1.2533%. [Shared allocator](results/shared_allocator/summary.json) · [Waveform ablation](results/waveform_ablation/summary.json)
+
+In a separate simulation on 20 new receivers, residual heat carried across eight consecutive windows per trajectory. At the same mean current, pooled BER was 3.2561% for BOLT, 3.2395% for the temperature-conditioned network and 3.1335% for constant 36 mA. Each policy received 15,283,200 bits. [Continuous thermal histories](source-code/closed-loop/README.md)
 
 The frozen controller used a mean of **0.425 ms** and a 95th percentile of **1.950 ms** per decision over three passes on one CPU core. The [timings and interpretation results](results/validation_explanation) include 3,750 individual calls, the paired budget-policy replay and the model's predicted preference between 32 and 40 mA.
 

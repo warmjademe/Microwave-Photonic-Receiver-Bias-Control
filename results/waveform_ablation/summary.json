@@ -1,0 +1,105 @@
+{
+  "facts": "Same simulator outcomes, original 13-baseline study; full vs train-refitted BOLT with both combined output power and constellation dispersion replaced at source by training constants. Reference-antenna input power is retained.",
+  "current_per_block_mA": 36,
+  "scope": "Retrospective comparison on the same previously studied 20 receivers and 1,250 windows.",
+  "masking": {
+    "training_windows": 10000,
+    "training_receivers": 160,
+    "raw_input_constants": {
+      "combined_W": 5.994442772743304e-05,
+      "scatter": 0.17721344952873008
+    }
+  },
+  "records": 7500,
+  "windows": 1250,
+  "devices": 20,
+  "payload_batches": 3,
+  "frozen_groups": {
+    "full": "bandwidth_by_duration",
+    "without_waveform": "bandwidth_by_duration"
+  },
+  "decision_hashes": {
+    "full": "8a782c493ef54e34042f56b5cc3af97f863a07f134ac0d54e8b52101b020a1ed",
+    "without_waveform": "87ed593d351030ec568dd580d222e9ee2508f60701b2d322f81b32bebd6e9621"
+  },
+  "masked_frozen_sha256": "bf8850d6417e0773da4550f82d948fe52a2a1bd7a1f26972fae70afdae575a49",
+  "masked_oof_sha256": "dece30a1016419ec1a2d934888df4cb20cfd3fb879652c42ddd078641503ab51",
+  "errors_saved_by_measuring": 45846,
+  "relative_errors_saved_vs_without_pct": 2.0424592374658435,
+  "interval95_device_bootstrap_pct": [
+    0.31333588303651605,
+    3.9353522470995124
+  ],
+  "device_wins_ties_losses": [
+    14,
+    0,
+    6
+  ],
+  "windows_changed": 531,
+  "pooled": {
+    "full": {
+      "errors": 2198801,
+      "bits": 179100000,
+      "BER_pct": 1.2276945840312674,
+      "EVM_pct": 33.10423267630425,
+      "SNR_db": 9.602329483736046
+    },
+    "without_waveform": {
+      "errors": 2244647,
+      "bits": 179100000,
+      "BER_pct": 1.2532925739810161,
+      "EVM_pct": 33.18633241553251,
+      "SNR_db": 9.580814819081684
+    }
+  },
+  "batches": {
+    "1": {
+      "full": {
+        "errors": 684839,
+        "bits": 59700000,
+        "BER_pct": 1.1471340033500836,
+        "EVM_pct": 32.67016915699736,
+        "SNR_db": 9.7169723372679
+      },
+      "without_waveform": {
+        "errors": 700783,
+        "bits": 59700000,
+        "BER_pct": 1.1738408710217756,
+        "EVM_pct": 32.75826626650884,
+        "SNR_db": 9.693581827373372
+      }
+    },
+    "2": {
+      "full": {
+        "errors": 770562,
+        "bits": 59700000,
+        "BER_pct": 1.2907236180904522,
+        "EVM_pct": 33.44273989918829,
+        "SNR_db": 9.513962977320077
+      },
+      "without_waveform": {
+        "errors": 782193,
+        "bits": 59700000,
+        "BER_pct": 1.3102060301507539,
+        "EVM_pct": 33.48925017622714,
+        "SNR_db": 9.501891523954836
+      }
+    },
+    "3": {
+      "full": {
+        "errors": 743400,
+        "bits": 59700000,
+        "BER_pct": 1.2452261306532664,
+        "EVM_pct": 33.195087867771754,
+        "SNR_db": 9.578523548663009
+      },
+      "without_waveform": {
+        "errors": 761671,
+        "bits": 59700000,
+        "BER_pct": 1.2758308207705193,
+        "EVM_pct": 33.30711772923697,
+        "SNR_db": 9.549258957372615
+      }
+    }
+  }
+}

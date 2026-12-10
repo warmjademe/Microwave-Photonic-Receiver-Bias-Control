@@ -1,0 +1,16 @@
+{
+  "continuous_fewer_bits": -2542,
+  "common36_fewer_bits": 20906,
+  "change_in_fewer_bits": -23448,
+  "change_in_ber_advantage_percentage_points": -0.15342336683417085,
+  "paired_bootstrap_95_pp": [
+    -0.3696032244556114,
+    0.03404440823911218
+  ],
+  "equal_fixed36_waveform_features_errors_and_state_rows": 320,
+  "rows_with_changed_decisions": {
+    "BOLT": 58,
+    "ThermalNet": 15,
+    "Fixed36": 0
+  }
+}

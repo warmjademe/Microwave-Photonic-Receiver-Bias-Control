@@ -45,12 +45,14 @@ def instruments(row,design,cache):
     return mono,pm,seed
 
 
-def direct(name,n):
+def direct(name,n,*,return_costs=False,numeric_path=None):
+    if return_costs and n!=5:
+        raise ValueError("Only the DML surrogate exposes a per-current error prediction here.")
     if n not in (5,6):
         with (BASE/'models'/(name+'.pkl')).open('rb') as f: return cloudpickle.load(f)
     # The published closures hard-code CUDA. Use exactly the frozen layer weights,
     # feature encoding and rounding, changing tensor placement to CPU.
-    numeric=ROOT/'work/baseline-neural-weights.npz'
+    numeric=Path(numeric_path) if numeric_path is not None else ROOT/'work/baseline-neural-weights.npz'
     if numeric.exists():
         tag='dml' if n==5 else 'nakai'
         with np.load(numeric,allow_pickle=False) as bank:
@@ -67,7 +69,8 @@ def direct(name,n):
             z=np.broadcast_to(tokens[:,None],(len(v),16,2,tokens.shape[-1]))
             a=np.broadcast_to(np.arange(16)[None,:,None,None]/15.,(len(v),16,2,1)).copy();a[:,:,0,0]=0
             x=torch.as_tensor(np.concatenate((z,a),axis=-1),dtype=torch.float32).flatten(0,1)
-            return net(x).reshape(-1,16).argmin(1).numpy()+25
+            costs=net(x).reshape(-1,16)
+            return costs.numpy() if return_costs else costs.argmin(1).numpy()+25
     else:
         lo,span=spec['lo'],spec['span'];net=ThermalNet(spec['weights']['input_adapter.weight'].shape[1])
         def infer(v):

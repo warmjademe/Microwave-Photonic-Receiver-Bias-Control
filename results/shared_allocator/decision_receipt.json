@@ -1,0 +1,11 @@
+{
+  "decisions": "6fe7d736d44c0f50d7db3904072626d3312a87dcf357dfc6830cd6752de99038",
+  "curves": "7c3b379b88e59c0c1e6f0844369148996e7a4aef5f88be035c19e82148e66c32",
+  "protocol": "56959e4ac50a76c39fb326126a4bbb94be3a9c08b1cb516397a9a156e8b80156",
+  "dml": "6cc35ac56623f8e98008c29963609a10971c685cd9c5e2eca6e69842b652017e",
+  "gpr": "929abe5a544292e2acc5ac7ee74a5ecd4629bff1cb1be678bdf536ced22d28d5",
+  "formula": "100 * (predicted BER at each current - predicted BER at 36 mA)",
+  "blocks": 90,
+  "windows": 1250,
+  "train_windows": 10000
+}

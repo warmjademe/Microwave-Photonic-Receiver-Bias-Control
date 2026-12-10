@@ -2,7 +2,7 @@
 import numpy as np
 
 
-def fit_lookup(x, costs, detailed):
+def fit_lookup(x, costs, detailed, *, return_costs=False):
     def keys(r):
         rf,temp,trend,current,rss,power,scatter,width,hold = r
         t = int(np.floor((temp+0.5)))
@@ -27,6 +27,6 @@ def fit_lookup(x, costs, detailed):
                 if key in stats:
                     total,count = stats[key]
                     curve=(total+4*curve)/(count+4)
-            rows.append(curve.argmin())
-        return np.asarray(rows)+25
+            rows.append(curve if return_costs else curve.argmin())
+        return np.asarray(rows) if return_costs else np.asarray(rows)+25
     return predict

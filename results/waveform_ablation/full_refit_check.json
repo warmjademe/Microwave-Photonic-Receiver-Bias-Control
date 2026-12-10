@@ -1,0 +1,8 @@
+{
+  "test_windows_checked": 1250,
+  "different_current_choices": 0,
+  "identical_frozen_settings": true,
+  "result": "Full-model refit reproduced all released full BOLT actions with observed waveforms.",
+  "public_decision_sha256": "8a782c493ef54e34042f56b5cc3af97f863a07f134ac0d54e8b52101b020a1ed",
+  "refitted_decision_sha256": "8a782c493ef54e34042f56b5cc3af97f863a07f134ac0d54e8b52101b020a1ed"
+}

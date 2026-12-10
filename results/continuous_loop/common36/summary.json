@@ -1,0 +1,182 @@
+{
+  "total_devices": 20,
+  "trajectory_pairs": 40,
+  "physical_windows_per_policy": 320,
+  "ber_percent": {
+    "BOLT": 3.1402782139865995,
+    "ThermalNet": 3.277068938442211,
+    "Fixed36": 3.1334602701005023
+  },
+  "comparisons": {
+    "ThermalNet": {
+      "fewer_errors": 20906,
+      "relative_reduction_percent": 4.174179030870077,
+      "paired_device_bootstrap_95_percent": [
+        -2.201317805411895,
+        10.104175067554173
+      ],
+      "device_directions": {
+        "fewer": 9,
+        "tied": 8,
+        "more": 3
+      },
+      "trajectory_directions": {
+        "fewer": 13,
+        "tied": 18,
+        "more": 9
+      },
+      "window_directions": {
+        "fewer": 68,
+        "tied": 190,
+        "more": 62
+      },
+      "per_hold_fewer_bits": {
+        "120": 12234,
+        "600": 8672
+      }
+    },
+    "Fixed36": {
+      "fewer_errors": -1042,
+      "relative_reduction_percent": -0.21758513906029112,
+      "paired_device_bootstrap_95_percent": [
+        -6.02038472974004,
+        3.2267565309935855
+      ],
+      "device_directions": {
+        "fewer": 5,
+        "tied": 9,
+        "more": 6
+      },
+      "trajectory_directions": {
+        "fewer": 10,
+        "tied": 19,
+        "more": 11
+      },
+      "window_directions": {
+        "fewer": 102,
+        "tied": 165,
+        "more": 53
+      },
+      "per_hold_fewer_bits": {
+        "120": -6246,
+        "600": 5204
+      }
+    }
+  },
+  "devices": {
+    "920400": {
+      "BOLT": 2,
+      "Fixed36": 2,
+      "ThermalNet": 2
+    },
+    "920401": {
+      "BOLT": 56979,
+      "Fixed36": 58520,
+      "ThermalNet": 55537
+    },
+    "920402": {
+      "BOLT": 0,
+      "Fixed36": 0,
+      "ThermalNet": 0
+    },
+    "920403": {
+      "BOLT": 52936,
+      "Fixed36": 56152,
+      "ThermalNet": 60153
+    },
+    "920404": {
+      "BOLT": 2,
+      "Fixed36": 0,
+      "ThermalNet": 2
+    },
+    "920405": {
+      "BOLT": 69220,
+      "Fixed36": 72826,
+      "ThermalNet": 74615
+    },
+    "920406": {
+      "BOLT": 0,
+      "Fixed36": 0,
+      "ThermalNet": 0
+    },
+    "920407": {
+      "BOLT": 90068,
+      "Fixed36": 89994,
+      "ThermalNet": 90110
+    },
+    "920408": {
+      "BOLT": 89,
+      "Fixed36": 89,
+      "ThermalNet": 105
+    },
+    "920409": {
+      "BOLT": 79281,
+      "Fixed36": 78468,
+      "ThermalNet": 82436
+    },
+    "920410": {
+      "BOLT": 0,
+      "Fixed36": 0,
+      "ThermalNet": 0
+    },
+    "920411": {
+      "BOLT": 38485,
+      "Fixed36": 29927,
+      "ThermalNet": 31199
+    },
+    "920412": {
+      "BOLT": 0,
+      "Fixed36": 0,
+      "ThermalNet": 1017
+    },
+    "920413": {
+      "BOLT": 26352,
+      "Fixed36": 27405,
+      "ThermalNet": 30183
+    },
+    "920414": {
+      "BOLT": 0,
+      "Fixed36": 0,
+      "ThermalNet": 0
+    },
+    "920415": {
+      "BOLT": 20597,
+      "Fixed36": 20709,
+      "ThermalNet": 26499
+    },
+    "920416": {
+      "BOLT": 0,
+      "Fixed36": 0,
+      "ThermalNet": 0
+    },
+    "920417": {
+      "BOLT": 28884,
+      "Fixed36": 28857,
+      "ThermalNet": 35022
+    },
+    "920418": {
+      "BOLT": 0,
+      "Fixed36": 0,
+      "ThermalNet": 0
+    },
+    "920419": {
+      "BOLT": 17040,
+      "Fixed36": 15944,
+      "ThermalNet": 13961
+    }
+  },
+  "seed": 71422801,
+  "windows_per_trajectory": 8,
+  "holds_s": [
+    120,
+    600
+  ],
+  "thermal_history": "common36",
+  "model_input_policy": "waveform at each policy's previous applied current and the specified thermal state",
+  "sha256": {
+    "script": "ba3ed2f641eef2497a2d3aa301597ff2dfea42946db34d4c15d3944bb83f5750",
+    "baseline_weights": "6b4da286c77f2c02cc4e420391cdf7895234622a1c77bf91f439f441be12ff59",
+    "freeze": "56959e4ac50a76c39fb326126a4bbb94be3a9c08b1cb516397a9a156e8b80156",
+    "calibration": "ee520472225e43a80d8fdc5d6763f7a1923971219cb05914662395f9938baaa3"
+  }
+}

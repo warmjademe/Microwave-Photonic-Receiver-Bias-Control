@@ -1,0 +1,21 @@
+{
+  "training_windows": 10000,
+  "weights": {
+    "single_current": {
+      "parameters": 5089,
+      "sha256": "b2e837ec56155e83b0127d90d566f42ab6ccbe6abe586a9dd4b4f34ffa175eee"
+    },
+    "cost_curve": {
+      "parameters": 5584,
+      "sha256": "441010db870c6ba6dcda2b47da9bff300148e379409e992a0ebc7bfb66d9d074"
+    }
+  },
+  "epochs": 200,
+  "seed": 20261208,
+  "batch": 512,
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "ties": 5151,
+  "source": "25fefbf6b78c4bb77a38ffa3d19f670663c79c66029d3d9135e7c5886184ae8a",
+  "normalization": "96dfd93c9b54d3bdec9c36aea8649f9c57ad5b654e271909778745cac850763b"
+}

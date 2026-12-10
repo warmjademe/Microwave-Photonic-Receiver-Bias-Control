@@ -1,0 +1,104 @@
+{
+  "devices": [
+    81203,
+    81211,
+    81235,
+    81243,
+    81290,
+    81306,
+    81323,
+    81333,
+    81338,
+    81339
+  ],
+  "current_mA": [
+    32,
+    40
+  ],
+  "plate_C": [
+    25,
+    28
+  ],
+  "rf_GHz": 16,
+  "input_dBm": -89,
+  "filter_GHz": 50,
+  "hold_s": 600,
+  "hold_midpoints_s": [
+    100,
+    300,
+    500
+  ],
+  "batch_namespaces": [
+    8101,
+    8102,
+    8103
+  ],
+  "fast_tau_s": 0.001,
+  "nominal_heat_K_per_mA": 0.094875,
+  "threshold_Fig4_mA": [
+    13.904762879021682,
+    18.522869770000476,
+    20.826727665983352
+  ],
+  "settings": {
+    "reference": {
+      "fast_share": 0.0,
+      "heat_scale": 1.0,
+      "laser_nm_K": 0.1,
+      "awg_nm_K": 0.0082,
+      "threshold_law": "published"
+    },
+    "fast25_slow75": {
+      "fast_share": 0.25,
+      "heat_scale": 1.0,
+      "laser_nm_K": 0.1,
+      "awg_nm_K": 0.0082,
+      "threshold_law": "published"
+    },
+    "fast50_slow50": {
+      "fast_share": 0.5,
+      "heat_scale": 1.0,
+      "laser_nm_K": 0.1,
+      "awg_nm_K": 0.0082,
+      "threshold_law": "published"
+    },
+    "heat_minus25pct": {
+      "fast_share": 0.0,
+      "heat_scale": 0.75,
+      "laser_nm_K": 0.1,
+      "awg_nm_K": 0.0082,
+      "threshold_law": "published"
+    },
+    "heat_plus25pct": {
+      "fast_share": 0.0,
+      "heat_scale": 1.25,
+      "laser_nm_K": 0.1,
+      "awg_nm_K": 0.0082,
+      "threshold_law": "published"
+    },
+    "awg_11pm_K": {
+      "fast_share": 0.0,
+      "heat_scale": 1.0,
+      "laser_nm_K": 0.1,
+      "awg_nm_K": 0.011,
+      "threshold_law": "published"
+    },
+    "laser_90pm_K": {
+      "fast_share": 0.0,
+      "heat_scale": 1.0,
+      "laser_nm_K": 0.09,
+      "awg_nm_K": 0.0082,
+      "threshold_law": "published"
+    },
+    "threshold_Fig4_piecewise": {
+      "fast_share": 0.0,
+      "heat_scale": 1.0,
+      "laser_nm_K": 0.1,
+      "awg_nm_K": 0.0082,
+      "threshold_law": "Fig4_piecewise"
+    }
+  },
+  "archive_counts_matched": 120,
+  "archive_sha256": "a4c006748448bbf32aba2ef728404d63cba5c5ea61ac5cd70a6622edd686ba50",
+  "code_sha256": "e42bc5f74681793b5b8d6284dab66b3c15b822f6f5e4f431ddc0c18e346b1d6c"
+}
