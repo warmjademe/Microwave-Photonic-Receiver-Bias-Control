@@ -34,8 +34,8 @@ def access_guard(event, args):
         if short.startswith(('data/','results/','models/')):
             READS.add(short)
     if STEP in ('fit', 'select', 'decide'):
-        blocked = ['/results/selection/', '/results/rq5/', '/results/test/', '/results/validation/',
-                   '/joint_freeze.json','/models/validation_freeze.json']
+        blocked = ['/results/rq5/', '/results/test/', '/results/validation/',
+                   '/results/validation_protocol/frozen.json', '/results/validation_protocol/results.json']
         if STEP != 'decide':
             blocked.append('/test/')
         else:
@@ -54,7 +54,7 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from protocol import BITS, FIELDS, DEST, blocks, errors, obs
 from joint_models import ROOT, Candidate, arrays, public_features
 from kernels import anchor_curve, forest_curve, pred
-from select_regimes import allocate_blocks as actions_for
+from allocate_blocks import allocate_blocks as actions_for
 
 
 def ordered(f):

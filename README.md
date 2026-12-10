@@ -30,11 +30,11 @@ The frozen controller used a mean of **0.425 ms** and a 95th percentile of **1.9
 
 ## Methods and evidence
 
-- The [paired simulation records](results/rq5) include all-current traffic, temperature and passband comparisons. The [current interpretability analysis](source-code/validation-explanation) uses the [window-level decisions and outcomes](results/validation_protocol). The [earlier analysis](source-code/rq5-interpretability) is available with the historical flag.
+- The [paired simulation records](results/rq5) include all-current traffic, temperature and passband comparisons. The [interpretability analysis](source-code/validation-explanation) uses the [window-level decisions and outcomes](results/validation_protocol).
 
 - [BOLT](source-code/our-method). Component 1 estimates the relative error cost of all 16 currents using the modeled receiver response and boosted trees. In both all-pass hold-time groups, an extremely randomized tree ensemble contributes 25% of the curve. Component 2 combines these costs with the remaining block budget, a learned table and a regime-specific correction. See the [eight validation-selected settings](results/validation_protocol/frozen.json) and [online implementation](source-code/our-method/controller.py).
 - [Thirteen baseline implementations](source-code/baselines). Methods 1–4 implement temperature calibration and physical feedforward control, 5–7 use offline learning, 8 uses optical-power feedback, 9, 10 and 13 search using RF-power measurements, and 11–12 are engineering references. Each method directory documents its source and interface adaptation. The fixed 40 mA reference requests 40 mA and executes 36 mA under the matched budget.
-- The [historical selection records](results/selection) and [historical test records](results/test) document the earlier same-receiver selection protocol and its 5.93% result. Its 0.331 ms mean time is specific to that configuration. The separate [baseline CPU records](results/timing) and [baseline calibration](results/validation) support both protocols. See the [evidence map](AUDIT.md).
+- The [baseline CPU records](results/timing), [baseline calibration](results/validation) and [13 baseline scoring records](results/test/baseline_quality.csv.gz) support the comparison. The [earlier release](https://github.com/warmjademe/Microwave-Photonic-Receiver-Bias-Control/tree/3f6af0f203ecaeae15281e363ae0bad7c0e0ccf4) preserves the prior selection protocol, its freeze and the corresponding reproduction commands. See the [evidence map](AUDIT.md).
 
 ## Reproduce the tables and selected currents
 
@@ -53,7 +53,7 @@ python tools/validation_protocol.py score
 python tools/audit_results.py
 ```
 
-Selection refits the gain-curve candidate on training data and evaluates 63 candidates per stratum on the validation split. Replay reads the resulting freeze and the pre-decision test observations. Scoring reads the paired error counts and error energies after the decisions are recorded. Outputs go to `work/validation_protocol/`. The audit independently reproduces the distributed decisions and paired results. Add `--paper PATH` to check headline values against a manuscript. For historical results use `--historical` on the selection, replay or audit command.
+Selection refits the gain-curve candidate on training data and evaluates 63 candidates per stratum on the validation split. Replay reads the resulting freeze and the pre-decision test observations. Scoring reads the paired error counts and error energies after the decisions are recorded. Outputs go to `work/validation_protocol/`. The audit independently reproduces the distributed decisions and paired results. Add `--paper PATH` to check headline values against a manuscript.
 
 ## Reproduce waveforms, fitting and baseline decisions
 

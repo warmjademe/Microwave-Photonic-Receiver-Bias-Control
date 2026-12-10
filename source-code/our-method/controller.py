@@ -1,5 +1,6 @@
 """Run BOLT and its factorial ablations with the frozen regime parameters."""
 import json
+from pathlib import Path
 import numpy as np
 import joblib
 from deployed_joint import BiasController
@@ -8,16 +9,10 @@ from protocol import ROOT as PROJECT
 from kernels import allocate, anchor_curve, forest_curve, pred
 
 class Controller:
-    def __init__(self, historical=False, freeze_path=None, gain_path=None):
-        if historical:
-            spec = json.loads((ROOT / "historical/joint_freeze.json").read_text())["settings"]["bandwidth_and_duration"]
-            self.group="bandwidth_by_duration"
-            self.fallback=None
-        else:
-            from pathlib import Path
-            path=Path(freeze_path) if freeze_path else PROJECT/"results/validation_protocol/frozen.json"
-            freeze=json.loads(path.read_text())
-            self.group,self.fallback,spec=freeze["group"],freeze["fallback"],freeze["settings"]
+    def __init__(self, freeze_path=None, gain_path=None):
+        path=Path(freeze_path) if freeze_path else PROJECT/"results/validation_protocol/frozen.json"
+        freeze=json.loads(path.read_text())
+        self.group,self.fallback,spec=freeze["group"],freeze["fallback"],freeze["settings"]
         self.online = BiasController(spec, ROOT / "extra16.joblib")
         possible=list(spec.values())+([self.fallback] if self.fallback else [])
         kinds={item["curve"] for item in possible}

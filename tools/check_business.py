@@ -53,13 +53,11 @@ def work(task):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--index',type=int,default=0)
-    parser.add_argument('--historical',action='store_true')
     args=parser.parse_args()
     idx=args.index
     row=obs('test').iloc[idx]
     design=pd.read_csv(DEST/'test/sampling_index.csv.gz',float_precision='round_trip').set_index('window_id').loc[row.window_id]
-    archive="test" if args.historical else "validation_protocol"
-    records = pd.read_csv(ROOT/"results"/archive/"quality_window.csv.gz").rename(columns={"energy":"reference_energy","device_id":"device"})
+    records = pd.read_csv(ROOT/"results/validation_protocol/quality_window.csv.gz").rename(columns={"energy":"reference_energy","device_id":"device"})
     selection = records[records.window_id.eq(row.window_id)].sort_values(["method","repeat"]).reset_index(drop=True)
     first = selection[selection.repeat.eq(1)]
     assert len(first) == 17 and len(selection) == 51

@@ -10,8 +10,8 @@ def score_locked(folder, old, frame, bits_per_window, sha):
     assert receipt['freeze'] == sha(folder/'frozen.json')
     assert receipt['actions'] == sha(folder/'actions.csv')
     old_score = old/'test'
-    expected = pd.read_csv(old_score/'quality_window.csv.gz')
-    expected = expected[expected.method.str.startswith('baseline_')]
+    expected = pd.read_csv(old_score/'baseline_quality.csv.gz')
+    assert expected.method.str.startswith('baseline_').all()
     assert expected.method.nunique() == 13 and len(expected) == 13*3*len(frame)
     reference_actions = expected[expected.repeat==1].pivot(index='window_id', columns='method', values='mA')
     methods = pd.read_csv(folder/'actions.csv').set_index('window_id').join(reference_actions, how='left')

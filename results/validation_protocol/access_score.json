@@ -20,5 +20,5 @@
   "results/rq5/counterfactual/windows/81366.npz",
   "results/rq5/counterfactual/windows/81371.npz",
   "results/rq5/counterfactual/windows/81392.npz",
-  "results/test/quality_window.csv.gz"
+  "results/test/baseline_quality.csv.gz"
 ]
