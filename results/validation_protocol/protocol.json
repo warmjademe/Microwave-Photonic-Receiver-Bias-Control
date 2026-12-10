@@ -1,0 +1,13 @@
+{
+  "protocol": "Retrospective validation-only configuration selection on the compact 200k edition, followed by a locked action replay",
+  "training": "Reuse the training-fitted response and budget models. Reconstruct the six gain-curve regressors using the original specification and training labels only.",
+  "validation": "Use the canonical all-current counts for the 1250 validation windows. Fit each stratum by minimizing its total number of wrong bits. Choose the grouping with the lowest pooled validation error. Candidate and grouping ties follow the listed order. A stratum absent from validation uses the global validation winner.",
+  "groups": ["global", "bandwidth", "duration", "narrow_by_duration", "bandwidth_by_duration"],
+  "curves": ["bolt", "blend", "gain"],
+  "continuation": [0.2, 0.35, 0.55, 0.8, 1.0, 1.25, 1.55],
+  "correction": [0.0, 0.5, 1.0],
+  "budget": "Exactly 36 mA per window on average in every original receiver-duration block, with original window order and block boundary",
+  "test": "After freezing the selected grouping, settings and estimator hashes, compute actions using test observations only. Compare the four factorial configurations and 13 original budget-matched baselines on the three archived all-current traffic batches. Aggregate errors/bits, pooled EVM and equivalent SNR. Bootstrap paired devices within bandwidth strata, 10000 resamples, seed 1279813.",
+  "test_namespaces": [318126901, 318126902, 318126903],
+  "scope": "The method family was historically developed with access to these test devices. This reanalysis isolates the present parameter-selection step and reuses the same devices and traffic as the publication."
+}

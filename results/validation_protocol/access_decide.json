@@ -1,0 +1,12 @@
+[
+  "data/compact200k/SHA256SUMS",
+  "data/compact200k/test/observations.csv",
+  "models/boost_physics.npz",
+  "models/boost_weights.npz",
+  "models/extra.npz",
+  "models/extra16.joblib",
+  "models/poly_price.npz",
+  "models/response_trees.npz",
+  "models/table.npz",
+  "results/validation_protocol/protocol.json"
+]

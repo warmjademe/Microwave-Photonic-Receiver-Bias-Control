@@ -13,7 +13,7 @@ import joblib
 
 def main(folder):
     folder.mkdir(parents=True,exist_ok=False)
-    for item in ["boost_physics.npz","extra.npz","joint_freeze.json"]:
+    for item in ["boost_physics.npz","extra.npz"]:
         shutil.copyfile(ROOT/"models"/item,folder/item)
     f=obs("train")
     x=f[list(FIELDS)].to_numpy(float)

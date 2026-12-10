@@ -1,5 +1,23 @@
 # Manuscript evidence map
 
+## Validation-selected controller
+
+The current selection and scoring implementation lives in [validation_protocol.py](tools/validation_protocol.py). Its [frozen specification](results/validation_protocol/frozen.json) records the estimator hashes, device IDs, dataset identity, group parameter values and validation score for each grouping. The gain-curve alternative reconstructs six training-only regressors. Selection uses 1,250 validation windows with all 16 measured error counts. When two settings have the same score, the first setting in the [declared order](results/validation_protocol/protocol.json) is used. The selected eight strata jointly produced 527,726 errors over 59,700,000 validation bits.
+
+| Result | Evidence |
+| --- | --- |
+| RQ2 | Three test batches contain 179,100,000 bits. Validation-selected BOLT produced 2,198,801 errors, and the strongest baseline produced 2,310,863 errors. The paired reduction was 4.85%, with a receiver-bootstrap 95% interval of 1.59%–8.33%. BOLT's pooled EVM was 33.104% and its equivalent output SNR was 9.602 dB. |
+| RQ3 | The four BER values were 1.3361% for direct/basic, 1.2850% for response/basic, 1.2796% for direct/conditioned and 1.2277% for BOLT. With conditioned allocation, adding response estimation reduced error counts by 4.06%. With response estimation, adding conditioned allocation reduced them by 4.46%. |
+| RQ4 | Three Linux single-core timing passes ran the frozen validation-selected controller and verified each selected action. Their means were 0.424, 0.423 and 0.429 ms. The published [timing records](results/validation_explanation/time.csv.gz) use nanoseconds. |
+| RQ5 | The [explanation code](source-code/validation-explanation) verifies the cost curves before applying substitutions, counts 32/40 mA rankings against paired waveform outcomes, and replays alternate current choices under the block budget. |
+| Checks | The [new audit](tools/verify_validation.py) checks device disjointness, model and dataset hashes, the validation choices, 5,000 online actions, and paired final metrics against each of the 13 original baselines. Selection, decision and scoring run in separate processes. Read manifests accompany the [results](results/validation_protocol). |
+
+This retrospective protocol evaluates a newly validation-selected configuration on the same 20 test receivers and three traffic batches used in prior investigations. The underlying model family has a history of research on these devices. The 4.85% estimate characterizes the current configuration on this device panel.
+
+## Historical experiment and shared simulator evidence
+
+The table below records the earlier controller configuration. Use `--historical` with `tools/audit_results.py`, `tools/select_regimes.py` or `tools/replay.py` to reproduce that protocol. The simulator and sampling checks also apply to the current experiment.
+
 | Paper item | Inputs and computation | Check |
 | --- | --- | --- |
 | Receiver and motivating example | Two-hold receiver 81265, state 32. Each hold has 16 candidate observations from the same initial state. | `tools/audit_examples.py --paper …` checks the full BER curves or the paired error-count changes from 36 mA, according to the manuscript's presentation, and checks the pre-decision inputs. |

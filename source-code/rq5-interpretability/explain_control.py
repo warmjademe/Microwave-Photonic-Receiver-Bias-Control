@@ -26,7 +26,7 @@ BLOCKS=list(blocks(F))
 MASK=(X[:,7]==0)&(X[:,8]>120)
 REG=2*(X[:,7].astype(int)+1)+(X[:,8]>120)
 KEYS=[str(i) for i in REG]
-PARAMS=json.loads((MODELS/"joint_freeze.json").read_text())["settings"]["bandwidth_and_duration"]
+PARAMS=json.loads((MODELS/"historical/joint_freeze.json").read_text())["settings"]["bandwidth_and_duration"]
 MODEL=BiasController(PARAMS,MODELS/"extra16.joblib")
 assert set(key for key,v in PARAMS.items() if v['curve']=='blend')=={'3'} and np.array_equal(MASK,REG==3)
 ACTION=np.arange(25,41)
@@ -102,7 +102,7 @@ def main():
     source=TEST_RESULTS
     metadata=json.loads((source/'protocol.json').read_text())
     import deployed_joint
-    for path in [Path(deployed_joint.__file__),MODELS/'extra16.joblib',MODELS/'joint_freeze.json']:
+    for path in [Path(deployed_joint.__file__),MODELS/'extra16.joblib',MODELS/'historical/joint_freeze.json']:
         assert hashlib.sha256(path.read_bytes()).hexdigest()==metadata['files'][path.name]
     archived=pd.read_csv(source/'actions.csv.gz').set_index('window_id').loc[F.window_id,'BOLT'].to_numpy()
     np.testing.assert_array_equal(archived,BASE)

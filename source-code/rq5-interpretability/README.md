@@ -1,5 +1,7 @@
 # RQ5: Which operating conditions account for the reduction in bit errors?
 
+The default command, `bash source-code/rq5-interpretability/reproduce.sh`, runs the [validation-selected RQ5 analysis](../validation-explanation/README.md) using its frozen window-level decisions. The description below documents the historical same-receiver selection experiment.
+
 This analysis uses the frozen BOLT decisions, the 13 frozen baselines and the same three payload batches as RQ2. Within each window we replay the same bits and noise at all 16 biases (25–40 mA). The 32-versus-40 mA comparison classifies the window. Each controller's reported errors come from its actual chosen bias, with a mean of 36 mA in every budget block.
 
 ## Run on Linux
@@ -7,8 +9,8 @@ This analysis uses the frozen BOLT decisions, the 13 frozen baselines and the sa
 From the repository root, activate the Python environment described in the [main README](../../README.md). The first command uses the [released paired receiver outputs](../../results/rq5). It runs the frozen controller, substitutes the observations, reconstructs the manuscript table and figure coordinates, and checks the numerical outputs against the archived results. The second command also regenerates the receiver waveforms, differential bit decisions and temperature/passband experiments. It requires a C++17 compiler. Both run on CPU and write to separate directories under `work/`.
 
 ```sh
-bash source-code/rq5-interpretability/reproduce.sh records
-bash source-code/rq5-interpretability/reproduce.sh full
+bash source-code/rq5-interpretability/reproduce.sh --historical records
+bash source-code/rq5-interpretability/reproduce.sh --historical full
 ```
 
 Set `PYTHON` to choose a Python interpreter, or `RQ5_WORK` to use a different output directory. The native-waveform replay checks 23,739 previously recorded window/current/batch combinations, and the scoring stage reconciles all 63,750 original method/window/batch error counts. The temperature and passband comparisons overlap at 960 error counts which must match exactly. If the equalizer has already been built from the distributed C++ source, set `RQ5_CMA_LIBRARY` to its absolute library path to reuse it. To render Figure 5 from the recalculated coordinates, run `cd work/rq5-records && pdflatex -halt-on-error rq5_passband_plot.tex` with a LaTeX installation containing standalone and PGFPlots.

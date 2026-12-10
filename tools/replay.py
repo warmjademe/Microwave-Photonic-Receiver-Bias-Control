@@ -28,9 +28,17 @@ if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument("--models",type=Path,default=ROOT/"models")
-    os.environ["BOLT_MODELS"] = str(parser.parse_args().models.resolve())
+    parser.add_argument("--output",type=Path,default=ROOT/"work/validation_protocol")
+    parser.add_argument("--historical",action="store_true")
+    args=parser.parse_args()
+    if not args.historical:
+        import subprocess
+        subprocess.run([sys.executable,str(Path(__file__).with_name("validation_protocol.py")),
+                        "decide","--output",str(args.output),"--models",str(args.models)],check=True)
+        sys.exit(0)
+    os.environ["BOLT_MODELS"] = str(args.models.resolve())
     from controller import Controller
-    model = Controller()
+    model = Controller(historical=True)
     variants = [("direct_basic", False, False), ("direct_conditioned", False, True),
                 ("response_basic", True, False), ("BOLT", True, True)]
     test = replay("test", variants, model)

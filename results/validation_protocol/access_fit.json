@@ -1,0 +1,5 @@
+[
+  "data/compact200k/train/actions.csv.gz",
+  "data/compact200k/train/observations.csv",
+  "data/training_aux/training_business.npz"
+]

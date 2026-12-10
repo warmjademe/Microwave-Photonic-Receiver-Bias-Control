@@ -4,14 +4,16 @@ This repository contains the simulator, CPU controller and window-level measurem
 
 ## Results
 
-The compact dataset contains **200,000 candidate-current records** representing **12,500 control windows**. Regression models are fitted on training receivers. BOLT's regime parameters were selected using earlier payloads on the same 20 receivers used for final scoring. After freezing the settings, each strategy processed three new paired payload and noise realizations over the same 1,250 windows, totaling 179,100,000 bits. Each budget block averaged 36 mA.
+The compact dataset contains **200,000 candidate-current records** representing **12,500 control windows**. The regression weights use 160 training receivers. On a separate set of 20 validation receivers, the current release selects the grouping and its settings by total bit errors. It freezes those choices before computing the 1,250 test decisions and scoring three paired payload and noise realizations per window. The 20 test receivers and the three original traffic batches also appeared in earlier model development and analysis. Every tested budget block averaged 36 mA.
 
 | Test controller | Bit errors | Uncoded BER | EVM | Equivalent output SNR |
 | --- | ---: | ---: | ---: | ---: |
 | Temperature-conditioned network, lowest BER among 13 baselines | 2,310,863 | 1.2903% | 33.373% | 9.532 dB |
-| BOLT | 2,173,879 | 1.2138% | 33.045% | 9.618 dB |
+| BOLT, validation-selected settings | 2,198,801 | 1.2277% | 33.104% | 9.602 dB |
 
-BOLT made **136,984 fewer bit errors**, a **5.93% relative reduction**. The three batch reductions were 6.20%, 6.38% and 5.21%. The passband-stratified, paired 95% bootstrap interval within these receivers was 2.54% to 9.38%. Mean single-core decision times were **0.331 ms** for BOLT and **8.844 ms** for the temperature-conditioned network. Timing starts when the observations and measurement interface are ready and ends when the controller returns a feasible current.
+BOLT made **112,062 fewer bit errors** over 179,100,000 bits, a **4.85% relative reduction**. The three batch reductions were 5.53%, 4.76% and 4.30%. A paired bootstrap that resampled receivers within each optical passband gave a 95% interval of 1.59% to 8.33%. The [validation protocol and results](results/validation_protocol) include the full ranking, ablations, candidate scores, window decisions and uncertainty estimates.
+
+The frozen controller used a mean of **0.425 ms** and a 95th percentile of **1.950 ms** per decision over three passes on one CPU core. The [timings and interpretation results](results/validation_explanation) include 3,750 individual calls, the paired budget-policy replay and the model's predicted preference between 32 and 40 mA.
 
 ## Data and inputs
 
@@ -28,11 +30,11 @@ BOLT made **136,984 fewer bit errors**, a **5.93% relative reduction**. The thre
 
 ## Methods and evidence
 
-- [RQ5 interpretability analysis](source-code/rq5-interpretability) explains which receiver conditions account for BOLT's net reduction in bit errors. It includes the all-current replay, the paired temperature and passband controls, pre-adjustment input sensitivities, and commands to reproduce the manuscript table and figure from [paired simulation records](results/rq5).
+- The [paired simulation records](results/rq5) include all-current traffic, temperature and passband comparisons. The [current interpretability analysis](source-code/validation-explanation) uses the [window-level decisions and outcomes](results/validation_protocol). The [earlier analysis](source-code/rq5-interpretability) is available with the historical flag.
 
-- [BOLT](source-code/our-method). Component 1 estimates the relative error cost of all 16 currents using the modeled receiver response and boosted trees. For all-pass windows held longer than 120 s, a separate extremely randomized tree ensemble contributes 25% of the curve. Component 2 combines these costs with the remaining block budget, a learned table and a regime-specific correction. See the [eight frozen parameter settings](models/joint_freeze.json) and [online implementation](source-code/our-method/deployed_joint.py).
+- [BOLT](source-code/our-method). Component 1 estimates the relative error cost of all 16 currents using the modeled receiver response and boosted trees. In both all-pass hold-time groups, an extremely randomized tree ensemble contributes 25% of the curve. Component 2 combines these costs with the remaining block budget, a learned table and a regime-specific correction. See the [eight validation-selected settings](results/validation_protocol/frozen.json) and [online implementation](source-code/our-method/controller.py).
 - [Thirteen baseline implementations](source-code/baselines). Methods 1–4 implement temperature calibration and physical feedforward control, 5–7 use offline learning, 8 uses optical-power feedback, 9, 10 and 13 search using RF-power measurements, and 11–12 are engineering references. Each method directory documents its source and interface adaptation. The fixed 40 mA reference requests 40 mA and executes 36 mA under the matched budget.
-- The [selection records](results/selection) contain earlier traffic outcomes and model curves. The [test records](results/test) contain the subsequent three batches, the frozen choices, BOLT timings and per-receiver results. The separate [baseline CPU records](results/timing) and [baseline calibration](results/validation) support the comparison. See the [evidence map](AUDIT.md).
+- The [historical selection records](results/selection) and [historical test records](results/test) document the earlier same-receiver selection protocol and its 5.93% result. Its 0.331 ms mean time is specific to that configuration. The separate [baseline CPU records](results/timing) and [baseline calibration](results/validation) support both protocols. See the [evidence map](AUDIT.md).
 
 ## Reproduce the tables and selected currents
 
@@ -45,12 +47,13 @@ python -m pip install -r requirements.txt
 sha256sum --quiet -c SHA256SUMS
 python tools/sample_compact.py
 python tools/audit_examples.py
-python tools/audit_results.py
 python tools/select_regimes.py
 python tools/replay.py
+python tools/validation_protocol.py score
+python tools/audit_results.py
 ```
 
-To compare the implementation parameters and eight result tables to the manuscripts, run `python tools/audit_results.py --paper /path/to/main.tex --paper /path/to/main-中文.tex`. For the motivating example use `tools/audit_examples.py --paper` with either manuscript. The timing check recomputes statistics from the recorded single-core measurements.
+Selection refits the gain-curve candidate on training data and evaluates 63 candidates per stratum on the validation split. Replay reads the resulting freeze and the pre-decision test observations. Scoring reads the paired error counts and error energies after the decisions are recorded. Outputs go to `work/validation_protocol/`. The audit independently reproduces the distributed decisions and paired results. Add `--paper PATH` to check headline values against a manuscript. For historical results use `--historical` on the selection, replay or audit command.
 
 ## Reproduce waveforms, fitting and baseline decisions
 
@@ -72,6 +75,7 @@ python -m pip install -r requirements-fit.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python tools/rebuild_aux.py --windows 5 --crossfit
 python tools/refit.py work/refitted
+python tools/select_regimes.py --models work/refitted
 python tools/replay.py --models work/refitted
 ```
 

@@ -38,7 +38,7 @@ def check_cells(tex, label, reference):
 
 def run(papers):
     protocol = json.loads((TEST/"protocol.json").read_text())
-    paths = [ROOT/"models"/n for n in ("extra16.joblib", "joint_freeze.json")]
+    paths = [ROOT/"models"/n for n in ("extra16.joblib", "historical/joint_freeze.json")]
     paths += [ROOT/"source-code/our-method/deployed_joint.py", ROOT/"source-code/our-method/experiment/final_three.py",
               ROOT/"results/selection/final_actions.csv.gz", *sorted((TEST/"baselines").glob("*.csv.gz"))]
     assert {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in paths} == protocol["files"]
@@ -194,4 +194,10 @@ def run(papers):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paper", type=Path, action="append", default=[])
-    run(parser.parse_args().paper)
+    parser.add_argument("--historical",action="store_true",help="Check the earlier same-receiver regime-selection experiment")
+    args=parser.parse_args()
+    if args.historical:
+        run(args.paper)
+    else:
+        from verify_validation import verify
+        verify(args.paper)

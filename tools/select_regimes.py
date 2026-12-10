@@ -56,7 +56,7 @@ def main():
                 specifications.append(dict(curve=curve_name, continuation=beta, correction=gamma))
     costs = np.array(costs)
     keys = 2*(1 + frame.width_GHz.to_numpy(int)) + (frame.horizon_s.to_numpy() > 120)
-    expected = json.loads((MODEL_DIR / "joint_freeze.json").read_text())["settings"]["bandwidth_and_duration"]
+    expected = json.loads((MODEL_DIR / "historical/joint_freeze.json").read_text())["settings"]["bandwidth_and_duration"]
     action = np.empty(len(frame), dtype=int)
     for key in np.unique(keys):
         mask = keys == key
@@ -69,4 +69,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--historical"]:
+        main()
+    else:
+        import subprocess
+        for stage in ("fit", "select"):
+            subprocess.run([sys.executable, str(Path(__file__).with_name("validation_protocol.py")),
+                            stage, *sys.argv[1:]], check=True)

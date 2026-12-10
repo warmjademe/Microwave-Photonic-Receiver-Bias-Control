@@ -1,0 +1,36 @@
+{
+  "timing": {
+    "cpu": 0,
+    "kernel": "6.17.0-22-generic",
+    "runs_mean_ms": [
+      0.4236207256,
+      0.42321034080000003,
+      0.4293566608
+    ],
+    "pooled_mean_ms": 0.4253959090666667,
+    "pooled_p50_ms": 0.2266915,
+    "pooled_p95_ms": 1.9497949499999998,
+    "pooled_p95_window_means_ms": 1.9410123166666666,
+    "measurements": 3750
+  },
+  "budget": {
+    "full_errors": 2198801,
+    "greedy_errors": 3321746,
+    "forced": 94,
+    "different": 578,
+    "strict": 571,
+    "worse_now": 414,
+    "worse_now_better_total": 250,
+    "median_case": {
+      "window_id": "81278-A100-12-600-3-0@600",
+      "suffix_length": 4,
+      "actual_currents": "29,40,27,40",
+      "alternative_currents": "40,38,25,33",
+      "current_cost_pp": 0.04252534834112261,
+      "saved_now": -4,
+      "saved_later": 340,
+      "saved_total": 336,
+      "distance": 33.5
+    }
+  }
+}
