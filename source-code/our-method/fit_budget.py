@@ -4,7 +4,6 @@ from torch import nn
 from protocol import BITS
 DEVICE="cpu"
 def expected_cost(curves, max_remaining):
-    """Finite-horizon expected minimum, given the empirical training distribution."""
     action_count = curves.shape[1]
     delta = np.arange(action_count)
     prior = np.zeros(1)
@@ -15,7 +14,6 @@ def expected_cost(curves, max_remaining):
         feasible = (next_budget >= 0) & (next_budget < len(prior))
         continuation = np.where(feasible, prior[next_budget.clip(0, len(prior)-1)], np.inf)
         costs = np.zeros(len(remaining))
-        # Cap the temporary training-curve tensor independently of dataset size.
         for start in range(0, len(curves), 128):
             value = curves[start:start+128, None, :] + continuation[None, :, :]
             costs += value.min(axis=2).sum(axis=0)
@@ -64,7 +62,6 @@ def episodes(f,rng):
 
 
 def terms(z,pressure,left,quadratic):
-    # Rows are expanded only when a choice actually depends on the remaining budget.
     shape=(z.shape[0],pressure.shape[1],1)
     z=torch.clamp(z/2,-2.,2.).unsqueeze(1).expand(-1,shape[1],-1)
     u=pressure.expand(shape);l=torch.full_like(u,left/17.)

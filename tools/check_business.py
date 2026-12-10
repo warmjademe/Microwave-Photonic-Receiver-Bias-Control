@@ -1,4 +1,3 @@
-"""Resynthesize the three independent traffic payloads for one test window."""
 import sys,argparse
 from pathlib import Path
 import numpy as np
@@ -9,7 +8,6 @@ from simulator import g,state_info,state_objects,mids,ACTION
 import json
 NAMESPACES=json.loads((ROOT/"results/validation_protocol/protocol.json").read_text())["test_namespaces"]
 def measure(sc,wave,bits,reference):
-    """Preserve the blind receiver timing and CMA. One frame-wide quadrant alignment for EVM only."""
     sse=0.
     errors=0
     for start in range(0,len(wave),5):

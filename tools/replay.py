@@ -1,4 +1,3 @@
-"""Use frozen settings and pre-decision test observations to select currents."""
 import subprocess
 import sys
 from pathlib import Path

@@ -1,4 +1,3 @@
-"""Mak et al. 5 full coordinate sweeps followed by at most 30 Nelder-Mead iterations."""
 import numpy as np
 from scipy.optimize import minimize
 from common import ACTIONS

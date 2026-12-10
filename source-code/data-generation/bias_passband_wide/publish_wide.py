@@ -1,4 +1,3 @@
-"""Export all qualifying windows and record the full denominator by temperature, RF, duration and receiver type."""
 import csv,json,tempfile,shutil
 from pathlib import Path
 from collections import Counter,defaultdict
@@ -63,7 +62,6 @@ def publish():
             x.to_csv(base/'observations.csv',index=False);a.to_csv(base/'actions.csv.gz',index=False)
             md=pd.DataFrame(meta[s],columns=['window_id','target_plate_C','start_plate_C','injected_dBm','previous_mA','source'])
             md.to_csv(base/'sampling_index.csv.gz',index=False)
-            # Reopen to check integer equality and the 16 actual options of every serialized sample.
             aa=pd.read_csv(base/'actions.csv.gz')
             np.testing.assert_array_equal(aa.errors,err.ravel())
             assert np.array_equal(aa.candidate_mA.to_numpy().reshape(n,16),np.broadcast_to(ACTION,(n,16)))
@@ -78,7 +76,6 @@ def publish():
         coverage.to_csv(root/'coverage.csv',index=False)
         sizes=pd.DataFrame(report);sizes.to_csv(root/'summary.csv',index=False)
         shutil.copy2(WORK/'allocation.csv',root/'allocation.csv')
-        shutil.copy2(HERE/'design_zh.md',root/'README.md')
         if (WORK/'spacing_check.csv').is_file():shutil.copy2(WORK/'spacing_check.csv',root/'spacing_check.csv')
         (root/'source_identity.json').write_text(json.dumps({p.name:digest(p) for p in [*HERE.glob('*.py'),GEN/'generate.py',GEN/'production_kernel.py',HERE.parent/'bias_passband_ber5/replenish.py']},indent=2))
         (root/'SHA256SUMS').write_text(''.join(f'{digest(p)}  {p.relative_to(root)}\n' for p in sorted(root.rglob('*')) if p.is_file()))

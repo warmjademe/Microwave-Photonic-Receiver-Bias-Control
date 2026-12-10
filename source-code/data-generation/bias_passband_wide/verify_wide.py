@@ -1,4 +1,3 @@
-"""Independent full recount of final files and raw traces, with deterministic physical replays."""
 from collections import Counter
 import json
 import pandas as pd
@@ -41,7 +40,6 @@ def check():
                 y=counts(chain,c,th,seed,list(mids(h)));np.testing.assert_array_equal(y,raw['counts'][i])
                 wid=f'{d}-A{w}-{f}-{h}-{slot}-{tr}@{h}';np.testing.assert_array_equal(y.sum((0,1)),a[a.window_id==wid].sort_values('candidate_mA').errors)
                 rows.append(dict(split=s,source='supplement',file=files[0].name,index=i,counts_match=True))
-        # Full raw-array pass: retained grid windows, failed grid windows, supplementary acceptances.
         aa=a.set_index(['window_id','candidate_mA']).sort_index();rawids=[];rawe=[];rawcounts=Counter()
         for file in sorted((WORK/'grid'/s).glob('*.npz')):
             with np.load(file) as z:

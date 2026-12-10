@@ -1,4 +1,3 @@
-"""Verify the motivation figure, eligibility example and temperature-driven reversals."""
 from pathlib import Path
 import sys,re,argparse
 import numpy as np
@@ -42,7 +41,6 @@ def main(paper):
     by={}
     for (dev,width),device in train.groupby(["device_id","width_GHz"]):
         for rf in (14,15,16):
-            # The first two scenarios for each high carrier are 25 and 29 C, with matched prior current.
             cold,hot=device[device.rf_GHz==rf].sort_values("state_id").state_id.iloc[:2]
             for hold in (120,600):
                 def direction(key):

@@ -1,4 +1,3 @@
-"""Run BOLT and its factorial ablations with the frozen regime parameters."""
 import json
 from pathlib import Path
 import numpy as np

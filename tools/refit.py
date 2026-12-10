@@ -1,4 +1,3 @@
-"""Refit final response models and budget correction using training devices only."""
 import os,sys,argparse,shutil
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"source-code/our-method"))

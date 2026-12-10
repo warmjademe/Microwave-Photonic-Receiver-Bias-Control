@@ -1,4 +1,3 @@
-"""Check select/freeze/test lineage and recompute the published validation-selected results."""
 import json
 import sys
 import hashlib
@@ -60,8 +59,6 @@ def verify(papers=()):
     methods=expected["method"]
     strongest=expected["base"]
     pair=expected["pairs"][0]
-    # The optional manuscript audit checks the two headline BERs, relative effect,
-    # absolute error reduction and independent-device interval, at the quoted precision.
     for paper in papers:
         text=Path(paper).read_text().replace(r"\,","").replace(",","").replace("{","").replace("}","")
         for token in [f"{methods[k]['pooled']['ber_pct']:.4f}" for k in (strongest,"BOLT")]+[

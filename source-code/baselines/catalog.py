@@ -1,4 +1,3 @@
-"""Frozen method identifiers, protocol groups and extra reference strategies."""
 MULTIVARIABLE_LUT = 'baseline_11_MultivariableLUT'
 FIXED_40_MA = 'baseline_12_FixedBias40mA'
 PHOTONIC_BO = 'baseline_13_PhotonicBayesOpt'

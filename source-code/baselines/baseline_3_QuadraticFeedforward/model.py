@@ -1,4 +1,3 @@
-"""Yin et al. quadratic temperature compensation of bias; one current actuator."""
 import numpy as np
 from common import ACTIONS
 

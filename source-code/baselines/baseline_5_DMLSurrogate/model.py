@@ -1,4 +1,3 @@
-"""Hernandez et al. Two stacked 128-wide LSTMs with linear readout and published Adam settings."""
 import numpy as np
 import torch
 from torch import nn
@@ -21,7 +20,6 @@ def fit(x,costs):
     def features(v):
         now=(v-mean)/std
         previous=np.zeros_like(now);previous[:,1]=(v[:,1]-v[:,2]-mean[1])/std[1]
-        # A mask distinguishes the single actual historical measurement from missing channels.
         present=np.zeros_like(previous);present[:,1]=1
         tokens=np.stack([np.c_[previous,present],np.c_[now,np.ones_like(now)]],axis=1)
         z=np.broadcast_to(tokens[:,None],(len(v),16,2,tokens.shape[-1]))

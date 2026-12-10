@@ -1,4 +1,3 @@
-"""Empirical action costs with hierarchical fallback for unsupported calibration cells."""
 import numpy as np
 
 

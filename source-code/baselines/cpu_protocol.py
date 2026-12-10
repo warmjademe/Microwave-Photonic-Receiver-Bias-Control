@@ -1,4 +1,3 @@
-"""Fit direct policies and evaluate online search through the published scalar meter interface."""
 import sys,time,hashlib,cloudpickle,torch,importlib
 import numpy as np
 from pathlib import Path
@@ -50,8 +49,6 @@ def direct(name,n,*,return_costs=False,numeric_path=None):
         raise ValueError("Only the DML surrogate exposes a per-current error prediction here.")
     if n not in (5,6):
         with (BASE/'models'/(name+'.pkl')).open('rb') as f: return cloudpickle.load(f)
-    # The published closures hard-code CUDA. Use exactly the frozen layer weights,
-    # feature encoding and rounding, changing tensor placement to CPU.
     numeric=Path(numeric_path) if numeric_path is not None else ROOT/'work/baseline-neural-weights.npz'
     if numeric.exists():
         tag='dml' if n==5 else 'nakai'

@@ -1,4 +1,3 @@
-"""Cross-fit the descriptive 32/40 grouping over the three scoring batches."""
 import numpy as np
 import pandas as pd
 from settings import ACTIONS, FRAME, FREEZE, OUT, score_cube

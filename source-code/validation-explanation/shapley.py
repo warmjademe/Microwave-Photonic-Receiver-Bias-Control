@@ -1,4 +1,3 @@
-"""Explain frozen 40-minus-32 mA cost predictions against two disjoint training backgrounds."""
 from concurrent.futures import ProcessPoolExecutor
 from math import comb
 import multiprocessing as mp
@@ -33,7 +32,6 @@ def explain(values):
 
 
 def paired_game(x, donors, factual):
-    """Exact coalition average over the specified finite interventional background."""
     n, k = len(x), len(donors)
     values = np.empty((n, FULL+1))
     values[:, 0] = contrast(donors).mean()
@@ -47,12 +45,10 @@ def paired_game(x, donors, factual):
 
 
 def conditional_game(x, train, factual, train_predictions):
-    """kNN estimate of an observational coalition value. All scores use observed rows."""
     n = len(x)
     values = np.empty((n, FULL+1))
     values[:, 0] = train_predictions.mean()
     values[:, FULL] = factual
-    # Empirical mid-ranks based on the training reference, including ties.
     ref_rank = np.empty_like(train)
     x_rank = np.empty_like(x)
     for j in range(7):
@@ -65,7 +61,6 @@ def conditional_game(x, train, factual, train_predictions):
     k = min(32, len(train))
     for mask in range(1, FULL):
         distance = sum(d for g, d in enumerate(distances) if mask & (1 << g))
-        # Include all neighbors tied at the kth distance (especially for discrete carrier/current).
         radius = np.partition(distance, k-1, axis=1)[:, k-1]
         inside = distance <= radius[:, None] + 1e-14
         values[:, mask] = (inside @ train_predictions) / inside.sum(1)
@@ -79,7 +74,6 @@ def evaluate_stratum(key):
     x = X_TEST[te_index]
     source = TRAIN.iloc[tr_index]
     width_ids = np.sort(TRAIN.loc[TRAIN.width_GHz == width, "device_id"].unique())
-    # Split devices once per width to keep A/B independent across holding times.
     perm = np.random.default_rng([SEED, width]).permutation(width_ids)
     factual = contrast(x)
     variants = {}

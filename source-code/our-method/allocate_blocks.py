@@ -1,4 +1,3 @@
-"""Apply one budget rule sequentially to each prespecified receiver block."""
 import numpy as np
 from numba import njit
 from kernels import allocate

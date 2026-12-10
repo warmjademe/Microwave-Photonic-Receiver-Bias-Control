@@ -1,4 +1,3 @@
-"""Public release inputs and local, disposable analysis outputs."""
 from pathlib import Path
 import os
 

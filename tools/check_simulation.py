@@ -1,4 +1,3 @@
-"""Regenerate one observed window and all 16 current outcomes from physics, seeds and design."""
 from pathlib import Path
 import argparse,sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"source-code/our-method"))

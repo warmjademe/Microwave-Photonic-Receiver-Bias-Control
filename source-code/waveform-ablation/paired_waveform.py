@@ -30,7 +30,6 @@ def dump(path, body):
 
 
 def mask_observations(source, dest, medians):
-    """Load only lawful columns, attach the two fixed training medians at the raw input."""
     headers = pd.read_csv(source, nrows=0).columns
     f = pd.read_csv(source, usecols=[k for k in headers if k not in WAVE], float_precision="round_trip")
     for k in WAVE:
@@ -53,7 +52,6 @@ def create_view(repo, work):
         shutil.copyfile(repo/"tools"/file,work/"tools"/file)
     for name in ("models","data/training_aux","results/validation_protocol"):
         (work/name).mkdir(parents=True)
-    # extra.npz implements the direct-regression comparator (never used by the full BOLT policy).
     for name in ("extra.npz","boost_physics.npz"):
         (work/"models"/name).symlink_to(repo/"models"/name)
     for name in ("training_state.npz","training_business.npz"):
@@ -71,13 +69,11 @@ def create_view(repo, work):
 
 
 def rebuild_out_of_fold(work):
-    """Follow the public crossfit recipe, recomputing every derived feature from the masked inputs."""
     sys.path.insert(0,str(work/"source-code/our-method"))
     from protocol import FIELDS,obs,errors
     from fit_response import batch,train
     f=obs("train")
     y=errors("train",f.window_id)
-    # Identical device-level folds to tools/rebuild_aux.py.
     held_ids=[]
     rng=np.random.default_rng(2026120911)
     for _,part in f.groupby("width_GHz"):
@@ -174,7 +170,6 @@ def main(repo,work,output):
     val=work/"data/compact200k/validation"
     mask_observations(repo/"data/compact200k/validation/observations.csv",val/"observations.csv",medians)
     (val/"actions.csv.gz").symlink_to(repo/"data/compact200k/validation/actions.csv.gz")
-    # Identify the masked edition and the two training/selection inputs before freezing.
     manifest=work/"data/compact200k/SHA256SUMS"
     manifest.write_text("".join(digest(work/file)+"  "+str(file)+"\n" for file in (Path("mask.json"),Path("data/compact200k/train/observations.csv"),Path("data/compact200k/validation/observations.csv"))))
     run(selector,"select",*args,env=env)

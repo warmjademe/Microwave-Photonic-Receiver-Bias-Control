@@ -1,4 +1,3 @@
-"""Temperature-program intervention with identical payload, channel and noise draws across temperatures."""
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import json

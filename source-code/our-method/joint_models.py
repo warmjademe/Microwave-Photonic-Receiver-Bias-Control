@@ -1,4 +1,3 @@
-"""Load the portable numerical models used by the frozen online selector."""
 import os
 from pathlib import Path
 import numpy as np

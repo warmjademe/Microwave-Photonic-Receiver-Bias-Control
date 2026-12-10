@@ -73,7 +73,6 @@ def curve_target(f,z,p,y,mode,teacher=None):
         target=(1-mix)*target+mix*teacher
     model=HGB(max_iter=240,max_leaf_nodes=31,min_samples_leaf=55,learning_rate=.09,
               l2_regularization=2.5,early_stopping=False,random_state=23365)
-    # Charge extra attention to lawful actions near the best cost at multiple current prices.
     weights=None
     if mode=='decision':
         prices=np.array([-.08,0,.04,.15,.5])

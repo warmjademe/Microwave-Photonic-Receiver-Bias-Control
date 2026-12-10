@@ -1,7 +1,3 @@
-"""Active-learning EDFA GP: min-max data, additive ARD RBF and isotropic Laplacian.
-Initialize at one random sample and include maximum and minimum predictive variance up to 100.
-Fit by Adam with 0.1 learning rate for 2000 epochs at each acquisition stage.
-"""
 import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 from common import ACTIONS, RESULT

@@ -1,4 +1,3 @@
-"""CPU kernels of the frozen controller, in execution order."""
 from math import erf, erfc, exp, log, sqrt
 import numpy as np
 from numba import njit

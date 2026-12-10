@@ -1,4 +1,3 @@
-"""LTC5100 automatic power control, Eq. 19 and Fig. 25; current DAC interface."""
 import numpy as np
 
 def select(current,read_power,target,log_slope):

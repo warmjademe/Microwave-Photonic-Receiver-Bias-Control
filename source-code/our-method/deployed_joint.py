@@ -1,4 +1,3 @@
-"""Online current selection using a frozen response curve and block-budget rule."""
 import numpy as np
 import joblib
 from joint_models import ROOT, Candidate, allocate, pred, anchor_curve, public_features

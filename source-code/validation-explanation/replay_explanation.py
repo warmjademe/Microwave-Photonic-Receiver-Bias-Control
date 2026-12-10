@@ -1,4 +1,3 @@
-"""Time the locked controller and compare each decision with the feasible local minimum."""
 import json
 import os
 import platform
@@ -39,7 +38,6 @@ def timing():
             "measurements":durations.size}
 
 def replay():
-    # Verify the online model and every new frozen curve before looking at outcomes.
     np.testing.assert_allclose(predict(X), CURVES, rtol=1e-10, atol=1e-10)
     cube = score_cube()
     def local(i,budget,left):

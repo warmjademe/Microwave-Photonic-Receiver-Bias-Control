@@ -1,4 +1,3 @@
-"""Reproduce the final selection from the archived four-hold parent data."""
 from pathlib import Path
 import gzip,sys,tempfile
 ROOT=Path(__file__).resolve().parents[1]

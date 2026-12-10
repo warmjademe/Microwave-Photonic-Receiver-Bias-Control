@@ -1,4 +1,3 @@
-"""Matched training-only check for the physical value of added half-degrees and hold times."""
 import json
 import numpy as np
 import pandas as pd

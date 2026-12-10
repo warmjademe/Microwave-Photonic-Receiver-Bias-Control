@@ -1,4 +1,3 @@
-"""Nakai et al., Fig. 5. Both networks, activations, dropout and temperature-sweep epoch count."""
 import numpy as np
 import torch
 from torch import nn
@@ -9,7 +8,6 @@ class Controller(nn.Module):
         super().__init__()
         self.temp=nn.Sequential(nn.Linear(1,128),nn.BatchNorm1d(128),nn.SiLU(),
                                 nn.Linear(128,640),nn.BatchNorm1d(640),nn.Tanh())
-        # The scalar observation channels replace the camera pixels.
         self.input_adapter=nn.Linear(n,640)
         layers=[]
         prev=640
@@ -33,7 +31,6 @@ def fit(x,costs):
     data=features(x)
     targets=torch.tensor(costs.argmin(1)/15.,device='cuda',dtype=torch.float32)
     network=Controller(data.shape[1]-1).cuda()
-    # Fixed implementation settings for an unspecified optimizer/batch size.
     optimizer=torch.optim.Adam(network.parameters(),lr=.001,fused=True)
     for epoch in range(1,1501):
         for ix in torch.randperm(len(x),device='cuda').split(512):

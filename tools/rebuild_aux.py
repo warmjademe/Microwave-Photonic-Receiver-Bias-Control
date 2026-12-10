@@ -1,4 +1,3 @@
-"""Rebuild training-only features; hidden receiver values are never passed to a test controller."""
 import argparse,sys
 from pathlib import Path
 import numpy as np
@@ -22,7 +21,6 @@ def spectrum_targets(snapshot,power_dbm):
     w=weights[inband]
     band_ratio=signal.sum(1)/noise.sum(1)
     harmonic=1/((1/(1+sn))@w)-1
-    # Matched-filter effective ratio for the smooth response over each symbol bandwidth.
     ri=np.argmax(pulse)
     response=h*np.exp(-1j*np.angle(h[:,ri:ri+1]))
     phase_slope=np.angle((response[:,1:]*response[:,:-1].conj())@weights[1:])

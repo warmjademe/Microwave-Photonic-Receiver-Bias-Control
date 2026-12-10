@@ -1,4 +1,3 @@
-"""Fit the training-only candidate and select settings on the validation split."""
 import subprocess
 import sys
 from pathlib import Path

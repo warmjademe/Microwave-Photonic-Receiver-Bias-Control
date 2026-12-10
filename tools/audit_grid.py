@@ -1,4 +1,3 @@
-"""Recompute coverage on the pre-supplement grid from paired bit-error counts."""
 from pathlib import Path
 import numpy as np
 
@@ -11,7 +10,7 @@ def audit():
     total = np.zeros(4, dtype=np.int64)
     seen = set()
     for split in ("train", "validation", "test"):
-        counts = np.zeros(4, dtype=np.int64)  # states, no passing action, mixed, all pass
+        counts = np.zeros(4, dtype=np.int64)
         for path in sorted((ROOT / "data/fixed_grid" / split).glob("*.npz")):
             with np.load(path, allow_pickle=False) as data:
                 device = int(data["device"])

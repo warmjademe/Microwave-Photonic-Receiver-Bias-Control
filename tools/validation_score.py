@@ -1,4 +1,3 @@
-"""Evaluate locked decisions against the original three shared traffic batches."""
 import json
 from pathlib import Path
 import numpy as np

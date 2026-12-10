@@ -1,4 +1,3 @@
-"""Verify actual baseline selections and scalar measurement budgets against the frozen CPU logs."""
 import argparse,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]

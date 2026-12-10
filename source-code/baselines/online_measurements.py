@@ -1,4 +1,3 @@
-"""Virtual sensors. Test controllers receive only scalar monitor readings for requested commands."""
 import sys
 import numpy as np
 from pathlib import Path
@@ -34,7 +33,6 @@ class PowerMeter:
         coeff=np.fft.fft(symbols,axis=1)[:,sc.k%200]*sc.p
         self.coeff=coeff/np.linalg.norm(coeff,axis=1,keepdims=True)
         np.testing.assert_allclose(self.coeff[0],sc.coefficients(sc.bits_to_symbols(bits[0])),atol=2e-13)
-        # Given a command, independent antenna, LNA, APD and RIN terms sum to one complex Gaussian per bin.
         self.noise=g.R.cn(rng,self.coeff.shape)
     def meter(self):
         history=[]

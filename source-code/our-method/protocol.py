@@ -9,7 +9,6 @@ FIELDS = ('rf_GHz','board_read_C','board_change_60s_K','current_mA',
           'rss_ref_dBm','combined_W','scatter','width_GHz','horizon_s')
 
 def blocks(frame):
-    # Reorder windows inside each device and duration using IDs only, before seeing any scores.
     for (d,h),ix in frame.groupby(['device_id','horizon_s'],sort=True).indices.items():
         ids=np.array(ix)[np.argsort(frame.iloc[ix].window_id.to_numpy(),kind='stable')]
         order=np.random.default_rng([12836,int(d),int(h)]).permutation(ids)

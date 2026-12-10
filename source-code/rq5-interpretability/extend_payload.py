@@ -1,4 +1,3 @@
-"""Replay the three archived payload batches at every bias using the public waveform scorer."""
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
@@ -19,7 +18,6 @@ def score_device(task):
     sse = data.sse.to_numpy().reshape(errors.shape)
     assert (errors >= 0).all() and np.isfinite(sse).all()
     with np.load(TEST_RESULTS / 'windows' / f'{device}.npz', allow_pickle=False) as ref:
-        # Original scorer wrote one shard per device, with methods requesting a subset of currents.
         order = pd.Index(ids).get_indexer(ref['ids'])
         assert sorted(order.tolist()) == list(range(len(ids)))
         measured = ref['errors'] >= 0

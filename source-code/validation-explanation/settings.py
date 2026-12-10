@@ -1,4 +1,3 @@
-"""Inputs for post-freeze decision replay on Kemei or in the public release."""
 import hashlib
 import json
 import os
