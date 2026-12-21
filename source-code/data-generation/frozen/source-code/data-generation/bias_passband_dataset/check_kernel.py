@@ -1,4 +1,3 @@
-"""Require exact complex responses before using the single-response calculation."""
 from itertools import product
 from pathlib import Path
 import sys

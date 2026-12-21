@@ -1,4 +1,3 @@
-"""统一轻量数值数据：算法只读取X，Y仅用于训练或独立误差统计。"""
 import hashlib
 import json
 from pathlib import Path
@@ -82,7 +81,6 @@ class CompactDataset:
     def __len__(self):return len(self.X)
 
     def observation(self,index):
-        # 不调用Y，也不打开原数据集的真实信道/缓存。
         return unpack_observation(self.X[index],self.public,self.cfg)
 
     def source_record(self,index):

@@ -1,4 +1,3 @@
-"""Use the verified source_full kernel and the unchanged study design and sampling loop."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor,as_completed
 from pathlib import Path
@@ -18,7 +17,6 @@ def collect(args):
 
 
 def export(root):
-    # A partial export can be replaced safely when an interrupted job is resumed.
     with TemporaryDirectory(dir=root) as tmp:
         stage=Path(tmp)
         for split in ('train','validation','test'):

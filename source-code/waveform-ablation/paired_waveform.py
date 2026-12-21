@@ -1,8 +1,3 @@
-"""Matched retraining of BOLT without measured combined output power and constellation dispersion.
-
-Usage: python paired_waveform.py --repo /path/to/release --work /new/work --output /path/to/result
-Only pre-adjustment fields are masked. All 16 physical outcomes and training-only supervised targets are unchanged.
-"""
 import argparse
 import hashlib
 import json
@@ -180,7 +175,7 @@ def main(repo,work,output):
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description='Matched retraining of BOLT without measured combined output power and constellation dispersion.\n\nUsage: python paired_waveform.py --repo /path/to/release --work /new/work --output /path/to/result\nOnly pre-adjustment fields are masked. All 16 physical outcomes and training-only supervised targets are unchanged.\n')
     for key in ("repo","work","output"):
         parser.add_argument("--"+key,type=Path,required=True)
     args=parser.parse_args()

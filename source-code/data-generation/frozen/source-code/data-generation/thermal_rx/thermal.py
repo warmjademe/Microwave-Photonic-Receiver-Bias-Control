@@ -1,10 +1,3 @@
-"""虚拟设备与温度历程：升温、保温、降温；区分仿真器内部温度与可读传感器。
-
-热链路：环境温度程序 → 激光器安装板（一阶滞后 τ_plate）→ 每个激光器管壳/结
-（一阶滞后 τ_n，加随温升成比例的板上空间梯度）；光纤延时模块另有滞后 τ_fiber。
-可读温度只有两个板载数字传感器（激光器板、延时模块），带滞后、固定偏差、噪声和量化。
-结温、逐路光纤温度和器件系数都属于仿真器内部真值。
-"""
 import numpy as np
 from .legacy import NativeConfig, rng_for
 
@@ -23,7 +16,6 @@ def lag(signal, dt, tau, initial):
 
 
 def program(device, t):
-    """分段线性环境温度：起始保持、升温、保温、降温、结束保持（°C）。"""
     p = device['program']
     knots_t = np.cumsum([0, p['hold_start_s'], p['ramp_up_s'], p['soak_s'], p['ramp_down_s'], p['hold_end_s']])
     knots_y = [p['start_c'], p['start_c'], p['peak_c'], p['peak_c'], p['end_c'], p['end_c']]
@@ -31,7 +23,6 @@ def program(device, t):
 
 
 def make_device(index, master_seed, spec):
-    """按主种子和设备序号生成一台虚拟接收机的全部内部参数。"""
     rng = rng_for(master_seed, STREAM_DEVICE, index)
     s = spec['device_sampling']; lz = spec['laser']
     start = rng.uniform(*s['start_c']); peak = rng.uniform(*s['peak_c'])
@@ -61,7 +52,6 @@ def make_device(index, master_seed, spec):
 
 
 def history(device, spec, dt=1.0):
-    """1 s 内部步长积分热链路，在采样时刻取出；返回真值与可读传感器。"""
     step = spec['sample_interval_s']
     t = np.arange(0, device['duration_s']+dt/2, dt)
     ambient = program(device, t); start = device['program']['start_c']

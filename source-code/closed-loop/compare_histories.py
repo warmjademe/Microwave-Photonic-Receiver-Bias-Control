@@ -1,4 +1,3 @@
-"""Check shared trial conditions and compare continuous and matched-thermal-reset histories."""
 import argparse
 import json
 from pathlib import Path
@@ -50,6 +49,6 @@ def main(folder):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Check shared trial conditions and compare continuous and matched-thermal-reset histories.')
     parser.add_argument("folder",type=Path)
     main(parser.parse_args().folder)

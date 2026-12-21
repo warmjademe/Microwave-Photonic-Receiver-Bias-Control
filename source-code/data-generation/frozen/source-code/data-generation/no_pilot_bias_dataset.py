@@ -1,4 +1,3 @@
-"""华硕无导频温漂偏置数据集。运行方法见 README.md。"""
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import fcntl
@@ -38,7 +37,6 @@ def partition(device):
 
 def specification():
     spec = load_spec()
-    # 同一器件沿原热方程做完整的升温/降温历程，初末和高温平台覆盖板温16至50。
     spec['sample_interval_s'] = 10.
     spec['device_sampling'].update(start_c=[16.,16.],end_c=[16.,16.],peak_c=[50.,50.],
                                    soak_s=[3600.,4800.],hold_end_s=4200.)
@@ -92,14 +90,12 @@ def timeline(device):
 
 def select_time(hist,temperature,device,mhz):
     _,rank=partition(device)
-    # 升降方向在载频、温度和各划分内轮换，端点从高低温平台采样。
     phase = 1 if (rank+temperature+MHZ.index(mhz)) % 2 == 0 else 3
     if temperature==16:
         phase = 0 if phase==1 else 4
     if temperature==50:
         phase = 2
     ix=np.flatnonzero((hist['phase']==phase)&(hist['time_s']>=60))
-    # 安装板有热滞后，升降段的开始或结束可能对应相邻平台。
     if not len(ix) or np.min(abs(hist['sensor_c'][ix,0]-temperature))>.5:
         adjacent={1:2,3:4}.get(phase,phase)
         ix=np.flatnonzero(np.isin(hist['phase'],[phase,adjacent]) & (hist['time_s']>=60))
@@ -162,7 +158,6 @@ def generate_shard(device,mhz,stamp):
 
 
 def anchors():
-    """相同波形对照旧逐路混合模型（含瞬态和必要时的RK4），并核对盲DSP算法。"""
     dev,h=timeline(ORDER[0]); records=[]
     for mhz in [3000,4000,11000,14000,16000]:
         plant=Plant(dev,specification(),mhz/1000); sc=plant.sc
@@ -179,7 +174,6 @@ def anchors():
             dc_ref=10**(-5./10)*branch_dc.sum()
             rel=np.linalg.norm(linear-exact)/np.linalg.norm(exact)
             dst=recover(sc,est[0])
-            # 对照原始64格定时搜索、Python CMA与相位搜索的逐项实现。
             tau=sc.timing(est[0]); xs=[sc.sample(v,tau) for v in est[0]]
             gain=np.sqrt(np.mean(np.abs(xs)**2)); xs=[v/gain for v in xs]; w=sc.cma(xs)
             z=np.concatenate([sc.windows(x)@w for x in xs]); z*=np.exp(-1j*sc.bps(z))
@@ -259,7 +253,6 @@ def main():
                 generate_shard(ORDER[0],f,stamp)
             return
         jobs=[(d,f) for f in MHZ for d in ORDER]
-        # 交错生成频段和设备，即使中断也可逐文件恢复。
         np.random.default_rng(SEED+1).shuffle(jobs)
         start=time.monotonic()
         with ProcessPoolExecutor(opts.workers) as pool:

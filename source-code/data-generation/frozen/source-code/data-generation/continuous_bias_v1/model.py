@@ -1,4 +1,3 @@
-"""Batch the original small-signal RK4 receiver for independent candidate currents."""
 from pathlib import Path
 import sys
 import numpy as np
@@ -14,7 +13,6 @@ SEED = 20261208
 SLOPE = pilot.demo.THERMAL_RESISTANCE*pilot.demo.HEAT_PER_AMP*.001
 
 def advance(initial,plate,rate,target_heat,seconds,tau):
-    """Exact first-order response to P(t)=plate+rate*t plus constant self-heating."""
     q = -np.expm1(-seconds/tau)
     return initial + (plate+target_heat-initial)*q + rate*(seconds-tau*q)
 
@@ -34,7 +32,6 @@ class Chain:
         self.half = np.exp(1j*np.pi*p.freq*dt*1e-9)
 
     def kernels(self,junction,fiber,currents):
-        """Return RF kernel, APD standard deviation and each independent laser's RIN kernel."""
         p = self.plant
         u = self.phy
         d = np.asarray(junction)-p.rx.t_ref

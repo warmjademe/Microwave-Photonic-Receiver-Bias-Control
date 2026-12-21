@@ -1,5 +1,3 @@
-// 冻结的OSD固定步离散等价规则，C++加速版。没有改用正确时间RK4。
-// 逐路参数、100步初态二分、插值区间外推、步末输出均保留。
 #include <cmath>
 #include <cstdint>
 #include <algorithm>

@@ -1,4 +1,3 @@
-"""虚拟接收机：给定某一时刻的器件温度，生成带噪测量帧和无噪真值响应。"""
 import numpy as np
 from .legacy import NativeConfig, load_profile
 from .laser_thermal import profile_at
@@ -19,7 +18,6 @@ class VirtualReceiver:
         self.t_ref = spec['reference_temperature_c']
 
     def temperatures(self, laser_c=None, fiber_c=None, laser_drift=True, delay_drift=True):
-        """返回相对 T_ref 的温差；关闭某项温漂时该项温差置零。"""
         laser = np.zeros(64) if (laser_c is None or not laser_drift) else np.asarray(laser_c)-self.t_ref
         fiber = np.zeros(64) if (fiber_c is None or not delay_drift) else np.asarray(fiber_c)-self.t_ref
         return laser, fiber

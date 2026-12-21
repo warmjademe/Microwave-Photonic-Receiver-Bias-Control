@@ -1,10 +1,12 @@
-# Pilot-free bias control for a microwave photonic receiver
+# BOLT: Selecting the Laser Bias Current in a Microwave Photonic Array Receiver under Thermal Drift
 
-This repository contains the simulator, CPU controller and window-level measurements for *BOLT: Selecting the Laser Bias for Thermal Drift Compensation in a Pilot-Free Microwave Photonic Receiver with a Finite Optical Passband*. BOLT sets one common bias for 64 directly modulated lasers. The receiver recovers DQPSK traffic from their combined output. Increasing the current can improve modulation efficiency while moving the emission wavelength farther from the passband center.
+**Budgeted Online Laser Tuning (BOLT)** selects a common bias current for 64 directly modulated lasers in a simulated microwave photonic array receiver. A higher current can strengthen high-frequency modulation, but self-heating can shift the emission wavelength toward a filter edge. BOLT uses board temperature, the received payload waveform and a nominal device model to compare current settings without dedicated pilots. The receiver recovers DQPSK traffic from the combined output.
+
+The repository includes the receiver simulator, the CPU controller, 13 baseline implementations, model weights and the measurements used to evaluate them. Start with the [results](#results) or [replay the recorded decisions](#reproduce-the-tables-and-selected-currents).
 
 ## Results
 
-The compact dataset contains **200,000 candidate-current records** representing **12,500 control windows**. Every tested budget block averaged 36 mA.
+The compact dataset contains **200,000 candidate-current records** representing **12,500 control windows**. The comparison below uses 1,250 screened test windows, each with three payload batches of 47,760 bits. Each controller averaged 36 mA in every block.
 
 **How the test results were obtained.** BOLT was fitted on 160 training receivers. The current [selection record](results/validation_protocol/access_select.json) shows that the only window observations and error counts read during configuration selection came from the 20 validation receivers. After [freezing the configuration](results/validation_protocol/frozen.json), the controller selected currents for 1,250 windows on 20 test receivers. Scoring used the three payload and noise realizations specified in the [protocol](results/validation_protocol/protocol.json). These same 20 receivers and three realizations had been used to compare candidate controllers during earlier development. The table therefore reports a retrospective comparison on those records. The separate continuous-operation experiment below used new receivers and a different window protocol.
 
@@ -13,13 +15,13 @@ The compact dataset contains **200,000 candidate-current records** representing 
 | Temperature-conditioned network, lowest BER among 13 baselines | 2,310,863 | 1.2903% | 33.373% | 9.532 dB |
 | BOLT, validation-selected settings | 2,198,801 | 1.2277% | 33.104% | 9.602 dB |
 
-BOLT made **112,062 fewer bit errors** over 179,100,000 bits, a **4.85% relative reduction**. The three batch reductions were 5.53%, 4.76% and 4.30%. A paired bootstrap that resampled receivers within each optical passband gave a 95% interval of 1.59% to 8.33%. The [validation protocol and results](results/validation_protocol) include the full ranking, ablations, candidate scores, window decisions and uncertainty estimates.
+BOLT made **112,062 fewer bit errors** over 179,100,000 bits, a **4.85% relative reduction**. The three batch reductions were 5.53%, 4.76% and 4.30%. Resampling receivers within optical passband groups gave a 95% bootstrap interval of 1.59% to 8.33% for the pooled relative reduction. BOLT made fewer errors on 13 of 20 receivers. The two-sided signed-rank test on [per-receiver BER](results/validation_protocol/device_errors.csv) gave a Holm-adjusted p-value of 0.0583 across the 13 baseline comparisons. The [validation protocol and results](results/validation_protocol) include the full ranking, ablations, candidate scores, window decisions and uncertainty estimates.
 
 The DML surrogate reached 1.2891% BER when given the same frozen budget allocator as BOLT. BOLT made 4.77% fewer errors in that comparison. Removing combined output power and constellation dispersion, then retraining from the raw inputs, increased BOLT's BER to 1.2533%. [Shared allocator](results/shared_allocator/summary.json) · [Waveform ablation](results/waveform_ablation/summary.json)
 
 In a separate simulation on 20 new receivers, residual heat carried across eight consecutive windows per trajectory. At the same mean current, pooled BER was 3.2561% for BOLT, 3.2395% for the temperature-conditioned network and 3.1335% for constant 36 mA. Each policy received 15,283,200 bits. [Continuous thermal histories](results/continuous_loop/summary.json)
 
-The frozen controller used a mean of **0.425 ms** and a 95th percentile of **1.950 ms** per decision over three passes on one CPU core. The [timings and interpretation results](results/validation_explanation) include 3,750 individual calls, the paired budget-policy replay and the model's predicted preference between 32 and 40 mA.
+Once observations were available, the controller took **0.425 ms** per decision on average on one CPU core. About 95% of the 3,750 calls finished within **1.950 ms**. The [timing records](results/validation_explanation/time.csv.gz) cover three passes over the same 1,250 test windows.
 
 ## Data and inputs
 
@@ -37,6 +39,14 @@ The frozen controller used a mean of **0.425 ms** and a 95th percentile of **1.9
 The fixed grid spans 16–50 °C and −95 to −89 dBm. Carriers are spaced 1 GHz apart. At 3–10 GHz the temperature and power steps are 1 °C and 2 dB. At 11–16 GHz they are 0.5 °C and 0.5 dB. A width of zero denotes the all-pass control. Finite widths are 50, 75 and 100 GHz. Each hold is sampled at the midpoints of three equal time intervals. Four batches at each midpoint contribute 3,980 scored bits apiece. The same traffic and noise draws are used across currents within a window.
 
 ## Methods and evidence
+
+| Research question | Reproduction entry point | Data and results |
+| --- | --- | --- |
+| RQ1 · Which windows admit a usable bias? | [Fixed grid](tools/audit_grid.py), [sampling](tools/sample_compact.py), [receiver checks](tools/check_simulation.py) | [Fixed grid](data/fixed_grid), [compact sample](data/compact200k) |
+| RQ2 · How does BOLT compare with 13 baselines? | [Paired scoring](tools/validation_score.py), [baseline replay](tools/check_baselines.py) | [Window measurements](results/validation_protocol/quality_window.csv.gz), [continuous operation](results/continuous_loop) |
+| RQ3 · What does each component contribute? | [Four controller configurations](tools/verify_validation.py) | [Selected currents](results/validation_protocol/actions.csv), [aggregate scores](results/validation_protocol/results.json) |
+| RQ4 · How long does bias selection take? | [CPU replay](source-code/validation-explanation/replay_explanation.py) | [BOLT timing](results/validation_explanation/budget_and_timing.json), [baseline timings](results/timing) |
+| RQ5 · Which conditions explain the change in errors? | [Decision replay and feature contributions](source-code/rq5-interpretability/reproduce.sh) | [Paired simulations](results/rq5), [model interpretation](results/validation_explanation) |
 
 - The [paired simulation records](results/rq5) include all-current traffic, temperature and passband comparisons. The [interpretability analysis](source-code/validation-explanation) uses the [window-level decisions and outcomes](results/validation_protocol).
 
@@ -82,7 +92,9 @@ python tools/audit_results.py
 
 Selection refits the gain-curve candidate on training data and evaluates 63 candidates per stratum on the validation split. Replay reads the resulting freeze and the pre-decision test observations. Scoring reads the paired error counts and error energies after the decisions are recorded. Outputs go to `work/validation_protocol/`. The audit independently reproduces the distributed decisions and paired results. Add `--paper PATH` to check headline values against a manuscript.
 
-The root `SHA256SUMS` verifies the current checkout. The nested [compact dataset manifest](data/compact200k/SHA256SUMS) is the original freeze input. Its first entry refers to the former dataset guide. To verify the entire original compact dataset manifest in a full Git clone while keeping this checkout intact, run:
+The root `SHA256SUMS` verifies the current checkout. The original result files retain the source digests recorded at simulation time. To check a historical script against those digests, use `git show e5f4038:path/to/script` in a full clone. The [selection program](tools/validation_protocol.py) still matches the digest in the [frozen configuration](results/validation_protocol/frozen.json).
+
+The nested [compact dataset manifest](data/compact200k/SHA256SUMS) is the original freeze input. Its first entry refers to the former dataset guide. To verify the entire original compact dataset manifest in a full Git clone while keeping this checkout intact, run:
 
 ```sh
 python - <<'PY'
@@ -128,6 +140,8 @@ python tools/replay.py --models work/refitted
 To replay the original baseline decisions, place the [numerical weights for neural baselines 5 and 6](https://github.com/warmjademe/Microwave-Photonic-Receiver-Bias-Control/releases/download/compact200k-cpu-v1/baseline-neural-weights.npz) in `work/`. Their SHA-256 is `bbfb6ba5aa27dac09f8e7c52dc6fae2387374f9492691d53e3a354f1f81917b1`. The optional file contains numerical arrays and loads with pickle disabled. The other baseline inputs are in Git. `python tools/check_baselines.py` verifies one window across all 13 methods. Add `--all` to repeat every search on all 1,250 windows. The Bayesian optimizer makes 100 measurements per window and the DONE search makes 1,000. The original offline training implementations of neural baselines 5 and 6 use CUDA; their reported inference times are CPU times.
 
 The full four-hold parent simulation can also be regenerated with `bash source-code/data-generation/bias_passband_wide/run_pipeline.sh "$(command -v python)"` after compiling the equalizer. This is the compute-intensive path. The release checks above use the published parent records and resynthesize selected windows.
+
+The standalone legacy diagnostics use `MWP_LEGACY_HOST` for the designated computation host. The legacy model diagnostic also reads its model directory from `MWP_LEGACY_MODELS`. The BOLT commands above require neither variable.
 
 ## Additional analyses
 

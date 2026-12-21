@@ -1,6 +1,6 @@
-"""原因诊断第一轮；只读冻结数据与模型，全部计算必须在华硕运行。"""
 import argparse
 import json
+import os
 import platform
 import sys
 import time
@@ -35,7 +35,6 @@ def reception(symbols, target, noise=0.):
     nmse = float(np.mean(abs(received-target[:, 2])**2))
     errors = int(np.sum((received.real >= 0) != (target[:, 2].real >= 0))
                  + np.sum((received.imag >= 0) != (target[:, 2].imag >= 0)))
-    # 用两导频预测第3块的线性增益失配；仅作诊断，payload不用于控制。
     h = symbols*np.conj(target)
     coherence = abs(np.vdot(h[:, 0], h[:, 2]))/max(np.linalg.norm(h[:, 0])*np.linalg.norm(h[:, 2]), 1e-100)
     return dict(nmse=nmse, ber=errors/62, bit_errors=errors,
@@ -45,22 +44,21 @@ def reception(symbols, target, noise=0.):
 
 
 def run(root, output):
-    if platform.node() != 'qyb-HuaShuo':
-        raise RuntimeError('按项目约定，此诊断只能在华硕运行。')
+    if platform.node() != os.environ.get('MWP_LEGACY_HOST'):
+        raise RuntimeError('Set MWP_LEGACY_HOST to the designated legacy computation host.')
     import torch
     from deep_common.inference import Controller
     torch.set_num_threads(1)
     if not torch.cuda.is_available():
-        raise RuntimeError('模型推理必须使用华硕GPU。')
+        raise RuntimeError('The legacy inference diagnostic requires CUDA.')
     root=Path(root); out=Path(output); out.mkdir(parents=True, exist_ok=False)
     started=time.perf_counter()
     train=CompactDataset(root/'dataset_simulation/dataset_train')
     test=CompactDataset(root/'dataset_simulation/dataset_test')
     native=NativeDataset(train.source_root); verify_core(native)
-    models_root=root/'dataset_simulation/baseline_results/20260924_huashuo_deep_six'
+    models_root=Path(os.environ['MWP_LEGACY_MODELS']).expanduser().resolve()
     methods=['dnn','cnn','rescnn','transformer','complex_cnn','jct']
     rows={r['environment_id']:r for r in native.environments('train')}
-    # 在看到诊断结果之前固定：每个联合参数格取最先出现的训练环境。
     selected={}
     for i, row in enumerate(train.environments):
         key=tuple(sorted(rows[row['environment_id']]['factors'].items()))
@@ -76,7 +74,7 @@ def run(root, output):
         interventions=['remove additional APD noise only; existing antenna noise retained',
                        'identity baseband chain, no channel/no laser/no noise'],
         source_sha256=sha256(__file__),core_source_sha256=native.manifest['core_source_sha256'],
-        hostname=platform.node(),python=platform.python_version(),torch=torch.__version__,
+        python=platform.python_version(),torch=torch.__version__,
         gpu=torch.cuda.get_device_name(),seed_rule='rng_for(environment_seed,carrier_GHz,0,510)')
     write_json(out/'protocol.json', protocol)
     target=np.asarray(train.Y,float)
@@ -106,7 +104,6 @@ def run(root, output):
         del model
         torch.cuda.empty_cache()
     np.savez_compressed(out/'selected_train_predictions.npz',indices=indices,**prediction_sample)
-    # 无信道、无器件的解析基带自检，包含冻结发送带限和接收窗口。
     rng=np.random.default_rng(20260925)
     payload=((2*rng.integers(0,2,31)-1)+1j*(2*rng.integers(0,2,31)-1))/np.sqrt(2)
     pilots=train.public['pilot_qpsk']; ref=np.column_stack([pilots,payload])
@@ -153,7 +150,7 @@ def run(root, output):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__)
+    p=argparse.ArgumentParser(description='Run diagnostics with the legacy receiver data and models.')
     p.add_argument('--root',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
     try:run(a.root,a.output)

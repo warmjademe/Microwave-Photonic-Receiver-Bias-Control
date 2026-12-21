@@ -1,4 +1,3 @@
-"""Small paired sensitivity study of the receiver simulator; no policy fitting."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -37,14 +36,12 @@ def load_simulator(release):
 def branch_offsets(common, device, draw, mode):
     if mode == "shared":
         return np.full(64, common)
-    # Preserve the original independent realization for draw 0.
     seed = [12102026,355,device] + ([draw] if draw else [])
     u = np.random.default_rng(seed).uniform(0.,1.,64)
     if mode == "independent":
         return OFFSET*(2*u-1)
     if mode == "additive":
         return common + .5*OFFSET*(2*u-1)
-    # Gaussian copula with latent intradevice correlation 1/2. Uniform margins.
     common_z = ndtri((common/OFFSET+1)/2)
     return OFFSET*(2*ndtr((common_z+ndtri(u))/np.sqrt(2))-1)
 
@@ -66,8 +63,6 @@ def simulate(task):
                 errors = np.zeros((3,2),np.int64)
                 for k in range(points):
                     sec = HOLD*(k+.5)/points
-                    # Use the same business/noise draw within each original third.
-                    # Thus the refinement changes only thermal-state sampling.
                     bank_sec = [100,300,500][k*3//points]
                     snap,_,_=g.state_after(chain,temp,temps,ACTIONS,sec)
                     for j,ns in enumerate(NAMESPACES):
@@ -84,7 +79,7 @@ def simulate(task):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--release",type=Path,help="Root of public release; omit in the original Kemei environment.")
+    p.add_argument("--release",type=Path,help="Root of the release checkout.")
     p.add_argument("--reference",type=Path,required=True,help="Archived passband_control_all.csv.gz")
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--workers",type=int,default=4)

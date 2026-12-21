@@ -1,4 +1,3 @@
-"""Check every exported action against the raw counts and reproduce a complete training device."""
 import csv
 import gzip
 import hashlib
@@ -9,7 +8,6 @@ import sys
 from tempfile import TemporaryDirectory
 import numpy as np
 
-# The inherited thermal model imports a different historical module as "generate".
 spec=importlib.util.spec_from_file_location('bias_passband_generator',Path(__file__).resolve().with_name('generate.py'))
 generator=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(generator)
@@ -22,7 +20,6 @@ def read(handle):
 
 
 def replay(root):
-    # This preselected finite-bandwidth training device is produced by the fast path.
     dev,split,w,offset=design()[36]
     filename=Path(split)/'per_device'/f'{dev}.npz'
     original=root/filename

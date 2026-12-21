@@ -1,4 +1,3 @@
-"""本批统一时频网格；载频变化不改变阵列、时窗或控制分辨率。"""
 from dataclasses import dataclass, asdict
 import numpy as np
 

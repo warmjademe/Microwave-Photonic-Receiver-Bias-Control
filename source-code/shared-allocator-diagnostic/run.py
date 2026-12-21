@@ -1,4 +1,3 @@
-"""A fixed-allocator sensitivity analysis for baselines that estimate 16 BERs."""
 import argparse
 import hashlib
 import json
@@ -131,7 +130,7 @@ def score(out):
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description='A fixed-allocator sensitivity analysis for baselines that estimate 16 BERs.')
     parser.add_argument("stage",choices=["decide","score"])
     parser.add_argument("--out",type=Path,default=ROOT/"work/shared_allocator")
     args=parser.parse_args()

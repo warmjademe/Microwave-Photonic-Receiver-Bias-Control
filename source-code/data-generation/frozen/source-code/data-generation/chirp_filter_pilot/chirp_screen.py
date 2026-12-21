@@ -1,4 +1,3 @@
-"""Small paired receiver screen. Run on Kemei beside receiver_impairments_v1."""
 import csv
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -20,8 +19,6 @@ WINDOW = 13.5e9
 
 
 def phase_filter(offset, width, curvature, wavelength):
-    # tau=-d phase/(2*pi*d nu), d tau/d lambda in ps/nm.
-    # Constant curvature inside the reference range, linear phase extension outside it.
     x = np.minimum(abs(offset), WINDOW)
     area = x * (abs(offset) - .5*x)
     phase = 2*np.pi*(curvature*1e-3)*wavelength**2/C*area
@@ -33,14 +30,11 @@ def sidebands(offset, frequency, width, wavelength, dc_w, alpha, curvature):
     up = phase_filter(offset+frequency, width, curvature, wavelength)*h0.conj()
     down = h0*phase_filter(offset-frequency, width, curvature, wavelength).conj()
     pure_intensity = (up+down)/2
-    # E=exp(+i*2*pi*nu*t); positive delta-nu raises instantaneous frequency.
-    # q is twice the phase phasor divided by the intensity modulation index.
     q = alpha*(1+11.4e12*dc_w/(2j*np.pi*frequency))
     return pure_intensity+.5j*q*(up-down), pure_intensity
 
 
 def responses(chain, junction, fiber, wdm, ma, flat=False):
-    # Use inherited detector noise and DC at exactly the same optical attenuation.
     from dataclasses import replace
     s = snapshot(chain, junction, fiber, wdm, ma, replace(BASE, wdm_nm_per_K=OPTICS))
     p = chain.plant
@@ -65,8 +59,6 @@ def responses(chain, junction, fiber, wdm, ma, flat=False):
 
 
 def optical_check():
-    # Independently synthesize E(t), apply the optical filter to its FFT,
-    # square-law detect and recover its complex RF phasor in the time domain.
     t = 2*np.pi*np.arange(256)/256
     freq, p0, m = 16e9, .004, 1e-4
     bins = np.fft.fftfreq(len(t))*len(t)

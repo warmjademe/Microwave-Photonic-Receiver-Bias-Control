@@ -1,4 +1,3 @@
-"""分阶段采集：先产生训练/测试传播环境，再由已选接收模型生成观测与标签。"""
 import argparse
 from datetime import datetime, timezone
 import hashlib
@@ -22,7 +21,6 @@ def source_hashes():
 
 def plan_environments(train_environments=800, test_environments=200, seed=20260923,
                       sampling='marginal_balanced'):
-    """只生成划分清单，供预审覆盖和种子；此函数没有文件或信道计算。"""
     if min(train_environments, test_environments) < 1:
         raise ValueError('首批须同时包含训练与测试环境。')
     rows, designs, seeds = [], {}, set()
@@ -52,7 +50,6 @@ def plan_environments(train_environments=800, test_environments=200, seed=202609
 
 def make_channels(root, train_environments=800, test_environments=200, seed=20260923,
                   require_osd_equivalence=True, sampling='marginal_balanced'):
-    # 先检查完整方案；非法联合分层数量不会留下半成品输出目录。
     planned_rows, designs = plan_environments(train_environments, test_environments, seed, sampling)
     root = Path(root)
     root.mkdir(parents=True, exist_ok=False)
@@ -108,7 +105,7 @@ def make_channels(root, train_environments=800, test_environments=200, seed=2026
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description='分阶段采集：先产生训练/测试传播环境，再由已选接收模型生成观测与标签。')
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--train-environments', type=int, default=800)
     p.add_argument('--test-environments', type=int, default=200)

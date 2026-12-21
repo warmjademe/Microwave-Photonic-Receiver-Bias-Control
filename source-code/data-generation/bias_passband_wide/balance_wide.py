@@ -1,4 +1,3 @@
-"""Count feasible grid windows and generate the remaining pre-specified development/evaluation quotas."""
 import argparse,json,math
 from collections import Counter
 import numpy as np
@@ -23,7 +22,6 @@ def allocate():
     for h in H:
         cells=[(w,f) for w in WIDTHS for f in FREQ]
         minimum=np.array([max(math.ceil(seen['train',w,f,h]/8),seen['validation',w,f,h],seen['test',w,f,h]) for w,f in cells])
-        # Minimum counts keep every grid window that qualified, even if they exceed a design weight.
         desired=np.array([(36 if f<=10 else 102)*{50:.5,75:.2,100:.2,0:.1}[w] for w,f in cells])
         assert np.isclose(sum(desired),900)
         room=max(900-int(minimum.sum()),0)
@@ -47,10 +45,8 @@ def allocate():
     print(df.groupby('split')[['grid_windows','grid_pass','target','new_windows']].sum().to_string(),flush=True)
     return work
 def proposal(s,w,f,h,slot,trial):
-    # Use the same prospective distribution across all splits. Each initial condition and payload is fresh.
     stream=[SEED,2,SPLITS.index(s),w,f,h,slot,trial]
     rng=np.random.default_rng([*stream,42]);devices=cohort(s,w)
-    # Regularly rotate devices; an unattainable device condition cannot restart the same seed.
     d=devices[(slot+trial+rng.integers(len(devices)))%len(devices)]
     offered=temperature_grid(f)
     if w and rng.random()<.6:

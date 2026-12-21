@@ -1,8 +1,3 @@
-"""原生固定步长学习数据的九基线入口；同一公开观测、反馈预算和独立payload评价。
-
-仅显式运行指定方法，不训练、不挑选模型或超参数。MRC为额外真CSI/64数字
-通道参考；其硬件、噪声与物理SNR定义不同，单独标注。
-"""
 import argparse
 import hashlib
 import importlib
@@ -46,7 +41,6 @@ def verify_core(dataset):
 
 
 def _scalar_metrics(values):
-    """报告保留指标，完整IQ等数组由数据集/单独审计文件保存。"""
     result={}
     for key,value in values.items():
         if isinstance(value,np.generic):value=value.item()
@@ -87,7 +81,6 @@ def run(root,method,output,split='test',budget=64,max_environments=1,
     for environment in selected:
         for ci,carrier in enumerate(dataset.carriers):
             if carrier not in carrier_set:continue
-            # 真值只在runner/模拟器层使用；在线算法收到的session只有公开观测及反馈。
             observation=dataset.observations(environment,ci)
             truth=dataset.simulator_truth(environment,ci)
             record_path=dataset.record_path(environment,ci)
@@ -98,7 +91,6 @@ def run(root,method,output,split='test',budget=64,max_environments=1,
             evaluation_rng=rng_for(environment['seed'],carrier,seed,510)
             if method=='mrc':
                 module=importlib.import_module('baseline_mrc.method')
-                # 31 QPSK有效载荷符号，与native单记录的比特数量相同；数字参考自行抽样。
                 metrics=module.evaluate(truth['channel'],float(truth['power_dbm']),cfg,
                                         evaluation_rng,payload_symbols=1)
                 row.update(_scalar_metrics(metrics))
@@ -127,7 +119,6 @@ def run(root,method,output,split='test',budget=64,max_environments=1,
                             rng_for(environment['seed'],carrier,seed,520,call))
                     session=FeedbackSession(cfg,observation,measure,budget)
                     if method=='mlp':
-                        # 直接评价网络输出，不用测试真值在网络控制和初始码本之间选优。
                         control=model.predict(observation,cfg)
                     else:
                         module=importlib.import_module('baseline_'+method+'.method')
@@ -141,7 +132,6 @@ def run(root,method,output,split='test',budget=64,max_environments=1,
                     queried=[score for u,score in zip(session.controls,session.scores) if np.array_equal(u,control)]
                     row['returned_control_measured_score']=max(queried) if queried else None
                 e=engine.evaluate(control)
-                # 只有算法返回控制后才将payload传入独立评价，反馈回调不持有payload。
                 evaluator=importlib.import_module('native_sim.evaluation').evaluate_record
                 metrics=evaluator(engine,control,truth['payload_qpsk'],evaluation_rng)
                 row.update(_scalar_metrics(metrics))
@@ -182,7 +172,7 @@ def run(root,method,output,split='test',budget=64,max_environments=1,
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__)
+    p=argparse.ArgumentParser(description='原生固定步长学习数据的九基线入口；同一公开观测、反馈预算和独立payload评价。\n\n仅显式运行指定方法，不训练、不挑选模型或超参数。MRC为额外真CSI/64数字\n通道参考；其硬件、噪声与物理SNR定义不同，单独标注。\n')
     p.add_argument('--dataset',type=Path,required=True)
     p.add_argument('--method',choices=METHODS,required=True)
     p.add_argument('--output',type=Path,required=True)

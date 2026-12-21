@@ -1,8 +1,3 @@
-"""独立数值诊断：RK4 每个子时刻使用连续带限电输入的精确采样。
-
-只替换输入时间网格，不改速率方程、逐路器件参数和初态算法。
-输出仍为每个积分步末的复光场；不声称与 OSD 离散输出等价。
-"""
 import ctypes
 from pathlib import Path
 import subprocess
@@ -74,7 +69,6 @@ def load_staged_clock(output):
 
 
 def stage_samples(positive_coefficients, carrier_hz, cfg, factor):
-    """同一连续周期带限输入；闭合点复制 t=0，不用最后两点外推。"""
     if not isinstance(factor, int) or factor < 1:
         raise ValueError('factor 必须为正整数。')
     values = np.asarray(positive_coefficients, complex)

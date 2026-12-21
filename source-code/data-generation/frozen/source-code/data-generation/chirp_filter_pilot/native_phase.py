@@ -9,7 +9,6 @@ import chirp_screen as sc
 from chirp_screen import C, BASE, OPTICS, R, Chain, config, phase_filter, pilot, snapshot, write_csv
 
 def linear_phase(jac, phase_n, s_scaled, freq, h):
-    # N/1e18, S/1e15, phase in radians; nanosecond time coordinate.
     eye=np.eye(3)
     a=np.zeros((*jac.shape[:-2],3,3))
     a[...,:2,:2]=jac
@@ -18,7 +17,6 @@ def linear_phase(jac, phase_n, s_scaled, freq, h):
     a2=a@a
     a3=a2@a
     mat=eye+a+a2/2+a3/6+(a3@a)/24
-    # Unit carrier-state forcing. Only phase/photon and carrier/photon ratios enter the filter.
     b0=(eye+a+a2/2+a3/4)[..., :, 0]/6
     bm=(4*eye+2*a+a2/2)[..., :, 0]/6
     b1=eye[:,0]/6
@@ -111,7 +109,6 @@ def verify():
         idx=int(np.argmin(abs(c.plant.freq-freq[0])))
         np.testing.assert_allclose(c.plant.freq[idx],freq[0])
         np.testing.assert_allclose(sresponse*c.dt*m['current_input'][0],m['response'][idx,1],rtol=1e-11)
-        # Reference uses explicit time-domain RK4 of the unlinearized three ODEs at their true DC operating point.
         V=p['active_volume_cm3'];nt=p['transparency_density_cm_neg3'];eps=p['gain_compression_cm3']
         tn=p['carrier_lifetime_s'];tp=p['photon_lifetime_s'];beta=p['spontaneous_emission_factor']
         h=c.dt

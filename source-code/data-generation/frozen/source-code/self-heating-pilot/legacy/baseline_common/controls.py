@@ -1,4 +1,3 @@
-"""所有可实现算法共用同一套限幅、量化与几何控制。"""
 import numpy as np
 from .config import C0
 
@@ -36,7 +35,6 @@ def geometric_control(cfg, az_deg, el_deg):
 
 
 def probe_codebook(cfg):
-    """所有环境共享的 4×4 方向网格，不读取真实方向或真实信道。"""
     angles = np.array([(az, el) for az in np.linspace(-35, 35, 4)
                        for el in np.linspace(-15, 15, 4)])
     return np.stack([geometric_control(cfg, az, el) for az, el in angles]), angles

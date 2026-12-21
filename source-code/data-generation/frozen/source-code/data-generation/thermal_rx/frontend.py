@@ -1,9 +1,3 @@
-"""64 路前端：固定期望输入 → 逐路直调激光器（可带温度）→ 每路光强度 RF 系数。
-
-计算方法与旧 hybrid_centered.hybrid_from_coefficients 完全相同（小信号核含有限帧
-初态瞬变；预测状态偏移过大的支路回退到 RK4），只是把激光器参数表 profile 作为
-显式输入，使每路可处于不同温度。代码逐行沿用旧实现，ΔT=0 时结果逐位一致。
-"""
 from pathlib import Path
 import os
 import numpy as np
@@ -16,7 +10,6 @@ BUILD_ROOT = Path(os.environ.get('THERMAL_RX_BUILD', Path(__file__).resolve().pa
 
 
 def nonlinear_solver():
-    """在本项目目录编译旧 RK4 核（精确子时刻版本）；不在旧目录写文件。"""
     global _SOLVER
     if _SOLVER is None:
         path = BUILD_ROOT/str(os.getpid())
@@ -33,7 +26,6 @@ def transfers(profile, carrier_hz, factor=2):
 
 def from_positive_coefficients(coefficients, carrier_hz, cfg, profile, models, factor=2,
                                include_transient=True):
-    """旧 linear_centered.from_positive_coefficients，profile/models 显式传入。"""
     coefficients = np.asarray(coefficients, complex)
     if coefficients.shape != (64, 255) or not np.all(np.isfinite(coefficients)):
         raise ValueError('需64×255有限正频系数。')
@@ -64,7 +56,6 @@ def from_positive_coefficients(coefficients, carrier_hz, cfg, profile, models, f
 
 
 def stage_samples_cuda(values, carrier_hz, cfg, factor):
-    """与 staged_clock.stage_samples 相同的带限输入采样，仅 FFT 放在 GPU（双精度）。"""
     import torch
     n = cfg.sample_count*factor*2
     bins = int(round(carrier_hz/cfg.df_hz))+cfg.band_offsets
@@ -81,11 +72,6 @@ def intensity_spectrum_cuda(intensity):
 
 
 def hybrid(coefficients, carrier_hz, cfg, profile, models=None, backend='cpu'):
-    """旧 hybrid_from_coefficients，profile 显式传入；返回 band, dc, details。
-
-    backend='cpu' 与旧程序逐位一致；'cuda' 只把 RK4 支路的两次大 FFT 放到 GPU
-    （与旧 gpu_fft_hybrid 同做法），RK4 积分仍在 CPU，差异为双精度舍入量级。
-    """
     coefficients = np.asarray(coefficients, complex)
     models = transfers(profile, float(carrier_hz), 2) if models is None else models
     band, dc = from_positive_coefficients(coefficients, carrier_hz, cfg, profile, models,
@@ -125,7 +111,6 @@ def signal_terms(environment, carrier_hz, pilots, payload, cfg):
 
 
 def noisy_drive(environment, carrier_hz, pilots, payload, rng, cfg):
-    """与旧 approximate_cache 相同的表达式和随机数消耗顺序（290 K 天线热噪声）。"""
     coeff, channel, power = signal_terms(environment, carrier_hz, pilots, payload, cfg)
     clean = np.sqrt(power)*channel*coeff[None, :]
     noise = np.sqrt(KB*cfg.temperature_k*cfg.df_hz)*cn(rng, clean.shape)
@@ -133,13 +118,11 @@ def noisy_drive(environment, carrier_hz, pilots, payload, rng, cfg):
 
 
 def clean_drive(environment, carrier_hz, pilots, payload, cfg):
-    """与旧 clean_frame_engine 相同的表达式：无天线噪声的反事实输入。"""
     coeff, channel, power = signal_terms(environment, carrier_hz, pilots, payload, cfg)
     return 500*np.sqrt(power)*channel*coeff[None, :]
 
 
 def antenna_noise_band_variance(profile, models, cfg):
-    """线性小信号近似下，天线热噪声在每路光强度 RF 系数上的方差 [64,255]。"""
     per_bin = 500**2*KB*cfg.temperature_k*cfg.df_hz
     return np.stack([abs(m['response'][:, 1]*m['power_per_scaled_photon']*r['modulation_peak_current_a'])**2*per_bin
                      for r, m in zip(profile, models)])

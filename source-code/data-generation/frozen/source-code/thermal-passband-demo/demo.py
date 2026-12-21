@@ -1,4 +1,3 @@
-"""Thermal history and WDM detuning feasibility test for the existing no-pilot receiver."""
 import json
 import os
 from pathlib import Path
@@ -15,11 +14,11 @@ from thermal_rx import blind_bias as receiver
 from thermal_rx.legacy import rng_for
 from thermal_rx.thermal import make_device
 
-THERMAL_RESISTANCE = 75.9  # K/W; sensitivity scenario from the earlier pilot
-HEAT_PER_AMP = 1.25        # incremental heating relative to 25 mA, in W/A
-TAU = 120.                 # illustrative effective time constant in seconds
+THERMAL_RESISTANCE = 75.9
+HEAT_PER_AMP = 1.25
+TAU = 120.
 BUSINESS_WINDOWS = 12
-BANDWIDTH = 50e9           # illustrative optical POWER FWHM; no target measurement
+BANDWIDTH = 50e9
 
 
 def heat_after(rise, ma, seconds):
@@ -34,7 +33,6 @@ def field(offset, bandwidth):
 
 
 def verify_optical_beating():
-    # Independent time-domain check of the carrier/sideband weighting.
     phase = 2*np.pi*np.arange(256)/256
     tone = np.exp(1j*phase)
     rf, delta, modulation = 16e9, -10e9, .01
@@ -45,8 +43,6 @@ def verify_optical_beating():
 
 
 def filter_response(plant, base_kernel, details, detune, bandwidth):
-    # Symmetric weak intensity modulation, no chirp, zero-phase optical filter.
-    # Electrical response is the sum of the two carrier-sideband beat products.
     offset = detune[:, None]
     carrier = field(offset, bandwidth)
     upper = field(offset + plant.freq[None, :], bandwidth)
@@ -71,7 +67,6 @@ def main():
     device = make_device(device_id, SEED, spec)
     plant = receiver.Plant(device, spec, 16)
     centers = np.array([r['optical_frequency_hz'] for r in plant.base])
-    # Every branch starts on its own illustrative channel center at 25 C.
     temps = np.full(64, 25.)
     windows = [receiver.bank(plant.sc, rng_for(SEED, 37101, device_id, j), 20)
                for j in range(BUSINESS_WINDOWS)]
@@ -92,7 +87,6 @@ def main():
         kernel, original_noise, details = plant.response(temps+rise, temps, ma)
         nu = np.array([r['optical_frequency_hz'] for r in details[0]])
         delta = nu-centers
-        # Adjacent optical carriers stay far enough apart in this common-temperature example.
         assert np.diff(np.sort(nu)).min() > 3.1*max(abs(plant.freq))
         cases = [('flat', delta, None), ('gaussian_centered', np.zeros(64), BANDWIDTH),
                  ('gaussian_detuned', delta, BANDWIDTH)]

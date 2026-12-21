@@ -1,4 +1,3 @@
-"""Resimulate only missing receiver/frequency slots; an accepted input receives fresh, paired payloads."""
 from concurrent.futures import ProcessPoolExecutor,as_completed
 from pathlib import Path
 import argparse,json,sys,os
@@ -70,8 +69,6 @@ def run(task):
     for slot,f in slots:
         if last!=f:
             chain=g.Chain(device,spec,f,w,np.full(64,off));last=f
-        # One seed per attempt and separate exogenous streams for sensing and scoring.
-        # Only pre-action observables can trigger another proposal.
         for attempt in range(500):
             c,seed=proposal(d,slot,f,attempt)
             x,temps=observe(chain,device,c,seed)

@@ -1,4 +1,3 @@
-// 与 SingleCarrier.cma 相同的 9 抽头、15 次迭代。窗口只在帧内循环。
 #include <complex>
 #include <vector>
 

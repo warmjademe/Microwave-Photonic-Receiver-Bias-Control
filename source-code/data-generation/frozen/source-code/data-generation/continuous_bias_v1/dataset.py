@@ -1,4 +1,3 @@
-"""Generate trajectories with independent, paired counterfactual action labels."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import fcntl
@@ -74,7 +73,6 @@ def itinerary(dev,episode):
     return f,powers,holds,ends,board,actions,initial
 
 class Trajectory:
-    """Seven pre-action readings. Policy observes only elapsed time, schedule and past readings/actions."""
     def __init__(self,dev,episode):
         self.dev,self.ep=dev,episode
         self.spec,self.device,self.off=station(dev)
@@ -119,7 +117,6 @@ class Trajectory:
         return pilot.R.raw_observation(c.plant.sc,w[0],rss,self.f[index],read,read-self.prior_read,self.prev)
 
     def score(self,index,acts):
-        # Each third has one independent uniformly sampled time and one independent business window.
         times=(np.arange(3)+seeded(16,self.dev,self.ep,index).random(3))*self.dt[index]/3
         c=self.chain(index)
         counts=[]
@@ -131,7 +128,6 @@ class Trajectory:
         return times,np.array(counts,dtype=np.int16)
 
     def commit(self,index,action):
-        # Only the executed action determines the next pre-action state.
         _,_,earlier=self.state(index,self.dt[index]-60,[action])
         self.prior_read=self.read(earlier,self.clock[index+1]-60)
         j,self.fiber,self.sensor=self.state(index,self.dt[index],[action])

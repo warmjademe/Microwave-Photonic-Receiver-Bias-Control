@@ -1,10 +1,7 @@
-"""单路、无多径、无噪声的时钟对照；不修改冻结激光器。
-
-counterfactual 是排查数值时间网格的物理对照，不代表新模型已与 OSD 校准。
-"""
 import argparse
 import ctypes
 import json
+import os
 import platform
 from pathlib import Path
 import subprocess
@@ -60,7 +57,8 @@ def cache(field,fc,cfg):
 
 
 def run(root,out):
-    if platform.node()!='qyb-HuaShuo':raise RuntimeError('仅在华硕运行。')
+    if platform.node() != os.environ.get('MWP_LEGACY_HOST'):
+        raise RuntimeError('Set MWP_LEGACY_HOST to the designated legacy computation host.')
     out.mkdir(parents=True,exist_ok=False)
     cfg=NativeConfig();profile=load_profile()[:1]
     with np.load(root/'dataset_simulation/dataset_train/public.npz') as f:pilots=f['pilot_qpsk']
@@ -90,7 +88,6 @@ def run(root,out):
             rows.append(dict(carrier_ghz=ghz,variant=name,**metrics,optical_dc_w=dc,
                              current_min_a=float(bound[0]),current_max_a=float(bound[1])))
             arrays[name+'_'+str(ghz)]=symbols
-            # 频域线性自相关与直接强度FFT在目标带的差别也单独记录。
             direct=np.fft.fft(abs(field)**2)/len(field)
             direct_band=direct[int(round(fc/cfg.df_hz))+cfg.band_offsets]
             rows[-1]['noncircular_vs_circular_band_relative_error']=float(
@@ -106,7 +103,7 @@ def run(root,out):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,required=True)
+    p=argparse.ArgumentParser(description='单路、无多径、无噪声的时钟对照；不修改冻结激光器。\n\ncounterfactual 是排查数值时间网格的物理对照，不代表新模型已与 OSD 校准。\n');p.add_argument('--root',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     try:run(a.root,a.output)
     except BaseException:

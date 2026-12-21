@@ -1,4 +1,3 @@
-"""Fixed wide-temperature design and duration-specific, paired receive-chain simulation on Kemei."""
 from pathlib import Path
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor,as_completed
@@ -21,8 +20,8 @@ DEVICE={d:(s,w,off) for d,s,w,off in g.design()}
 FREQ=tuple(range(3,17))
 TAU_MEDIAN=120.69444985
 def mids(h):return (h//6,h//2,5*h//6)
-def temperature_grid(f):return np.arange(32,101,1 if f>=11 else 2,dtype=int) # twice Celsius
-def power_grid(f):return np.arange(-190,-177,1 if f>=11 else 4,dtype=int) # twice dBm
+def temperature_grid(f):return np.arange(32,101,1 if f>=11 else 2,dtype=int)
+def power_grid(f):return np.arange(-190,-177,1 if f>=11 else 4,dtype=int)
 def cohort(s,w):return sorted(d for d,(ss,ww,_) in DEVICE.items() if (ss,ww)==(s,w))
 def condition(f,t2,p2,key):
     rng=np.random.default_rng([*key,0]);t=t2/2
@@ -38,7 +37,6 @@ def grid(d):
         tg=temperature_grid(int(fl[0]));pg=power_grid(int(fl[0]))
         for k,t in enumerate(tg):
             if k%2!=rank%2:continue
-            # Each block of devices alternates temperature levels. Rotate RF and power across levels.
             j=rank//2
             f=int(fl[(j+3*(k//2)+(k//6)+WIDTHS.index(w))%len(fl)])
             rng=np.random.default_rng([SEED,17,d,k,int(high)])

@@ -1,4 +1,3 @@
-"""Fit a pre-action acceptance rule on original training devices; never use a test BER to admit a state."""
 from pathlib import Path
 import hashlib,json
 import numpy as np
@@ -35,8 +34,6 @@ def fit():
         stat={}
         for t,row in s.groupby('bin'):
             stat[int(t)]=dict(windows=len(row),devices=row.device_id.nunique(),none=int(row.none.sum()),fixed=int(row.fixed.sum()))
-        # A warm-end cutoff needs persistent majority infeasibility in supported bins.
-        # All hotter data, including sparse bins, also contribute to the pooled criterion.
         cap=None
         for t in TEMP:
             u=stat.get(t)
@@ -54,7 +51,6 @@ def fit():
 def classify(locked,f,w,t,rss,scatter):
     row=locked['rules'].get(group(f,w,rss),{});cap=row.get('upper_exclusive')
     if w==50 and 11<=f<=13 and rss>=-92:cap=30 if cap is None else min(cap,30)
-    # A cutoff of 24 denotes the entire nominal design stratum, including quantization below 24.
     hot=cap is not None and (t>=cap or cap==24)
     wide=scatter>=locked['scatter_limit']
     if hot or wide:

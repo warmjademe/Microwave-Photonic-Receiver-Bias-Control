@@ -1,12 +1,3 @@
-"""在旧 NativeControlEngine 上加入逐路光纤延时温漂；合路与 APD 噪声不变。
-
-每路光路由固定光纤（尾纤、跳线等，群时延 τ_fix,n）和所选离散延时段（code·Δ）组成。
-光纤温度相对 T_ref 变化 ΔT_f,n 时，群时延按热延时系数 κ（1/K）变化：
-    τ_n = (τ_fix,n + code·Δ)·(1 + κ·ΔT_f,n)
-旧模型中 τ_fix 对所有支路相同、只产生公共时延，因此不出现；温漂只保留相对参考
-温度的增量 τ_fix,n·κ·ΔT_f,n 和码相关项 code·Δ·κ·ΔT_f,n。
-所有支路 ΔT_f 为 0 时不做任何改写，直接是旧引擎。
-"""
 import numpy as np
 from .legacy import NativeControlEngine
 
@@ -37,7 +28,6 @@ class ThermalEngine(NativeControlEngine):
             a.setflags(write=False)
 
     def branch_delay_s(self, codes):
-        """当前码下每路实际时延（不含所有支路共有的固定时延）。"""
         c = np.asarray(codes)[:64]
         return c/OPTICAL_SAMPLE_RATE_HZ*self.code_delay_scale+self.extra_fixed_delay_s
 

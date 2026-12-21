@@ -1,16 +1,3 @@
-"""直调 DFB 激光器的温度依赖：把厂家/文献式的 Ith(T)、斜率效率(T) 映射到旧速率方程。
-
-旧模型的 64 路参数（OSD 导出）视为参考温度 T_ref 下的器件。温度只改变：
-  1) 载流子寿命 τ_n（代表随温度增强的俄歇等非辐射复合）：阈值载流子密度 N_th 由
-     增益=损耗钳定、与 τ_n 无关，故 I_th = qV·N_th/τ_n，取 τ_n(T)=τ_n(T_ref)·exp(-(T-T_ref)/T0)
-     即得 I_th(T) = I_th(T_ref)·exp((T-T_ref)/T0)。（改 N_tr 无法实现降温方向：该组参数中
-     N_tr 只占 N_th 的约 8%。）
-  2) 外量子效率 η：使斜率效率满足 SE(T) = SE(T_ref)·exp(-(T-T_ref)/T1)；
-  3) 光载频：ν(T) = ν_ref - (c/λ²)·(dλ/dT)·(T-T_ref)，只用于光子能量和光载波间隔核查。
-偏置电流保持旧值 25 mA（恒流驱动，不模拟自动功率控制）。直流功率、弛豫振荡频率、
-小信号幅相响应和啁啾都由速率方程自然得到；不另外乘一个"温度功率系数"。
-ΔT = 0 时返回原 route 对象本身，保证关闭温漂时与旧程序逐位一致。
-"""
 import copy
 import numpy as np
 from .legacy import bias_equilibrium
@@ -29,7 +16,6 @@ def threshold_terms(route):
 
 
 def route_at(route, delta_k, t0_k, t1_k, dlambda_nm_per_k):
-    """返回温差 delta_k 时的 route 副本；delta_k 为结温减 T_ref（K）。"""
     if delta_k == 0:
         return route
     if not (np.isfinite(delta_k) and t0_k > 0 and t1_k > 0):
@@ -53,13 +39,11 @@ def profile_at(profile, delta_k, t0_k, t1_k, dlambda_nm_per_k):
 
 
 def pi_curve(route, currents_a):
-    """速率方程稳态的 P–I 曲线（W），用于从模型中重新提取 Ith 和 SE 作自检。"""
     return np.array([bias_equilibrium({**route, 'bias_current_a': float(i)})['optical_dc_w']
                      for i in currents_a])
 
 
 def extract_ith_se(route, low_a=None, high_a=None):
-    """在阈上线性段拟合 P=SE·(I-Ith)。默认取模型阈值的 1.6–2.4 倍。"""
     ith = threshold_terms(route)['threshold_current_a']
     low_a = 1.6*ith if low_a is None else low_a
     high_a = 2.4*ith if high_a is None else high_a

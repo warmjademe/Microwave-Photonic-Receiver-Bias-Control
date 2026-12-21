@@ -1,4 +1,3 @@
-"""期望信号的统计多径信道；不依赖光子探测方式。"""
 from itertools import product
 import numpy as np
 from .config import C0, rng_for, cn
@@ -11,7 +10,6 @@ JOINT_STRATA = 216
 
 
 def balanced_factors(count, seed):
-    """逐因子均衡后独立打乱；不把所有条件组合穷举。"""
     rng = rng_for(seed, 120)
     choices = {'rays': [4, 8, 16, 24], 'max_delay_ns': [50, 100, 200],
                'angular_std_deg': [1, 3, 6], 'power_bin': list(range(6))}
@@ -24,7 +22,6 @@ def balanced_factors(count, seed):
 
 
 def joint_stratified_factors(count, seed):
-    """每个四因素联合格重复同样次数，再打乱；不截断不完整的216格。"""
     if int(count) != count or count <= 0 or count % JOINT_STRATA:
         raise ValueError('joint_stratified 的每个划分数量必须为正的 216 倍数。')
     count = int(count)
@@ -36,7 +33,6 @@ def joint_stratified_factors(count, seed):
 
 
 def sampling_plan(count, seed, method='marginal_balanced'):
-    """只规划分层因素并给出可审计元数据，不生成信道或接收数据。"""
     if int(count) != count or count <= 0:
         raise ValueError('环境数量必须为正整数。')
     if method == 'marginal_balanced':
@@ -66,7 +62,6 @@ def make_environment(seed, factors):
     alpha = cn(rng, count)*np.sqrt(pdp)
     angles = np.column_stack([az+rng.normal(0, spread, count),
                               el+rng.normal(0, spread/2, count)])
-    # 相位以 4 GHz 为参考；同一环境的 17 档共享这些路径。
     avg = float(np.dot(pdp, delays_ns))
     realized = abs(alpha)**2
     realized /= realized.sum()

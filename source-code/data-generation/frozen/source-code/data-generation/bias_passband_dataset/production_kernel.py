@@ -1,4 +1,3 @@
-"""Evaluate just the finite-bandwidth source_full response used by the dataset."""
 from dataclasses import replace
 import numpy as np
 from edge import BASE,C,OPTICS,R,pilot,snapshot

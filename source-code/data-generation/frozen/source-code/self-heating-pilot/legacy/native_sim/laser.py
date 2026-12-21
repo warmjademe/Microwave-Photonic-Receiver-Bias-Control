@@ -1,4 +1,3 @@
-"""自动编译自有C++核；输入/输出与冻结Python激光器逐点比较后启用。"""
 import ctypes
 import hashlib
 import json

@@ -1,9 +1,3 @@
-"""候选加速：同一RK4速率方程的局部线性响应，含有限帧初态瞬变。
-
-与早先失败的近似不同：使用精确半步电输入、统一时间参考和实际初态。
-输出是光强度的RF系数，不对未居中的有限光谱泄漏进行拟合。
-这是待验证的数值近似，不直接替换非线性器件或正式数据。
-"""
 from functools import lru_cache
 import numpy as np
 from native_sim.config import NativeConfig
@@ -20,7 +14,6 @@ def route_transfer(route,frequencies_hz,fs):
     nt=p['transparency_density_cm_neg3'];beta=p['spontaneous_emission_factor']
     g=p['group_velocity_cm_s']*p['differential_gain_cm2']
     gamma=p['mode_confinement_factor'];tn=p['carrier_lifetime_s'];tp=p['photon_lifetime_s']
-    # 状态缩放与C++一致：载流子/1e18、光子/1e15；时间单位ns。
     dn=g*s/(1+eps*s);ds=g*(n-nt)/(1+eps*s)**2
     jac=np.array([[-1/tn-dn,-ds*1e-3],
                   [(gamma*dn+gamma*beta/tn)*1e3,gamma*ds-1/tp]])*1e-9
@@ -58,7 +51,6 @@ def transfers(carrier_hz,factor=2):
 
 
 def from_positive_coefficients(coefficients,carrier_hz,cfg,factor=2,include_transient=True):
-    """coefficients 为64路实电驱动的正频系数，不是RF功率。"""
     coefficients=np.asarray(coefficients,complex)
     if coefficients.shape!=(64,255) or not np.all(np.isfinite(coefficients)):
         raise ValueError('需64×255有限正频系数。')
@@ -79,7 +71,6 @@ def from_positive_coefficients(coefficients,carrier_hz,cfg,factor=2,include_tran
             beta=model['inverse_eigenvectors']@mismatch
             eigen=model['eigenvalues'];z=model['z']
             ratio=eigen[None,:]/z[:,None]
-            # 原始步末样本的有限几何级数，再按已知dt对齐到共同时间。
             amplitude=(eigen[None,:]/(count*(z[:,None]-eigen[None,:]))
                        *(1-ratio**count))*beta[None,:]
             state_band+=amplitude@model['eigenvectors'].T

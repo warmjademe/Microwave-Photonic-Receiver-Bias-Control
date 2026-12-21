@@ -1,4 +1,3 @@
-"""Prospective continuous-state diagnostic on 20 entirely new virtual receivers."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import hashlib
@@ -24,7 +23,6 @@ METHODS = ("BOLT", "ThermalNet", "Fixed36")
 
 
 def device_design(index):
-    # Paired 8 and 16 GHz within each bandwidth; same profile for both durations.
     widths = [50] * 10 + [75] * 4 + [100] * 4 + [0] * 2
     dev = FIRST_DEVICE + index
     assert dev not in DEVICE
@@ -198,7 +196,7 @@ def summarize(data):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description='Prospective continuous-state diagnostic on 20 entirely new virtual receivers.')
     p.add_argument("--weights", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--workers", type=int, default=4)

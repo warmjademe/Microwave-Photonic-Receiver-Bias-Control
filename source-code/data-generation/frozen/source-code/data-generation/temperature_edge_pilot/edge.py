@@ -1,4 +1,3 @@
-"""One-mechanism screen; run in a sibling directory of chirp_filter_pilot."""
 import argparse
 import csv
 import json
@@ -33,7 +32,6 @@ def state_after(chain,plate,temps,ma,sec):
     if chain.width:
         s=source_responses(chain,junction,fiber,wdm,ma)['source_full']
     else:
-        # An all-pass intensity detector has identical carrier/sideband weights.
         s=snapshot(chain,junction,fiber,wdm,ma,replace(BASE,wdm_nm_per_K=OPTICS))
     return s,junction,wdm
 

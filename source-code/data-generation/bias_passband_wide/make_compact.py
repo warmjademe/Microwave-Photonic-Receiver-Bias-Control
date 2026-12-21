@@ -1,4 +1,3 @@
-"""Build a device-disjoint 200,000-action subset of the four-duration simulation."""
 import csv
 import gzip
 import hashlib
@@ -24,7 +23,6 @@ def sha(path):
 
 
 def filter_file(source, target, ids, expected):
-    # Copy original field text (including floating point spelling) and row order.
     opener = gzip.open if source.suffix == '.gz' else open
     with opener(source, 'rt', newline='') as reader, target.open('wb') as stream:
         dest = gzip.GzipFile(filename='', fileobj=stream, mode='wb', mtime=0) if source.suffix == '.gz' else stream
@@ -56,7 +54,6 @@ def make_split(split, count, out):
     zeros = mat.eq(0).sum(axis=1)
     info = info.set_index('window_id')
     pool = info.loc[zeros[zeros < 16].index].copy()
-    # Use only design information for subsampling after the all-zero eligibility check.
     pool['tie'] = [hashlib.sha256(f'{SEED}:{split}:{w}'.encode()).hexdigest() for w in pool.index]
     pool['temp_band'] = np.floor((pool.target_plate_C - 16) / 4).astype(int)
     pool = pool.sort_values(['width_GHz','rf_GHz','horizon_s','device_id','temp_band',

@@ -1,4 +1,3 @@
-"""QPSK帧→多径→64路正常带内天线噪声→原生电幅度输入。"""
 import numpy as np
 from baseline_common.channel import deserialize_environment
 from baseline_common.config import cn, KB
@@ -6,7 +5,6 @@ from baseline_common.controls import direction
 
 
 def transmit_coefficients(pilots, payload, cfg):
-    """三块分别是已知pilot1、已知pilot2、独立payload；固定矩形带限。"""
     symbols=np.column_stack([pilots,payload])
     if symbols.shape!=(31,3): raise ValueError('需要31子载波的两个导频及一个独立数据块。')
     source=np.zeros(cfg.iq_samples,complex)
@@ -23,7 +21,6 @@ def transmit_coefficients(pilots, payload, cfg):
     coefficients=spectrum[keep]
     power=float(np.sum(abs(coefficients)**2))
     if not power>0: raise ValueError('零功率发射帧。')
-    # 单阵元参考功率是进入随机信道前的整帧平均实RF功率；不逐阵元归一化。
     return coefficients/np.sqrt(power)
 
 
@@ -41,7 +38,6 @@ def make_drive(environment, carrier_hz, pilots, payload, rng, cfg):
     channel=channel_at_offsets(environment,cfg,carrier_hz)
     power_w=1e-3*10**(float(environment['power_dbm'])/10)
     clean=np.sqrt(power_w)*channel*coeff[None,:]
-    # 复包络每个频格方差kTΔf；不对实现后的噪声功率做强制归一化。
     antenna_noise=np.sqrt(KB*cfg.temperature_k*cfg.df_hz)*cn(rng,clean.shape)
     bb=clean+antenna_noise
     carrier_bin=int(round(carrier_hz/cfg.df_hz))
@@ -51,7 +47,6 @@ def make_drive(environment, carrier_hz, pilots, payload, rng, cfg):
     if bins.min()<=0 or bins.max()>=cfg.sample_count//2:
         raise ValueError('实RF采样率不满足本频带要求。')
     rf=np.zeros((cfg.n,cfg.sample_count//2+1),complex)
-    # sqrt(2)实通带转换 × 1000/sqrt(2)前端放大，再取正频一半，合计500。
     rf[:,bins]=500*bb
     drive=np.fft.irfft(rf,n=cfg.sample_count,axis=-1)*cfg.sample_count
     return drive,dict(transmit_coefficients=coeff,antenna_clean_coefficients=clean,

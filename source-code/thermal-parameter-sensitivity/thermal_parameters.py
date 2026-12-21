@@ -1,4 +1,3 @@
-"""Paired receiver sensitivity to thermal and optical parameter assumptions."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from copy import copy
@@ -33,7 +32,6 @@ CASES = {
 }
 FAST_TIME_S = 0.001
 T0_K = 62.80347204522347
-# Li et al. Fig. 4 readings archived in parameters/digitized/digitized_curves.json.
 ITH_FIG4 = np.array([13.904762879021682,18.522869770000476,20.826727665983352])
 TIMES = (100,300,500)
 CURRENTS = np.array([32,40])
@@ -48,8 +46,6 @@ def release_modules(release):
 
 
 def snapshot_for_setting(g, chain, target, seconds, initial, setting):
-    # The preconditioning history has a constant bias of 36 mA. Decompose the
-    # reference junction temperature into its board-driven and bias-driven parts.
     initial_junction, initial_fiber, initial_awg = initial
     device = chain.device
     slow_tau = device["tau_laser_s"]
@@ -64,15 +60,12 @@ def snapshot_for_setting(g, chain, target, seconds, initial, setting):
     fiber = g.advance(initial_fiber,target,0,0,seconds,device["tau_fiber_s"])
     awg = g.advance(initial_awg,target,0,0,seconds,120)
     reference = chain.plant.rx.t_ref
-    # The filter's temperature enters only through its linear wavelength shift.
     awg_equivalent = reference+(awg-reference)*setting.awg_nm_K/0.0082
     case_chain = copy(chain)
     case_chain.device = dict(device,dlambda_nm_per_k=setting.laser_nm_K)
     if setting.threshold_law == "Fig4_piecewise":
         delta = junction-reference
         lo,hi = np.diff(np.log(ITH_FIG4))/10.
-        # Log-linear interpolation of the two measured ratios, normalized at
-        # 25 C. Retain each original branch's calibrated slope multiplier.
         log_ratio = (lo*np.minimum(delta,10.)+hi*np.maximum(delta-10.,0.))*T0_K/device["t0_k"]
         effective = np.broadcast_to(device["t0_k"],delta.shape).copy()
         np.divide(delta,log_ratio,out=effective,where=log_ratio!=0)

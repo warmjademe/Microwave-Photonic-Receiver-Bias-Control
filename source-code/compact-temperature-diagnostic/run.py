@@ -1,4 +1,3 @@
-"""Laboratory control for network capacity and scalar versus per-current supervision."""
 import argparse
 import hashlib
 import json
@@ -198,7 +197,7 @@ def score(out):
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description='Laboratory control for network capacity and scalar versus per-current supervision.')
     parser.add_argument("stage",choices=["train","calibrate","decide","score"])
     parser.add_argument("--out",type=Path,default=ROOT/"work/compact_temperature")
     args=parser.parse_args();args.out.mkdir(exist_ok=True,parents=True)

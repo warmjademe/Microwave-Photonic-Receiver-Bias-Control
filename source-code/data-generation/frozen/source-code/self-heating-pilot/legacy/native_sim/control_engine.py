@@ -1,10 +1,3 @@
-"""冻结原生激光输出的缓存控制引擎；每条记录的激光积分在外部只做一次。
-
-输入是64路无光损光场的非循环强度自相关，不是静态信道H(f)。本文件
-只施加逐路有效时延、光功率衰减和最后一个APD的带内响应。APD噪声明确
-采用平均总光功率决定的stationary Gaussian近似，不声称复现原生瞬时噪声。
-教师只使用前两块公开导频；第三块用于调用方独立评价，绝不用于选控制。
-"""
 import numpy as np
 
 
@@ -27,12 +20,6 @@ FIXED_LOSS_DB = 5.0
 
 
 def extraction_matrix():
-    """A[b,t,k]把255个基带Fourier系数转换为第b块第t个OFDM符号。
-
-    IQ[n]=sum_k c[k] exp(j2pi*k*n/512)。每块只取64个有效样点，按
-    FFT/64归一化。因此独立系数噪声Var=v时，符号噪声方差是
-    v*sum_k|A[b,t,k]|²；不能以总IQ噪声功率除以31替代。
-    """
     local = np.arange(USEFUL_COUNT)
     wave = np.exp(2j*np.pi*BAND_OFFSETS[:, None]*local[None, :]/BASEBAND_COUNT)
     demod = np.exp(-2j*np.pi*ACTIVE_TONES[:, None]*local[None, :]/USEFUL_COUNT)/USEFUL_COUNT
@@ -49,11 +36,6 @@ def _finite(value, shape, name, dtype):
 
 
 class NativeControlEngine:
-    """同一激光记录的所有候选控制共用branch_band_w和branch_dc_w。
-
-    control前64维为0..76有效时延码/76，后64维为0..24衰减码/24。
-    可返回第三块符号和完整IQ供独立评价；教师内部始终只读取前两块。
-    """
     def __init__(self, cfg, branch_band_w, branch_dc_w, carrier_hz, pilot_qpsk):
         self.cfg = cfg
         if (cfg.n, cfg.tones, cfg.delay_levels, cfg.attenuation_levels) != (64, 31, 76, 24):
@@ -89,7 +71,6 @@ class NativeControlEngine:
         self.phase = np.exp(-2j*np.pi*np.arange(77)[:,None]/OPTICAL_SAMPLE_RATE_HZ
                             *self.rf_frequency_hz[None,:])
         self.transmissions = 10**(-(FIXED_LOSS_DB+np.arange(25)*.5)/10)
-        # 光功率衰减直接缩放RF电流幅度；这里不再开平方。
         self.current_factor = DEMODULATOR_GAIN*APD_GAIN*RESPONSIVITY_A_PER_W
         phased = self.branch_band_w[:,None,:]*self.phase[None,:,:]
         self.symbol_table = (phased.reshape(-1,255) @ self.extract.reshape(93,255).T
@@ -112,13 +93,11 @@ class NativeControlEngine:
         return np.rint(u*np.r_[np.full(64,76),np.full(64,24)]).astype(np.int16)
 
     def _noise(self, optical_dc_w):
-        # 噪声根据合光后的平均光功率变化；不能对所有控制固定同一个散粒噪声。
         psd = THERMAL_PSD_A2_HZ+self.shot_factor*(RESPONSIVITY_A_PER_W*np.asarray(optical_dc_w)+DARK_CURRENT_A)
         coefficient_variance = DEMODULATOR_GAIN**2*FREQUENCY_STEP_HZ*psd
         return psd,coefficient_variance
 
     def _pilot_values(self, symbols, optical_dc_w):
-        """最后两维为[块,31]，允许批量候选；不访问第3块。"""
         _,var = self._noise(optical_dc_w)
         noise1 = np.asarray(var)[...,None]*self.symbol_noise_row_norm[0]
         noise2 = np.asarray(var)[...,None]*self.symbol_noise_row_norm[1]
@@ -161,7 +140,6 @@ class NativeControlEngine:
             teacher_uses_payload=False,physical_operating_range_verified=False)
 
     def scan_coordinate(self, state, index, values):
-        """只替换一条贡献，批量扫描；自动包含当前码，避免坐标步变差。"""
         if not isinstance(index,(int,np.integer)) or not 0<=index<128:
             raise ValueError('坐标索引应在0..127。')
         v=np.asarray(values,float)
@@ -181,7 +159,6 @@ class NativeControlEngine:
         scores=self._pilot_values(symbols,dc)[0]
         best=int(np.argmax(scores));current=float(self._pilot_values(state['symbols'],state['optical_dc_w'])[0])
         u=state['control'].copy()
-        # 仅把舍入级同分视为不移动，避免等价候选间无效来回切换。
         if float(scores[best])>current+1e-14*max(1.,abs(current)):
             u[index]=codes[best]/levels;score=float(scores[best])
         else:score=current
@@ -194,25 +171,18 @@ class NativeControlEngine:
         return coeff+noise,noise
 
     def symbols(self, control, rng=None):
-        """供调用方独立评价的[31,3]符号；噪声由同一255系数投影，保留相关性。"""
         state=self.state(control)
         if rng is None:return state['symbols'].T.copy()
         coeff,_=self._noisy_coefficients(state,rng)
         return np.einsum('btk,k->tb',self.extract,coeff)
 
     def iq(self, control, rng=None):
-        """返回512个物理I+jQ电流样点，单位A；噪声不重复加入天线分量。"""
         state=self.state(control)
         coeff=self._coefficients(state) if rng is None else self._noisy_coefficients(state,rng)[0]
         bins=np.zeros(BASEBAND_COUNT,np.complex128);bins[BAND_OFFSETS%BASEBAND_COUNT]=coeff
         return BASEBAND_COUNT*np.fft.ifft(bins)
 
     def measure(self, control, pilots, rng, return_iq=False):
-        """公开反馈，只返回两导频的带噪符号；第三块不暴露给控制算法。
-
-        接收端MMSE反馈采用已标定平均APD噪声水平；实际负MSE不再另加
-        期望噪声项。该标定统计假设与只靠两导频估计方差的反馈有所不同。
-        """
         supplied=_finite(pilots,(31,2),'测量导频',np.complex128)
         if not np.array_equal(supplied,self.pilots):
             raise ValueError('缓存波形对应固定公共导频，不能替换符号后复用光场。')
@@ -220,11 +190,6 @@ class NativeControlEngine:
         return (measured['score'],measured['symbols']) if return_iq else measured['score']
 
     def measure_detailed(self, control, rng):
-        """同一次带噪记录的公开反馈、两块导频和可标定APD统计。
-
-        16次探测共用固定的含天线噪声光场缓存，APD抽样独立。这是一组配对
-        控制响应，不能称为16次独立天线噪声硬件测量。不返回第三块payload。
-        """
         state=self.state(control);coeff,_=self._noisy_coefficients(state,rng)
         y=np.einsum('btk,k->tb',self.extract[:2],coeff)
         psd,var=self._noise(state['optical_dc_w'])
@@ -245,11 +210,6 @@ class NativeControlEngine:
 
 
 def optimize_teacher(engine, initial_controls, rng, starts=2, sweeps=1):
-    """高预算离线教师：公共起点→全有效时延码/衰减码坐标搜索。
-
-    两个起点、每起点一轮为固定默认。教师读取分路缓存，不是只有合路
-    反馈的公平在线baseline；不保证全局最优。不把各路最小时延相减。
-    """
     initial=np.asarray(initial_controls,float)
     if initial.ndim!=2 or initial.shape[1]!=128 or not len(initial):
         raise ValueError('需要至少一个[128]公共初始控制。')
@@ -273,7 +233,6 @@ def optimize_teacher(engine, initial_controls, rng, starts=2, sweeps=1):
                         best=u.copy();best_score=score
     final=engine.evaluate(best);evaluations+=1
     if final['objective']<baseline_score:
-        # 最终以普通前向重新确认；任何浮点累计或扫描实现问题都不牺牲起点。
         best=baseline;final=engine.evaluate(best);evaluations+=1
     return best,dict(objective=final['objective'],snr_db=final['snr_db'],
         snr_db_definition=final['snr_db_definition'],
@@ -284,5 +243,4 @@ def optimize_teacher(engine, initial_controls, rng, starts=2, sweeps=1):
         noise_model=engine.noise_model,objective_definition=engine.objective_definition)
 
 
-# 兼容旧教师入口的调用形式，但生成器应显式导入本文件的已描述教师。
 optimize = optimize_teacher

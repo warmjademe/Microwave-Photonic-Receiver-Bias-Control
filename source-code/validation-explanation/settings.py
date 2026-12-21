@@ -10,15 +10,10 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 OUT = Path(os.environ.get("BOLT_EXPLAIN_OUT", HERE))
 OUT.mkdir(parents=True, exist_ok=True)
-if os.environ.get("BOLT_ADAPTER") == "kemei":
-    from study import FIELDS, obs, blocks
-    from joint_models import ART
-    FOREST = ART / "extra16.joblib"
-else:
-    root = Path(os.environ["BOLT_RELEASE"]).resolve()
-    sys.path.insert(0, str(root / "source-code/our-method"))
-    from protocol import FIELDS, obs, blocks
-    FOREST = root / "models/extra16.joblib"
+root = Path(os.environ["BOLT_RELEASE"]).resolve()
+sys.path.insert(0, str(root / "source-code/our-method"))
+from protocol import FIELDS, obs, blocks
+FOREST = root / "models/extra16.joblib"
 from deployed_joint import BiasController
 from joint_models import allocate, anchor_curve, pred, public_features
 

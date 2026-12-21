@@ -1,8 +1,3 @@
-"""生成有监督数据：独立环境划分→17载频→原生离散激光→合光/APD→控制标签。
-
-prepare固定计划和源码；run支持独立分片、原子写入与逐文件校验续跑；status核数。
-本批接受已披露的仿真偏差，不改写历史OSD验收结论。
-"""
 import argparse
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
 from datetime import datetime, timezone
@@ -159,7 +154,6 @@ def one_record(environment, carrier, public, cfg, profile, fingerprint):
     controls = public['probe_controls']
     measured = [engine.measure_detailed(u, rng_for(seed, carrier, 5, i)) for i,u in enumerate(controls)]
     control, teacher = optimize_teacher(engine, controls, rng_for(seed, carrier, 6), starts=2, sweeps=1)
-    # 初始对照由公开带噪反馈选出，不读payload。用同一APD基础随机数作配对评价。
     best_probe_index = int(np.argmax([m['score'] for m in measured]))
     before = evaluate_record(engine, controls[best_probe_index], payload, rng_for(seed, carrier, 8))
     after = evaluate_record(engine, control, payload, rng_for(seed, carrier, 8))
@@ -207,7 +201,6 @@ def collect_environment(root_text, row, fingerprint):
                     raise ValueError('续跑记录校验失败：'+str(path))
                 records.append(old); continue
             if path.exists():
-                # 原子NPZ已写完但进程来不及写marker：只在完整校验后补marker。
                 with np.load(path, allow_pickle=False) as f:
                     arrays = {k:f[k] for k in f.files}
                 validate_arrays(arrays, fingerprint)
@@ -247,7 +240,6 @@ def run(root, workers=4, shard=0, shards=1, smoke=False):
         python=platform.python_version(), numpy=np.__version__, platform=platform.platform(),
         pid=os.getpid(), completed_bytes=0)
     write_json(progress_path, progress)
-    # 所有分片只写自己的run文件。manifest最终状态由status统一核数后更新。
     errors = []
     try:
         with ProcessPoolExecutor(max_workers=workers) as executor:
@@ -307,7 +299,6 @@ def status(root, finalize=False):
             partial[row['split']] += len(list(folder.glob('carrier_*.json')))
     finished = counts==manifest['splits']
     if finalize and not finished: raise ValueError('环境尚未齐全，不能完成数据集。')
-    # 普通查询不能撤销已经完成的最终核验；只有全量SHA核验能首次置complete。
     previously_verified = manifest.get('status')=='complete' and manifest.get('last_progress',{}).get('final_sha_verification',False)
     verified = bool(finished and (finalize or previously_verified))
     state = 'complete' if verified else 'generating'
@@ -323,7 +314,7 @@ def status(root, finalize=False):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description='生成有监督数据：独立环境划分→17载频→原生离散激光→合光/APD→控制标签。\n\nprepare固定计划和源码；run支持独立分片、原子写入与逐文件校验续跑；status核数。\n本批接受已披露的仿真偏差，不改写历史OSD验收结论。\n')
     p.add_argument('command',choices=['prepare','run','status'])
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--train-environments',type=int,default=17280)

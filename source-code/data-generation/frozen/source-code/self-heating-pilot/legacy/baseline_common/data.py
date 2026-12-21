@@ -1,4 +1,3 @@
-"""公开观测、监督标签、仿真真值分开读取，默认入口不会打开真值。"""
 from pathlib import Path
 import json
 import numpy as np
@@ -73,7 +72,6 @@ class Dataset:
         return {k: v[carrier_index].copy() for k, v in self._label_cache[1].items()}
 
     def simulator_truth(self, environment):
-        """仅允许模拟器/数字 oracle 调用；模型输入路径不调用此方法。"""
         folder = self.root/environment['path']
         with np.load(folder/'truth_not_ai_input.npz', allow_pickle=False) as f:
             truth = {k: f[k].copy() for k in f.files}
@@ -82,23 +80,19 @@ class Dataset:
 
 
 def estimate_from_iq(iq, pilots):
-    """仅从已知参考符号与接收记录估计信道和噪声；末轴为符号。"""
     y = np.asarray(iq, complex)
     s = np.asarray(pilots, complex)
     count = s.shape[-1]
     gain = np.mean(y*np.conj(s), axis=-1)
     noise = np.sum(abs(y-gain[..., None]*s)**2, axis=-1)/(count-1)
     signal = np.maximum(abs(gain)**2-noise/count, 0.)
-    # 越大越好，对应估计的单位功率 LMMSE 误差的负值。
     scores = -np.mean(noise/np.maximum(signal+noise, 1e-30), axis=-1)
     return gain, noise, scores
 
 
 def features(observation):
-    """MLP/Transformer 可共享的测量统计；不读标签、真实方向或真实功率。"""
     gain, noise, _ = estimate_from_iq(observation['combined_iq_a'], observation['pilot_qpsk'])
     scale = np.sqrt(np.maximum(noise, 1e-30))
-    # 测量白化保留相位及 SNR；裁剪是预先固定的数值稳定措施。
     z = gain/scale
     return np.r_[np.clip(z.real, -100, 100).ravel(),
                  np.clip(z.imag, -100, 100).ravel(),

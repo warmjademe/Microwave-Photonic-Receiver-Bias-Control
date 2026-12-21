@@ -1,4 +1,3 @@
-"""Optional extensions for the continuous, pilot-free receiver on Kemei."""
 from copy import copy
 from dataclasses import dataclass
 from pathlib import Path
@@ -17,8 +16,8 @@ class Settings:
     wdm_tau_s: float = 120.
     colored_rin_fraction: float = 0.
     extra_optical_loss_db: float = 0.
-    detector: str = 'original'  # wu_loaded / wu_fixed are alternative receiver scenarios
-    wu_k: float = .14          # sensitivity parameter, not measured for Wu's device A
+    detector: str = 'original'
+    wu_k: float = .14
     primary_dark_A: float = 4e-9
 
     def __post_init__(self):
@@ -33,7 +32,6 @@ class Settings:
 
 
 def wu_response(power_W, frequency_Hz, loaded=True):
-    """Wu et al., JLT 2025, Figs. 5a and 7a. Only interpolate within the measured power span."""
     power = np.asarray(power_W, dtype=float)
     freq = np.asarray(frequency_Hz, dtype=float)
     if (not np.isfinite(power).all() or not np.isfinite(freq).all()
@@ -42,8 +40,6 @@ def wu_response(power_W, frequency_Hz, loaded=True):
     exponent = np.log(1.67/4.60) / np.log(100.)
     mean_R = 4.60 * (power/10e-6)**exponent if loaded else np.full_like(power, 4.60)
     bw = (16. + 9.*np.log(power/10e-6)/np.log(100.)) * 1e9 if loaded else np.full_like(power, 16e9)
-    # I_DC=P R_DC. The local slope, and the normalized RF response, are distinct.
-    # The fixed comparison retains the 10-uW DC responsivity and normalized bandwidth.
     local_R = (1.+exponent)*mean_R if loaded else mean_R.copy()
     pole = 1./(1.+1j*freq/bw[..., None])
     return mean_R, local_R, bw, pole
@@ -54,12 +50,11 @@ def excess(m, k):
 
 
 def rin_scale(jac, freq_hz, fraction):
-    """White floor plus a white carrier-drive term passed by the linearized laser rate equations."""
     det = np.linalg.det(jac)[:, None]
     damping = -np.trace(jac,axis1=1,axis2=2)[:, None]
     if np.any(det<=0) or np.any(damping<=0):
         raise ValueError('Unstable laser equilibrium')
-    omega = 2*np.pi*freq_hz*1e-9  # the inherited Jacobians have units ns^-1
+    omega = 2*np.pi*freq_hz*1e-9
     transfer = det/(det-omega**2+1j*omega*damping)
     return np.sqrt((1-fraction)+fraction*np.abs(transfer)**2)
 
@@ -75,7 +70,6 @@ class Snapshot:
 
     def waveform(self, rf_dbm, bank):
         _, amplified, light = bank
-        # Upstream RF noise and laser RIN pass through the new optical and detector responses.
         _, coeff, antenna, apd = amplified
         p = self.chain.plant
         drive = np.sqrt(.001*10**(rf_dbm/10))*p.channel[None]*coeff[:,None,:]
@@ -97,8 +91,6 @@ def snapshot(base, junction_C, fiber_C, wdm_C, currents_mA, settings):
         shift = settings.wdm_nm_per_K*1e-9*(wdm_C-chain.plant.rx.t_ref)
         chain.centers = 299792458./(wavelength+shift)
     k, old_sigma, rin = chain.kernels(junction, fiber_C, currents)
-    # The original noise kernel contains the exact filtered, combined DC optical power.
-    # audit.py also reconstructs it directly from all 64 laser equilibria and filter transmissions.
     df = chain.plant.rx.cfg.df_hz
     m0 = R.APD_GAIN
     shot_factor = 2*R.ELECTRON_CHARGE_C*m0**2*excess(m0,R.IONIZATION_RATIO)
@@ -129,17 +121,15 @@ def snapshot(base, junction_C, fiber_C, wdm_C, currents_mA, settings):
         relative_rf = small_R[:,None]*pole/(m0*R.RESPONSIVITY_A_PER_W)
         k *= relative_rf[:,None,:]
         rin = rin*relative_rf[:,None,:]
-        primary_R = .33  # A/W, device A at punch-through, Wu Fig. 3(a)
+        primary_R = .33
         m = mean_R/primary_R
         shot = 2*R.ELECTRON_CHARGE_C*m**2*excess(m,settings.wu_k)*(primary_R*dc_w+settings.primary_dark_A)
-        # Explicit noise approximation: avalanche noise shares the RF pole; post-detection thermal noise does not.
         psd = R.THERMAL_PSD_A2_HZ + shot[:,None]*np.abs(pole)**2
         sigma = R.DEMODULATOR_GAIN*np.sqrt(df*psd)
     return Snapshot(chain,k,sigma,rin,dc_w,dc_a)
 
 
 class ImpairedTrajectory(Trajectory):
-    """Seven existing pre-action features; the WDM has a separate thermal state."""
     def __init__(self, dev, episode, settings):
         super().__init__(dev,episode)
         self.settings = settings

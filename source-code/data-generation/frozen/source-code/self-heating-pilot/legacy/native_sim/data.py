@@ -1,8 +1,3 @@
-"""原生固定步长学习数据读取器：公开观测、监督标签与逐频真值严格分开。
-
-NPZ仅按白名单读取需要的数组；不会为了读观测而解压64路缓存或payload。
-缓存最多一条环境×载频记录，适合大批量顺序训练。
-"""
 from pathlib import Path
 import hashlib
 import json
@@ -83,7 +78,6 @@ class NativeDataset:
         cache=self._record_cache[1]
         missing=[k for k in keys if k not in cache]
         if missing:
-            # 缺记录/缺字段/压缩包损坏均直接报错，诊断模式也不把缺失记为通过。
             with np.load(path,allow_pickle=False) as f:
                 if str(np.asarray(f['generation_fingerprint']).item())!=self.fingerprint:
                     raise ValueError('记录与数据集生成指纹不一致：'+str(path))
@@ -115,7 +109,6 @@ class NativeDataset:
         if (np.any(out['control_code']<0) or np.any(out['control_code']>levels) or
                 not np.allclose(out['control'],expected,rtol=0,atol=1e-7)):
             raise ValueError('控制标签与硬件量化码不一致。')
-        # float32存储仅有舍入差；返回对应硬件码的精确float64归一化标签。
         out['control']=expected.astype(np.float64)
         return out
 

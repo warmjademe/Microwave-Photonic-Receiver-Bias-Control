@@ -1,4 +1,3 @@
-"""Paired filter and input-power interventions on the same ten modeled receivers."""
 from concurrent.futures import ProcessPoolExecutor
 from copy import copy
 from pathlib import Path
@@ -74,7 +73,7 @@ def summarize(f):
 
 if __name__=='__main__':
     import argparse
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description='Paired filter and input-power interventions on the same ten modeled receivers.')
     parser.add_argument('--from-records', action='store_true')
     if parser.parse_args().from_records:
         summarize(pd.read_csv(OUT/'passband_control_all.csv.gz'))

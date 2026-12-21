@@ -1,4 +1,3 @@
-"""Positive control: reproduce the released BOLT actions using the same CPU refit as the masked model."""
 import argparse, hashlib, json, os
 from pathlib import Path
 import subprocess
@@ -40,7 +39,7 @@ def main(repository, work, output):
 
 
 if __name__ == "__main__":
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description='Positive control: reproduce the released BOLT actions using the same CPU refit as the masked model.')
     for arg in ("repo","work","output"):
         parser.add_argument("--"+arg,type=Path,required=True)
     args=parser.parse_args()

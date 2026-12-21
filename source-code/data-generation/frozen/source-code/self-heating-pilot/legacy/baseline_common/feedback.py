@@ -1,4 +1,3 @@
-"""对所有在线算法强制执行共同测量预算。"""
 import numpy as np
 import time
 from .controls import project

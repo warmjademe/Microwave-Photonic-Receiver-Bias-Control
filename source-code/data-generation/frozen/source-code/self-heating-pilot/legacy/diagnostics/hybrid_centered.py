@@ -1,8 +1,3 @@
-"""保守混合计算：小振幅走线性核，强响应逐路回退到非线性RK4。
-
-门限按预测状态的Fourier系数L1上界设定，与控制效果和训练/测试划分无关。
-本候选仍须通过完整数值检查，不修改先前线性核失败记录或1%验收门限。
-"""
 from functools import lru_cache
 import os
 from pathlib import Path
@@ -19,7 +14,6 @@ CARRIER_RELATIVE_BOUND = .04
 
 @lru_cache(maxsize=1)
 def nonlinear_solver():
-    # 每进程独立构建目录，避免多worker同时替换已加载的共享库。
     path = Path(__file__).resolve().parent/'_hybrid_build'/str(os.getpid())
     path.mkdir(parents=True, exist_ok=True)
     return load_staged_clock(path)

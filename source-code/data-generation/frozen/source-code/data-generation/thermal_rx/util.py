@@ -1,4 +1,3 @@
-"""通用工具：JSON 写出、主机检查、规格读取。"""
 from datetime import datetime, timezone
 import json
 import os
@@ -12,8 +11,8 @@ DATASET = PROJECT/'dataset'
 
 
 def require_host():
-    if platform.node() != 'qyb-HuaShuo':
-        raise RuntimeError('数值计算只在华硕主机运行。')
+    if platform.node() != os.environ.get('MWP_LEGACY_HOST'):
+        raise RuntimeError('Set MWP_LEGACY_HOST to the designated legacy computation host.')
 
 
 def now():
@@ -35,7 +34,6 @@ def write_json(path, value):
 
 
 def load_spec(path=None):
-    """读取规格并填入激光拟合结果与光纤参数（来自 parameters/ 下的独立文件）。"""
     path = SOURCE/'parameters/spec_v2.json' if path is None else Path(path)
     spec = json.loads(path.read_text(encoding='utf-8'))
     fit = json.loads((SOURCE/spec['laser']['fit_file']).read_text(encoding='utf-8'))

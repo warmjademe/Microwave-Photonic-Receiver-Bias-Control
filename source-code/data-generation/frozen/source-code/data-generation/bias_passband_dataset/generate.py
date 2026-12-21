@@ -1,4 +1,3 @@
-"""Unpiloted receiver data with continuous laser/filter alignment and paired bias actions."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import csv
@@ -38,7 +37,6 @@ def scenarios(dev):
         for k in range(n):
             rng=np.random.default_rng([661246,dev,rf,k])
             if rf>=14 and k<5:
-                # The three 28 C conditions differ in the previous bias only.
                 target=(25.,29.,28.,28.,28.)[k]
                 previous=(36,36,25,40,36)[k]
                 yield (rf,target,25.,previous,36,-95.,k+1)
@@ -85,7 +83,6 @@ def one_device(args):
         board=np.array(board)+sensor['bias_k']+np.random.default_rng([661247,dev,stream]).normal(0,sensor['noise_sd_k'],2)
         last,now=sensor['lsb_k']*np.rint(board/sensor['lsb_k'])
         pre,_,_=state_after(chain,target,temps,np.array([current]),0)
-        # Matched histories at 28 C share exogenous bits, noises, and the observation bank.
         observations=[]
         for b in range(4):
             bank=pilot.make_bank(chain.plant,[661248,dev,stream,b],5)

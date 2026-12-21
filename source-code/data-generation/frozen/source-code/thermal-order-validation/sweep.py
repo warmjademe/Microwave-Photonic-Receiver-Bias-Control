@@ -70,7 +70,6 @@ def run(dev,directory):
                                 bank=inputs(chain,dev,f,-95,repeat+10)
                                 target[ti,:,repeat]=score(chain,dev,f,[bank],few)[0]
     assert raw.max()<=BITS and target.max()<=BITS
-    # With 25 mA before and after, plate and junction are constant. Paired inputs must give identical counts.
     flat=raw[:,:,:,:,0,:,0,:]
     assert np.all(flat==flat[:,:,:,:,:1,:])
     path=directory/f'd{dev}.npz'

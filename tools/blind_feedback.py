@@ -1,4 +1,3 @@
-"""Compare two label-free 16-probe bias sweeps on independent payload frames."""
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from pathlib import Path
@@ -113,7 +112,7 @@ def score(folder):
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = argparse.ArgumentParser(description='Compare two label-free 16-probe bias sweeps on independent payload frames.')
     cli.add_argument("stage", choices=["capture-validation", "capture-test", "decide", "score"])
     cli.add_argument("--workers", type=int, default=4)
     cli.add_argument("--output", type=Path, default=ROOT / "work/blind_feedback")

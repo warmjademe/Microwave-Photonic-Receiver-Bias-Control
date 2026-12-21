@@ -1,4 +1,3 @@
-"""无导频单载波业务帧。电流仅在电子稳定后、热状态冻结的短窗口内变化。"""
 import ctypes
 import json
 from functools import lru_cache
@@ -24,9 +23,7 @@ def cma_library():
 
 
 def recover(sc, spectra):
-    """五帧共用盲定时和 CMA；每40符号估相。此函数不接收真实发送符号。"""
     matched = spectra*sc.p
-    # 对200个符号时刻求和，只有相距200格的频率对会影响定时评分。
     cross = np.sum(matched[:, SYMBOLS:]*matched[:, :-SYMBOLS].conj())
     grid = np.arange(64)/64
     tau = grid[np.argmax(np.real(cross*np.exp(2j*np.pi*grid)))]
@@ -40,14 +37,12 @@ def recover(sc, spectra):
     cma_library().blind_cma(np.ascontiguousarray(sampled/rms), len(spectra), SYMBOLS, equalized)
     phases = (np.arange(32)/32-.5)*np.pi/2
     rotated = equalized.reshape(-1,40,1)*np.exp(-1j*phases)
-    # 四个单位QPSK点：最小平方距离的相位相关项正比于 -(abs(Re)+abs(Im))。
     score = (abs(rotated.real)+abs(rotated.imag)).sum(axis=1)
     angle = np.unwrap(4*phases[score.argmax(1)])/4
     return (equalized.reshape(-1,40)*np.exp(-1j*angle[:,None])).reshape(spectra.shape[0],SYMBOLS)
 
 
 def decisions(symbols):
-    # 第一象限映射为0，此后逆时针为1、2、3，与QPSK_POINTS顺序相同。
     return ((np.floor(np.angle(symbols)/(np.pi/2)).astype(int)) % 4)
 
 
@@ -70,7 +65,6 @@ class Plant:
         az, el = env['mean_az_deg'], env['mean_el_deg']
         env.update(angles_deg=[[az,el]],delays_s=[0.],pdp=[1.],alpha={'real':[1.],'imag':[0.]})
         cfg = NativeConfig()
-        # VirtualReceiver.device_state 仅计算器件响应，业务信号完全由 SingleCarrier 产生。
         self.rx = VirtualReceiver(spec,env,[],fc*1e9,device,backend='cpu')
         self.base = self.rx.base_profile
         self.sc = SingleCarrier(cfg)
@@ -99,11 +93,9 @@ class Plant:
         return weight*optic*factor, np.sqrt(var), (routes,models,weight,factor,dc)
 
     def waveforms(self, kernels, sigma, dbm, inputs):
-        """所有候选共享同一批业务比特、64路天线噪声和APD随机数。"""
         _,coeff,antenna,apd = inputs
         drive = np.sqrt(.001*10**(dbm/10))*self.channel[None]*coeff[:,None,:]
         drive += np.sqrt(self.noise_power)*antenna
-        # ADC前归一化射频功率取第一个阵元（平面波同幅），含真实带内噪声。
         rss_dbm = 10*np.log10(np.sum(abs(drive[:,0,:])**2,axis=-1).mean()/.001)
         wave = 500*np.einsum('ark,frk->afk',kernels,drive,optimize=False)
         wave += sigma[:,None,None]*apd
@@ -114,6 +106,5 @@ def raw_observation(sc, spectrum, rss, fc, temperature, change, current):
     symbols = recover(sc,spectrum)
     normalized = symbols/np.sqrt(np.mean(abs(symbols)**2))
     scatter = np.min(abs(normalized[...,None]-QPSK_POINTS),axis=-1).mean()/np.sqrt(2)
-    # Parseval。复基带电流对应的50欧参考等效功率（W）。
     watts = 25*np.mean(np.sum(abs(spectrum)**2,axis=-1))
     return np.array([fc,temperature,change,current,rss,watts,scatter])

@@ -1,4 +1,3 @@
-"""Replay five hash-selected windows per receiver and recover individual frame counts."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import hashlib
@@ -77,7 +76,7 @@ def run(folder, workers):
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = argparse.ArgumentParser(description='Replay five hash-selected windows per receiver and recover individual frame counts.')
     cli.add_argument("--workers", type=int, default=4)
     cli.add_argument("--output", type=Path, default=ROOT/"work/frame_errors")
     args = cli.parse_args()
